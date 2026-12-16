@@ -21,7 +21,7 @@ targets:
     info:
       path: RPFTuner/Info.plist
       properties:
-        CFBundleDisplayName: RPF Tuner
+        CFBundleDisplayName: Makegraphics
         LSRequiresIPhoneOS: true
         UILaunchScreen: {}
         UIRequiredDeviceCapabilities: [arm64]

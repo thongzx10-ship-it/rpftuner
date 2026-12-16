@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>RPF Tuner</title>
+<html lang="vi"><head><meta charset="utf-8"><title>Makegraphics</title>
 <meta name="claude:search" content="Công cụ chạy ngay trong trình duyệt để mở file mod đồ họa .rpf, chỉnh thông số bầu trời, nắng, mây, mưa và sương bằng thanh trượt, bộ chọn màu hoặc sửa mã, rồi xuất lại file .rpf. Có ảnh mô phỏng kiểu game và 3D xoay được, đổi theo thông số, thẻ ảnh theo thời tiết và theo giờ, chụp ảnh, thanh giảm chói mặt trời. Phần sửa mã dùng tên tiếng Việt, lọc theo nhóm, biểu đồ theo giờ, nút tăng giảm nhanh, hoàn tác và vài phong cách có sẵn.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,7 +200,7 @@ button.go{width:100%;padding:15px;border:0;border-radius:16px;font-size:17px;fon
 <svg class="sc b" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene" width="400" height="250"/></svg>
 <div class="scr"></div><div class="cut"></div><div class="knob">‹›</div>
 <span class="tag tgl">Gốc</span><span class="tag tgr">Đã chỉnh</span>
-<div class="ht"><h1>RPF Tuner</h1><p>Chỉnh sửa đồ họa game, xuất lại file mod.</p><span class="by">py dandan</span></div>
+<div class="ht"><h1>Makegraphics</h1><p>Chỉnh sửa đồ họa game, xuất lại file mod.</p><span class="by">py dandan</span></div>
 </header>
 <div class="drop"><b>Mở file mod</b><p class="m">Chọn file .rpf trong thư mục mods. File được xử lý ngay trên máy bạn, không tải lên đâu cả.</p><input type="file" id="f"><p class="m" id="ld" role="status"></p><p class="er" id="er" role="alert" hidden></p></div>
 <ol class="how" id="intro"><li><span><b>Mở file</b> .rpf mod mà bạn đang dùng.</span></li><li><span><b>Chỉnh</b> bằng thanh trượt hoặc bộ chọn màu, cảnh 3D đổi theo ngay.</span></li><li><span><b>Xuất</b> lại file .rpf rồi bỏ vào thư mục mods.</span></li></ol>
@@ -592,7 +592,7 @@ function main(ts){requestAnimationFrame(main);const dt=Math.min(.05,(ts-lastT)/1
 async function snap(){const c=document.createElement('canvas');c.width=960;c.height=540;const g=c.getContext('2d');
  try{g.drawImage(VM=='3d'?$('#pv'):$('#pv2'),0,0);g.drawImage($('#fx'),0,0)}catch(e){toast('Không chụp được ảnh.');return}
  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){toast('Không chụp được ảnh.');return}
- const w=((($('#pw').value||'').split('/').pop()||'').replace(/\.xml$/i,'').toLowerCase()),nm='RPFTuner_'+norm(WN[w]||w||'canh').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')+'_'+HRS[+$('#pt').value]+'h.png',r=await saveOut(nm,blob);
+ const w=((($('#pw').value||'').split('/').pop()||'').replace(/\.xml$/i,'').toLowerCase()),nm='Makegraphics_'+norm(WN[w]||w||'canh').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')+'_'+HRS[+$('#pt').value]+'h.png',r=await saveOut(nm,blob);
  toast(r=='ok'?'Đã lưu ảnh '+nm:r=='ipa'?'Chọn Lưu vào Tệp trong bảng vừa hiện.':r=='dl'?'Đã tạo ảnh '+nm:r)}
 {const c=$('#pv2');let dx=null;c.style.touchAction='pan-y';c.onpointerdown=e=>{dx=e.clientX;DRG=true;try{c.setPointerCapture(e.pointerId)}catch(x){}};
  c.onpointermove=e=>{if(dx!=null){VIEW.yaw=Math.min(1.2,Math.max(-1.2,VIEW.yaw-(e.clientX-dx)*.006));dx=e.clientX;v2()}};c.onpointerup=c.onpointercancel=()=>{dx=null;if(DRG){DRG=false;v2()}}}
