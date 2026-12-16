@@ -1,0 +1,28 @@
+name: RPFTuner
+options:
+  bundleIdPrefix: com.pydandan
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  RPFTuner:
+    type: application
+    platform: iOS
+    sources:
+      - path: RPFTuner
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pydandan.rpftuner
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: RPFTuner/Info.plist
+      properties:
+        CFBundleDisplayName: RPF Tuner
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
