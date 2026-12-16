@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><title>Makegraphics</title>
-<meta name="claude:search" content="Công cụ chạy ngay trong trình duyệt để mở file mod đồ họa .rpf, chỉnh thông số bầu trời, nắng, mây, mưa và sương bằng thanh trượt, bộ chọn màu hoặc sửa mã, rồi xuất lại file .rpf. Có ảnh mô phỏng kiểu game và 3D xoay được, đổi theo thông số, thẻ ảnh theo thời tiết và theo giờ, chụp ảnh, thanh giảm chói mặt trời. Phần sửa mã dùng tên tiếng Việt, lọc theo nhóm, biểu đồ theo giờ, nút tăng giảm nhanh, hoàn tác và vài phong cách có sẵn.">
+<meta name="claude:search" content="Công cụ chạy ngay trong trình duyệt để mở file mod đồ họa .rpf, chỉnh thông số bầu trời, nắng, mây, mưa và sương bằng thanh trượt, bộ chọn màu hoặc sửa mã, rồi xuất lại file .rpf. Có ảnh mô phỏng kiểu game và 3D xoay được, đổi theo thông số, thẻ ảnh theo thời tiết và theo giờ, chụp ảnh, thanh giảm chói mặt trời, trộn nhiều mod thành một file. Phần sửa mã dùng tên tiếng Việt, lọc theo nhóm, biểu đồ theo giờ, nút tăng giảm nhanh, hoàn tác và vài phong cách có sẵn.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,8 +41,8 @@ body{margin:0 auto;max-width:640px;padding:0 16px calc(36px + env(safe-area-inse
 .gl input[type=range]{width:100%;margin:12px 0 4px}.gl .m{margin:4px 0 0;font-size:13px}
 .er{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,90,90,.12);border:1px solid rgba(255,100,100,.55);color:var(--fg);font-size:14px;line-height:1.5;word-break:break-word}
 #f{width:100%;font-size:14px;color:var(--mut)}
-#f::file-selector-button{margin-right:12px;padding:12px 18px;border:0;border-radius:12px;background:var(--ac);color:var(--on);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
-.loaded .drop{padding:12px 14px}.loaded .drop b,.loaded .drop .m{display:none}
+#f::file-selector-button,#mf::file-selector-button{margin-right:12px;padding:12px 18px;border:0;border-radius:12px;background:var(--ac);color:var(--on);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.loaded #vE .drop{padding:12px 14px}.loaded #vE .drop b,.loaded #vE .drop .m{display:none}
 .how{list-style:none;counter-reset:s;margin:24px 0 0;padding:0;display:grid;gap:14px}
 .how li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;color:var(--mut);font-size:15px;line-height:1.45}
 .how li::before{content:counter(s);flex:none;width:26px;height:26px;margin-top:-1px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--on);font-weight:800;font-size:13px}
@@ -171,6 +171,22 @@ details.opts[open] summary::after{content:"–"}
 .sec.go{margin-top:36px;padding:20px;border:1.5px solid transparent;border-radius:24px;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,var(--ac),#ff7a59,#8b6cff) border-box}
 button.go{width:100%;padding:15px;border:0;border-radius:16px;font-size:17px;font-weight:800;color:var(--on);background:linear-gradient(100deg,var(--ac),#ff7a59)}
 .sec.go .m:last-child{margin-top:10px}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:16px 0 0;padding:4px;border-radius:16px;background:var(--well);border:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:11px 8px;border-radius:12px;color:var(--mut);font-size:15px;font-weight:600}
+.tabs button.on{background:var(--ac);color:var(--on);font-weight:700}
+#mld{margin:10px 0 0}
+.mxs{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:10px 10px 10px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.mxb{flex:none;min-width:34px;height:30px;padding:0 9px;border-radius:99px;display:grid;place-items:center;background:var(--well);color:var(--mut);font-size:13px;font-weight:700}
+.mxb.base{background:var(--ac);color:var(--on)}
+.mxt{flex:1;min-width:0}.mxt b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mxt .m{display:block;margin:1px 0 0;font-size:13px}
+.mxk{flex:none;width:36px;height:36px;padding:0;border-radius:10px;font-size:13px}
+.mxc{display:grid;gap:8px;margin:12px 0 0;padding:12px;border-radius:16px;background:var(--well);border:1px solid var(--line)}
+.mxc .mxl b{font-size:15px}.mxc .mxl .m{display:block;margin:0;font-size:13px}.mxc select{background-color:var(--panel)}
+.mxsum{margin:6px 0 0;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}.mxsum p{margin:4px 0;font-size:14px;color:var(--mut)}.mxsum p.mxbig{color:var(--fg);font-size:16px;font-weight:600;margin:0 0 6px}
+.mxf{font-size:13px;color:var(--mut);padding:7px 0;border-top:1px solid var(--line);word-break:break-all}
+.mxa{display:grid;gap:10px;margin:18px 0 0}
+#vM{margin-top:8px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171a4a"/><stop offset=".34" stop-color="#4b3b8f"/><stop offset=".58" stop-color="#d4587c"/><stop offset=".78" stop-color="#ff9d5c"/><stop offset="1" stop-color="#ffd98c"/></linearGradient>
@@ -202,6 +218,8 @@ button.go{width:100%;padding:15px;border:0;border-radius:16px;font-size:17px;fon
 <span class="tag tgl">Gốc</span><span class="tag tgr">Đã chỉnh</span>
 <div class="ht"><h1>Makegraphics</h1><p>Chỉnh sửa đồ họa game, xuất lại file mod.</p><span class="by">py dandan</span></div>
 </header>
+<nav class="tabs" role="tablist" aria-label="Chế độ"><button id="tE" class="on" role="tab" aria-selected="true">✏️ Chỉnh sửa</button><button id="tM" role="tab" aria-selected="false">🧬 Trộn mod</button></nav>
+<div id="vE">
 <div class="drop"><b>Mở file mod</b><p class="m">Chọn file .rpf trong thư mục mods. File được xử lý ngay trên máy bạn, không tải lên đâu cả.</p><input type="file" id="f"><p class="m" id="ld" role="status"></p><p class="er" id="er" role="alert" hidden></p></div>
 <ol class="how" id="intro"><li><span><b>Mở file</b> .rpf mod mà bạn đang dùng.</span></li><li><span><b>Chỉnh</b> bằng thanh trượt hoặc bộ chọn màu, cảnh 3D đổi theo ngay.</span></li><li><span><b>Xuất</b> lại file .rpf rồi bỏ vào thư mục mods.</span></li></ol>
 <div id="app" hidden>
@@ -256,6 +274,11 @@ button.go{width:100%;padding:15px;border:0;border-radius:16px;font-size:17px;fon
 <div id="ev" class="r" hidden></div></section>
 <section class="sec go"><h2 style="margin-bottom:12px"><span style="font-size:20px">📦</span>Xuất file</h2>
 <button id="be" class="go">Xuất file .rpf</button><p class="m" id="msg">Xuất lại file .rpf đã chỉnh để bỏ vào thư mục mods.</p></section>
+</div>
+</div>
+<div id="vM" hidden>
+<div class="drop"><b>Trộn nhiều file mod thành một</b><p class="m">Chọn từ 2 file .rpf trở lên (bấm Chọn rồi chạm từng file). Mỗi file giữ nguyên cấu trúc thư mục của nó, chỗ nào trùng nhau thì được trộn tự động.</p><input type="file" id="mf" multiple><p class="m" id="mld" role="status"></p><p class="er" id="mer" role="alert" hidden></p></div>
+<div id="ms"></div><p class="m" id="mh"></p><div id="mx" hidden></div>
 </div>
 <script>
 //CORE
@@ -324,7 +347,8 @@ $('#f').addEventListener('click',e=>{try{e.target.value=''}catch(z){}});
 function er(x,f){let m=typeof x=='string'?x:'Không đọc được file ('+((x&&x.name)||'lỗi')+': '+String((x&&x.message)||x).slice(0,160)+')';
  if(f){m+=' · File: '+f.name+' · Cỡ: '+(f.size/1048576).toFixed(1)+' MB';if(f.size>350*1048576)m+='. File rất lớn, iPhone có thể không đủ bộ nhớ.'}
  const e=$('#er');e.textContent=m;e.hidden=false}
-$('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+$('#f').onchange=e=>{const f=e.target.files[0];if(f)openFile(f)};
+async function openFile(f){
  const ld=$('#ld'),ee=$('#er');ee.hidden=true;ld.textContent='Đang đọc '+f.name+' ('+(f.size/1048576).toFixed(1)+' MB)…';
  let step='đọc file';
  try{const buf=await f.arrayBuffer();
@@ -919,4 +943,221 @@ async function saveOut(name,blob){try{const nm=name.replace(/\.txt$/,''),wk=wind
 $('#be').onclick=async()=>{const m=$('#msg');
  try{const r=await saveOut(base+'_edit.rpf.txt',build());m.textContent=r=='ok'?'Đã lưu. Vào Tệp, đổi tên file và xóa đuôi .txt cuối cùng để còn .rpf.':r=='ipa'?'Chọn Lưu vào Tệp trong bảng vừa hiện.':r=='dl'?'Đã tạo '+base+'_edit.rpf':r}
  catch(x){m.textContent=typeof x=='string'?x:'Không xuất được file.'}};
+/* ===== Trộn mod: gộp nhiều file .rpf thành một, giữ nguyên cấu trúc từng file ===== */
+const MXT=/\.(xml|dat|meta|txt|json|ini|cfg)$/i,MXN=/^-?\d+\.?\d*(?:e[-+]?\d+)?$/i;
+function rpfRead(buf){
+ const u=buf instanceof Uint8Array?buf:new Uint8Array(buf),d=new DataView(u.buffer,u.byteOffset,u.byteLength);
+ if(u.length<16)throw'File trống hoặc bị cắt cụt, không phải file RPF7';
+ if(d.getUint32(0,true)!=0x52504637)throw'Đây không phải file RPF7 (4 byte đầu: '+[0,1,2,3].map(k=>u[k].toString(16).padStart(2,'0')).join(' ')+')';
+ const n=d.getUint32(4,true),enc=d.getUint32(12,true);
+ if(enc&&enc!=0x4E45504F)throw'File RPF này bị mã hoá (mã '+enc.toString(16)+'), chưa hỗ trợ';
+ const ns=16+n*16;if(!n||ns>u.length)throw'Bảng file bị cắt cụt hoặc hỏng';
+ const nm=o=>{let e=ns+o,s='';while(e<u.length&&u[e])s+=String.fromCharCode(u[e++]);return s};
+ const E=[];
+ for(let i=0;i<n;i++){const b=16+i*16;
+  if(d.getUint32(b+4,true)==0x7FFFFF00)E.push({dir:1,n:nm(d.getUint32(b,true)),idx:d.getUint32(b+8,true),cnt:d.getUint32(b+12,true)});
+  else{const o=u[b+5]|u[b+6]<<8|u[b+7]<<16;E.push({n:nm(d.getUint16(b,true)),raw:u.slice(b,b+16),res:!!(o&0x800000),size:u[b+2]|u[b+3]<<8|u[b+4]<<16,us:d.getUint32(b+8,true),off:o&0x7FFFFF})}}
+ if(!E[0].dir)throw'File RPF bị hỏng (không có thư mục gốc)';
+ const files=[],dirs=[],seen=new Set();
+ const w=(i,pre)=>{if(i>=n||seen.has(i))throw'File RPF bị hỏng (bảng thư mục sai)';seen.add(i);const e=E[i];
+  if(!e.dir){const p=pre+e.n;
+   if(e.res&&e.size==0xFFFFFF)throw'Có resource lớn ('+p+'), chưa hỗ trợ trộn';
+   const L=e.res||e.size?e.size:e.us,s=e.off*512;
+   if(s+L>u.length)throw'File RPF bị cắt cụt (thiếu dữ liệu của '+p+')';
+   files.push({p,raw:e.raw,res:e.res,data:u.subarray(s,s+L),txt:!e.res&&!e.size&&MXT.test(p)});return}
+  const b=i?pre+e.n+'/':pre;if(i)dirs.push(b.slice(0,-1));
+  for(let j=e.idx;j<e.idx+e.cnt;j++)w(j,b)};
+ w(0,'');
+ return{files,dirs,enc}}
+function rpfWrite(files,dirs,enc){
+ const root={n:'',dir:1,ch:new Map()},mk=a=>{let c=root;for(const p of a){const k=p.toLowerCase()+'/';let x=c.ch.get(k);if(!x){x={n:p,dir:1,ch:new Map()};c.ch.set(k,x)}c=x}return c};
+ for(const d of dirs)mk(d.split('/'));
+ for(const f of files){const a=f.p.split('/'),nm=a.pop();mk(a).ch.set(nm.toLowerCase(),{n:nm,f})}
+ const ents=[root],q=[root];
+ while(q.length){const d=q.shift(),ch=[...d.ch.values()].sort((a,b)=>{const x=a.n.toLowerCase(),y=b.n.toLowerCase();return x<y?-1:x>y?1:0});
+  d.idx=ents.length;d.cnt=ch.length;for(const c of ch){ents.push(c);if(c.dir)q.push(c)}}
+ const n=ents.length;let nl=0;const no=ents.map(e=>{const o=nl;nl+=e.n.length+1;return o});
+ const nlp=(nl+15)&~15,hd=16+n*16+nlp;let pos=Math.ceil(hd/512);
+ for(const e of ents)if(!e.dir){e.blk=pos;pos+=Math.ceil(e.f.data.length/512)}
+ const out=new Uint8Array(pos*512),dv=new DataView(out.buffer);
+ dv.setUint32(0,0x52504637,true);dv.setUint32(4,n,true);dv.setUint32(8,nlp,true);dv.setUint32(12,enc||0,true);
+ ents.forEach((e,i)=>{const b=16+i*16;
+  if(e.dir){dv.setUint32(b,no[i],true);dv.setUint32(b+4,0x7FFFFF00,true);dv.setUint32(b+8,e.idx,true);dv.setUint32(b+12,e.cnt,true)}
+  else{const f=e.f;if(no[i]>0xFFFF)throw'Quá nhiều file để ghi vào một file RPF';
+   out.set(f.raw,b);dv.setUint16(b,no[i],true);
+   out[b+5]=e.blk&255;out[b+6]=e.blk>>8&255;out[b+7]=(e.blk>>16&127)|(f.res?128:0);
+   if(f.ed){out[b+2]=out[b+3]=out[b+4]=0;dv.setUint32(b+8,f.data.length,true)}
+   out.set(f.data,e.blk*512)}
+  for(let k=0;k<e.n.length;k++)out[16+n*16+no[i]+k]=e.n.charCodeAt(k)});
+ return out}
+/* gợi ý "chuyên về" từ tên file và tên mod (không đọc mô tả dài vì hay quảng cáo chung chung) */
+const MXH=[['wat',/rain|puddle|reflect|\bwet|water|\bmua\b|nuoc|phan chieu/],['cloud',/cloud|\bmay\b/],['sky',/\bsky|bau troi|sunset|sunrise|hoang hon|binh minh/],['sun',/glare|giam tia|\btia\b|\bsun|\bnang\b|flare|lighting|anh sang/],['fog',/\bfog|suong|mist|haze/],['col',/colou?r|tonemap|reshade|\bgrad|\blut\b|bloom|\bhdr\b|\bmau\b|hau ky/]];
+function mxHint(s){const t=norm(s).replace(/[_\-.]+/g,' ');return new Set(MXH.filter(([,r])=>r.test(t)).map(x=>x[0]))}
+const mxCat=n=>{const c=cat(n);return c=='oth'&&/reflect|puddle|rain|wet|splash|ripple|drip|water/i.test(n)?'wat':c};
+const mxFileCat=p=>/cloud/i.test(p)?'cloud':/lensflare|light/i.test(p)?'sun':/water|rain|puddle|wet|emitter|weather|vfx/i.test(p)?'wat':/fog|mist/i.test(p)?'fog':'oth';
+/* chọn nguồn cho một nhóm thông số: idxs là các nguồn đều có thông số này (theo thứ tự ưu tiên) */
+function mxPick(c,idxs,sel,S){const o=sel[c]||'auto';
+ if(o=='mix')return{mix:idxs};
+ if(o[0]=='s'&&idxs.includes(+o.slice(1)))return{take:+o.slice(1)};
+ const sp=idxs.filter(i=>S[i].h.has(c));
+ return sp.length==1?{take:sp[0]}:sp.length>1?{mix:sp}:{take:idxs[0]}}
+const mxEq=(a,b)=>a.vals&&b.vals?a.vals.length==b.vals.length&&a.vals.every((x,i)=>+x==+b.vals[i]):a.val.trim()==b.val.trim();
+function mxScan(t,fmt){const it=[],oc={};
+ const add=(tag,s,e,ne,vs,ve,val,vals)=>{const k=tag+'#'+(oc[tag]=(oc[tag]||0)+1);it.push({key:k,tag,s,e,ne,vs,ve,val,vals})};
+ if(fmt=='x'){const re=/<([A-Za-z_][\w.:-]*)>([^<]*)<\/\1>/g;let m;
+  while(m=re.exec(t)){const val=m[2],vs=m.index+m[1].length+2,tk=val.trim().split(/\s+/),num=tk[0]!==''&&tk.every(x=>MXN.test(x));
+   add(m[1],m.index,m.index+m[0].length,m.index+m[0].length,vs,vs+val.length,val,num?tk:null)}}
+ else{let ls=0;
+  for(const ln of t.split('\n')){const c=ln.replace(/\r+$/,'');
+   if(!/^[ \t]*#/.test(c)){const m=/^([ \t]*)([A-Za-z0-9_.\-]+)((?:[ \t]+-?\d+\.?\d*(?:e[-+]?\d+)?)+)(?=[ \t]*(?:#.*)?$)/i.exec(c);
+    if(m){const vs=ls+m[1].length+m[2].length;add(m[2],ls,ls+c.length,ls+ln.length+1,vs,vs+m[3].length,m[3],m[3].trim().split(/\s+/))}}
+   ls+=ln.length+1}}
+ return it}
+const mxTok=(tpl,vals)=>{let j=0;return tpl.replace(/\S+/g,()=>vals[j++])};
+function mxText(prov,sel,S,path){
+ const fmt=/\.dat$/i.test(path)?'d':'x',A=prov.map(p=>mxScan(p.t,fmt));
+ if(A[0].length<3)return null;
+ const M=A.map(a=>{const m=new Map();for(const it of a)m.set(it.key,it);return m});
+ if(fmt=='x')for(let k=1;k<A.length;k++){let d=0;for(const key of M[k].keys())if(!M[0].has(key))d++;for(const key of M[0].keys())if(!M[k].has(key))d++;if(d>Math.max(5,.03*A[0].length))return null}
+ const t0=prov[0].t,ed=[],cc={};let oc=0,nIns=0,nMix=0,nTake=0;
+ for(const it of A[0]){
+  const vs=prov.map((p,k)=>M[k].get(it.key)||null);
+  if(!vs.some(v=>v&&v!==it&&!mxEq(v,it)))continue;
+  const c=mxCat(it.tag),have=[];vs.forEach((v,k)=>{if(v)have.push(k)});
+  let pk=mxPick(c,have.map(k=>prov[k].si),sel,S);
+  cc[c]=(cc[c]||0)+1;let nvl=null;
+  if(pk.mix){const vv=pk.mix.map(si=>vs[prov.findIndex(p=>p.si==si)]);
+   if(vv.every(v=>v.vals&&v.vals.length==vv[0].vals.length)){
+    const a=vv[0].vals.map((_,j)=>{const x=vv.map(v=>+v.vals[j]);return x.every(y=>y==x[0])?vv[0].vals[j]:String(+(x.reduce((p,q)=>p+q,0)/x.length).toFixed(6))});
+    nvl=it.vals&&it.vals.length==a.length?mxTok(it.val,a):a.join(' ');nMix++}
+   else pk={take:pk.mix[0]}}
+  if(!nvl&&pk.take!=null){const f=vs[prov.findIndex(p=>p.si==pk.take)];
+   if(f!==it){nvl=it.vals&&f.vals&&it.vals.length==f.vals.length?mxTok(it.val,f.vals):f.val;nTake++}}
+  if(nvl!=null&&nvl!==it.val)ed.push({pos:it.vs,end:it.ve,t:nvl,o:oc++})}
+ /* thông số chỉ có ở mod khác: chèn vào đúng chỗ (sau thông số đứng trước nó) để file vẫn đủ như bản gốc */
+ const done=new Set(M[0].keys()),at=new Map();
+ const eol=fmt=='d'?(t0.slice(A[0][0].e,A[0][0].ne)||'\n'):'',ws0=fmt=='x'?(/\s*$/.exec(t0.slice(0,A[0][0].s))||[''])[0]:'';
+ for(let k=1;k<A.length;k++){const t=prov[k].t;let prev=null;
+  for(const it of A[k]){
+   if(done.has(it.key)){prev=it;continue}
+   done.add(it.key);
+   let pos,txt,tail=false;const pa=prev&&(M[0].get(prev.key)||at.get(prev.key));
+   if(fmt=='x'){const ws=(/\s*$/.exec(t.slice(0,it.s))||[''])[0],el=t.slice(it.s,it.e);
+    if(pa){pos=pa.pos!=null?pa.pos:pa.e;txt=ws+el}else{pos=A[0][0].s;txt=el+ws0}}
+   else{const el=t.slice(it.s,it.e);
+    if(pa){if(pa.pos!=null){pos=pa.pos;txt=pa.tail?eol+el:el+eol}else if(pa.ne>t0.length){pos=t0.length;txt=eol+el;tail=true}else{pos=pa.ne;txt=el+eol}}else{pos=A[0][0].s;txt=el+eol}}
+   at.set(it.key,{pos,tail:tail||(prev&&at.get(prev.key)&&at.get(prev.key).tail)||false});ed.push({pos,end:pos,t:txt,o:oc++});nIns++;prev=it}}
+ if(!ed.length)return{t:t0,n:0,cc,ins:0,mix:0,take:0};
+ ed.sort((a,b)=>b.pos-a.pos||b.o-a.o);
+ let out=t0;for(const e of ed)out=out.slice(0,e.pos)+e.t+out.slice(e.end);
+ return{t:out,n:Object.values(cc).reduce((p,q)=>p+q,0),cc,ins:nIns,mix:nMix,take:nTake}}
+const mxSame=(a,b)=>{if(a.length!=b.length)return false;for(let i=0;i<a.length;i++)if(a[i]!=b[i])return false;return true};
+const mxDec=d=>({bom:d[0]==0xEF&&d[1]==0xBB&&d[2]==0xBF,t:new TextDecoder().decode(d)});
+const mxEnc=(t,bom)=>{const b=new TextEncoder().encode(t);if(!bom)return b;const o=new Uint8Array(b.length+3);o.set([0xEF,0xBB,0xBF]);o.set(b,3);return o};
+function mxJson(pv,S,nf){
+ try{const J=pv.map(x=>JSON.parse(mxDec(x.f.data).t)),b=Object.assign({},J[0]),pick=k=>J.map(j=>j[k]).filter(v=>v!=null&&v!==''),arr=k=>[...new Set(J.flatMap(j=>Array.isArray(j[k])?j[k]:[]))];
+  const nm=J.map((j,i)=>j.title||j.name||S[pv[i].si].name);
+  b.name=('mix_'+J.map((j,i)=>String(j.name||S[pv[i].si].name).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')).join('_')).slice(0,64);
+  b.title=('Mix: '+nm.join(' + ')).slice(0,160);
+  b.author=[...new Set(pick('author').flatMap(a=>String(a).split(/\s*,\s*/)))].join(', ');
+  b.version='1.0';
+  b.description='Trộn tự động bằng Makegraphics (py dandan) từ '+J.length+' mod:\n'+J.map((j,i)=>'- '+nm[i]+(j.author?' ('+j.author+')':'')).join('\n');
+  b.source=pick('source').join(' + ');b.package=pick('package').join(' + ');
+  b.files=nf;b.etc=J.some(j=>j.etc);b.textureBytes=J.reduce((p,j)=>p+(+j.textureBytes||0),0);
+  b.leftOut=arr('leftOut');b.warnings=arr('warnings');b.changed=arr('changed').concat('Trộn bởi Makegraphics: '+nm.join(' + '));
+  return JSON.stringify(b,null,1)}
+ catch(e){return null}}
+function mxCore(R,S,sel,dep,st){
+ const map=new Map(),dirs=new Map();
+ for(const r of R){for(const f of r.files){const k=f.p.toLowerCase();let a=map.get(k);if(!a)map.set(k,a=[]);a.push({si:r.si,f})}
+  for(const d of r.dirs){const k=d.toLowerCase();if(!dirs.has(k))dirs.set(k,d)}}
+ const out=[];let jp=null;
+ const bump=(c,n)=>{st.cats[c]=(st.cats[c]||0)+n};
+ for(const[k,pv]of map){const f0=pv[0].f;
+  if(pv.length==1){out.push(f0);st.uniq++;continue}
+  if(pv.every(x=>mxSame(x.f.data,f0.data))){out.push(f0);st.same++;continue}
+  if(k=='mod.json'){jp=pv;continue}
+  if(/\.rpf$/.test(k)&&dep<3){
+   try{const R2=pv.map(x=>({si:x.si,...rpfRead(x.f.data)})),o=mxCore(R2,S,sel,dep+1,st);
+    out.push({p:f0.p,raw:f0.raw,res:false,ed:1,data:rpfWrite(o.files,o.dirs,R2[0].enc)});st.nested++;st.files.push({p:f0.p,kind:'rpf lồng nhau'});continue}catch(e){}}
+  if(pv.every(x=>x.f.txt)){
+   const dc=pv.map(x=>({si:x.si,...mxDec(x.f.data)})),m=mxText(dc,sel,S,f0.p);
+   if(m){out.push({p:f0.p,raw:f0.raw,res:false,ed:1,txt:true,data:mxEnc(m.t,dc[0].bom)});st.merged++;
+    for(const c in m.cc)bump(c,m.cc[c]);
+    st.files.push({p:f0.p,kind:'trộn',n:m.n,ins:m.ins,mix:m.mix,take:m.take});continue}}
+  const c=mxFileCat(f0.p),pk=mxPick(c,pv.map(x=>x.si),sel,S),si=pk.take!=null?pk.take:pk.mix[0];
+  out.push(pv.find(x=>x.si==si).f);st.whole++;bump(c,1);st.files.push({p:f0.p,kind:'nguyên file',from:si})}
+ if(jp){const nf=out.filter(f=>f.p.toLowerCase()!='mod.json').length,t=mxJson(jp,S,nf),f0=jp[0].f;
+  if(t){out.push({p:f0.p,raw:f0.raw,res:false,ed:1,txt:true,data:mxEnc(t,false)});st.files.push({p:f0.p,kind:'gộp tên mod'})}
+  else{out.push(f0);st.files.push({p:f0.p,kind:'giữ của '+S[jp[0].si].name})}}
+ return{files:out,dirs:[...dirs.values()]}}
+/* S: các nguồn theo thứ tự ưu tiên (nguồn đầu là nền); sel: lựa chọn theo nhóm */
+function mxRun(S,sel){
+ const st={uniq:0,same:0,merged:0,whole:0,nested:0,cats:{},files:[]};
+ const o=mxCore(S.map((s,i)=>({si:i,files:s.r.files,dirs:s.r.dirs})),S,sel,0,st);
+ return{bytes:rpfWrite(o.files,o.dirs,S[0].r.enc),st,count:o.files.length}}
+
+/* ===== Giao diện trộn mod ===== */
+let MXS=[],MXSEL={},MXR=null,MXB=0;const MXC=Object.fromEntries(CATS);
+const mxNm=s=>s.title||s.name,mxSh=s=>{const t=mxNm(s);return t.length>22?t.slice(0,21)+'…':t},mxMB=n=>(n/1048576).toFixed(n<1048576?2:1);
+function tabTo(k){const m=k=='m';$('#vE').hidden=m;$('#vM').hidden=!m;$('#tE').classList.toggle('on',!m);$('#tM').classList.toggle('on',m);$('#tE').setAttribute('aria-selected',String(!m));$('#tM').setAttribute('aria-selected',String(m));window.scrollTo(0,0)}
+$('#tE').onclick=()=>tabTo('e');$('#tM').onclick=()=>tabTo('m');
+$('#mf').addEventListener('click',e=>{try{e.target.value=''}catch(z){}});
+$('#mf').onchange=e=>{const fs=[...e.target.files];if(fs.length)mxAdd(fs)};
+async function mxAdd(fs){
+ const ld=$('#mld'),er=$('#mer'),bad=[],add=[],first=!MXS.length;er.hidden=true;
+ for(let i=0;i<fs.length;i++){const f=fs[i];ld.textContent='Đang đọc '+f.name+' ('+(i+1)+'/'+fs.length+')…';await new Promise(r=>setTimeout(r,0));
+  try{if(MXS.some(s=>s.fn==f.name&&s.size==f.size)||add.some(s=>s.fn==f.name&&s.size==f.size)){bad.push(f.name+': đã có trong danh sách');continue}
+   const r=rpfRead(await f.arrayBuffer());let title='';
+   const j=r.files.find(x=>x.p.toLowerCase()=='mod.json');if(j)try{const o=JSON.parse(mxDec(j.data).t);title=String(o.title||o.name||'')}catch(z){}
+   const name=f.name.replace(/\.rpf(\.txt)?$/i,'');
+   add.push({fn:f.name,name,title,r,size:f.size,h:mxHint(name+' '+title)})}
+  catch(x){bad.push(f.name+': '+(typeof x=='string'?x:'không đọc được ('+String((x&&x.message)||x).slice(0,120)+')'))}}
+ if(first)add.sort((a,b)=>b.r.files.length-a.r.files.length);
+ MXS.push(...add);MXSEL={};ld.textContent='';
+ if(bad.length){er.textContent=bad.join(' · ');er.hidden=false}
+ mxGo()}
+function mxGo(){MXR=null;const id=++MXB;
+ if(MXS.length<2){mxView();return}
+ $('#mld').textContent='Đang trộn…';mxView();
+ setTimeout(()=>{if(id!=MXB)return;
+  try{MXR=mxRun(MXS,MXSEL);$('#mld').textContent=''}
+  catch(x){$('#mld').textContent='';const er=$('#mer');er.textContent='Không trộn được: '+(typeof x=='string'?x:String((x&&x.message)||x).slice(0,160));er.hidden=false}
+  mxView()},30)}
+function mxMove(i,d){const j=i+d;if(j<0||j>=MXS.length)return;[MXS[i],MXS[j]]=[MXS[j],MXS[i]];MXSEL={};mxGo()}
+const mxAuto=c=>{const sp=MXS.filter(s=>s.h.has(c));return sp.length==1?'lấy từ '+mxSh(sp[0]):sp.length>1?'trộn '+sp.map(mxSh).join(' + '):'theo mod nền'};
+function mxView(){
+ const L=$('#ms');L.textContent='';
+ MXS.forEach((s,i)=>{const r=h('div','','mxs'),t=h('div','','mxt'),sp=[...s.h].map(c=>MXC[c]).join(', ');
+  t.append(h('b',mxNm(s)),h('span',s.r.files.length+' file · '+mxMB(s.size)+' MB'+(sp?' · chuyên: '+sp:''),'m'));
+  const up=h('button','▲','mxk'),dn=h('button','▼','mxk'),rm=h('button','✕','mxk');
+  up.disabled=!i;dn.disabled=i==MXS.length-1;up.setAttribute('aria-label','Đưa lên');dn.setAttribute('aria-label','Đưa xuống');rm.setAttribute('aria-label','Bỏ file này');
+  up.onclick=()=>mxMove(i,-1);dn.onclick=()=>mxMove(i,1);rm.onclick=()=>{MXS.splice(i,1);MXSEL={};mxGo()};
+  r.append(h('b',i?String(i+1):'Nền','mxb'+(i?'':' base')),t,up,dn,rm);L.append(r)});
+ const hn=$('#mh'),X=$('#mx');X.textContent='';
+ hn.textContent=!MXS.length?'':MXS.length<2?'Chọn thêm ít nhất 1 file nữa để trộn.':MXR?'Mod đứng đầu là mod nền. Dùng ▲ ▼ để đổi thứ tự ưu tiên.':'';
+ X.hidden=!MXR;if(!MXR)return;
+ const st=MXR.st,sum=h('div','','mxsum');
+ sum.append(h('p','Gộp '+MXS.length+' mod thành 1 file RPF: '+MXR.count+' file, '+mxMB(MXR.bytes.length)+' MB.','mxbig'));
+ if(st.uniq)sum.append(h('p',st.uniq+' file chỉ có ở một mod: giữ nguyên, đúng thư mục cũ.'));
+ if(st.same)sum.append(h('p',st.same+' file giống hệt nhau giữa các mod: chỉ giữ một bản.'));
+ if(st.merged)sum.append(h('p',st.merged+' file được trộn từng thông số, vẫn giữ nguyên cấu trúc file.'));
+ if(st.nested)sum.append(h('p',st.nested+' file RPF lồng bên trong cũng được trộn.'));
+ if(st.whole)sum.append(h('p',st.whole+' file khác nhau nhưng không trộn từng thông số được: lấy nguyên file của mod phù hợp nhất.'));
+ if(MXS.length>1&&!st.merged&&!st.whole&&!st.nested)sum.append(h('p','Các mod không trùng nhau ở thông số nào nên ghép lại là xong.'));
+ X.append(h('h3','Kết quả','sh'),sum);
+ const cs=CATS.map(x=>x[0]).filter(c=>st.cats[c]);
+ if(cs.length){X.append(h('h3','Chỗ các mod khác nhau','sh'),h('p','Chọn mod được ưu tiên ở từng nhóm. "Tự động" ưu tiên mod chuyên về nhóm đó, còn lại theo mod nền.','m'));
+  for(const c of cs){const row=h('div','','mxc'),l=h('div','','mxl'),sel=document.createElement('select');
+   l.append(h('b',MXC[c]),h('span',st.cats[c]+' thông số khác nhau','m'));sel.setAttribute('aria-label','Nhóm '+MXC[c]);
+   const opt=(v,t)=>{const o=h('option',t);o.value=v;sel.append(o)};
+   opt('auto','Tự động ('+mxAuto(c)+')');opt('mix','Trộn đều');MXS.forEach((s,i)=>opt('s'+i,'Lấy từ '+mxSh(s)));
+   sel.value=MXSEL[c]||'auto';sel.onchange=()=>{MXSEL[c]=sel.value;mxGo()};row.append(l,sel);X.append(row)}}
+ const dt=document.createElement('details');dt.className='opts';dt.append(h('summary','Chi tiết từng file'));
+ for(const f of st.files)dt.append(h('div',f.p+' — '+(f.kind=='trộn'?f.n+' thông số khác nhau'+(f.ins?', thêm '+f.ins+' thông số chỉ có ở mod khác':''):f.kind=='nguyên file'?'lấy nguyên file từ '+mxSh(MXS[f.from]):f.kind),'mxf'));
+ X.append(dt);
+ const act=h('div','','mxa'),go=h('button','Xuất file .rpf đã trộn','go'),op=h('button','Xem và chỉnh trong trình mô phỏng','pri'),mg=h('p','','m');mg.id='mmsg';
+ go.onclick=async()=>{try{const r=await saveOut('Makegraphics_mix.rpf.txt',new Blob([MXR.bytes]));mg.textContent=r=='ok'?'Đã lưu. Vào Tệp, đổi tên file và xóa đuôi .txt cuối cùng để còn .rpf.':r=='ipa'?'Chọn Lưu vào Tệp trong bảng vừa hiện.':r=='dl'?'Đã tạo Makegraphics_mix.rpf':r}catch(x){mg.textContent=typeof x=='string'?x:'Không xuất được file.'}};
+ op.onclick=()=>{tabTo('e');openFile(new File([MXR.bytes],'Makegraphics_mix.rpf'))};
+ act.append(go,op,mg,h('p','Chỉ dùng cho riêng bạn. Nhiều mod không cho đăng lại, nên tên tác giả của mọi mod đã được giữ trong mod.json.','m'));X.append(act)}
 </script></body></html>
