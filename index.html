@@ -968,7 +968,7 @@ body[data-hbg="mine"] .hero .sc{display:none}
 /* ======= Màn hình riêng của từng mục chỉnh sửa ======= */
 body[data-solo] #intro,body[data-solo] .esg{display:none}
 body[data-solo] #app>.sec{display:none}
-body[data-solo="color"] #app>#eS2,body[data-solo="sliders"] #app>#eS1,body[data-solo="find"] #app>#eS3,body[data-solo="code"] #app>#eS4,body[data-solo="export"] #app>#eS5{display:block}
+body[data-solo="color"] #app>#eS2,body[data-solo="clouds"] #app>#eS6,body[data-solo="sliders"] #app>#eS1,body[data-solo="find"] #app>#eS3,body[data-solo="code"] #app>#eS4,body[data-solo="export"] #app>#eS5{display:block}
 body[data-solo="find"] #app>.stage,body[data-solo="code"] #app>.stage,body[data-solo="export"] #app>.stage,
 body[data-solo="find"] #pi,body[data-solo="code"] #pi,body[data-solo="export"] #pi,
 body[data-solo="find"] #scn,body[data-solo="code"] #scn,body[data-solo="export"] #scn,
@@ -1191,6 +1191,51 @@ button.xmfi.chg{border-color:var(--ac)}
 #vY details.opts p{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
 @media (max-width:360px){.xms{width:40px}.xmli{width:68px}.xmfr{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.xmswk,.xmswk::after{transition:none}}
+
+/* ===== Màu các tầng mây (mục eS6) ===== */
+#eS6 .clbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 6px}
+#eS6 .clbar .chip{min-height:38px}
+#eS6 .clbar .chip:disabled{opacity:.4}
+#eS6 .clmsg{flex:1 1 150px;margin:0;font-size:13px;line-height:1.35;min-height:1.35em}
+#eS6 .clhd{display:grid;gap:8px;margin:16px 0 6px}
+#eS6 .clhd .sub{margin:0}
+#eS6 .clhd select{width:100%}
+#eS6 .clc{margin:10px 0;padding:12px 12px 8px;border-radius:18px;background:var(--well);border:1px solid var(--line)}
+#eS6 .clh{display:flex;flex-direction:column;gap:2px;margin:0 0 10px}
+#eS6 .clh b{font-size:15.5px;letter-spacing:-.01em}
+#eS6 .clh .m{margin:0;font-size:12.5px;line-height:1.4}
+#eS6 .cls{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 6px}
+@media (max-width:359px){#eS6 .cls{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#eS6 .clx{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+#eS6 .clx input[type=color]{width:100%;height:38px;min-height:0;padding:0;border:2px solid var(--line);border-radius:12px;background:none;cursor:pointer}
+#eS6 .clx input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#eS6 .clx input[type=color]::-webkit-color-swatch{border:0;border-radius:9px}
+#eS6 .clx input[type=color]::-moz-color-swatch{border:0;border-radius:9px}
+#eS6 .clx.on input[type=color]{border-color:var(--ac,#8b6cff);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac,#8b6cff) 38%,transparent)}
+#eS6 .clt{min-height:30px;width:100%;padding:0 2px;border:0;border-radius:8px;background:none;box-shadow:none;font-size:12px;font-weight:600;color:var(--mut)}
+#eS6 .clx.on .clt{color:var(--fg)}
+#eS6 .cld{margin:8px 0 2px;padding:0;border:0;background:none}
+#eS6 .cld>summary{padding:8px 0;font-size:14px;font-weight:600}
+#eS6 .clr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:4px 0 10px}
+#eS6 .clr .clk{grid-column:1/-1;font-size:13px;color:var(--mut)}
+#eS6 .clw{display:flex;align-items:center;gap:10px;min-width:0}
+#eS6 .clw input{flex:1;min-width:0}
+#eS6 .clw output{flex:none;min-width:44px;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+#eS6 .clr2{display:grid;gap:10px;margin:0 0 6px}
+#eS6 .clpr{display:flex;align-items:center;gap:12px}
+#eS6 .clpr .clk{font-size:13px;color:var(--mut)}
+#eS6 input.clp{width:64px;height:38px;min-height:0;padding:0;border:2px solid var(--line);border-radius:12px;background:none}
+#eS6 input.clp::-webkit-color-swatch-wrapper{padding:0}
+#eS6 input.clp::-webkit-color-swatch{border:0;border-radius:9px}
+#eS6 .clchips{display:flex;flex-wrap:wrap;gap:6px}
+#eS6 .clchips .chip{min-height:34px;padding:6px 12px;font-size:13px}
+#eS6 .clbt{display:flex;flex-wrap:wrap;gap:8px}
+#eS6 .clbt .mini{flex:1 1 140px}
+#eS6 .clnote{margin:0;font-size:12.5px;line-height:1.4}
+#eS6 .clmore{margin:12px 0 0}
+#eS6 .clfoot{margin:14px 0 0;font-size:13px;line-height:1.45}
+body[data-solo="clouds"] #app>.scope{display:none}
+#soloNote .solonx{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
 </style></head><body data-tab="h">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1238"/><stop offset=".34" stop-color="#4b3b8f"/><stop offset=".58" stop-color="#d4587c"/><stop offset=".78" stop-color="#ff9d5c"/><stop offset="1" stop-color="#ffd98c"/></linearGradient>
@@ -1255,7 +1300,7 @@ button.xmfi.chg{border-color:var(--ac)}
 <div class="scr"></div><div class="cut"></div><div class="knob">‹›</div>
 <span class="tag tgl">Gốc</span><span class="tag tgr">Đã chỉnh</span>
 <div class="ht"><h2>Chỉnh sửa đồ họa game</h2><p>Mở file mod, chỉnh ánh sáng và bầu trời, rồi xuất lại.</p></div><a class="by" id="hBy" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer" aria-label="@ttxroy, tác giả. Mở Telegram"><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>@ttxroy</a><button type="button" class="cta" id="hCta">Bắt đầu chỉnh sửa<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-</div><div class="sech tgh"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Chỉnh sửa file mod</h3></div><div class="tg6" id="tgE"><button type="button" class="tl6" data-go="color"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span><span class="tt6"><b>Màu và ánh sáng</b><small>Trời, nắng, mây, sương</small></span></button><button type="button" class="tl6" data-go="sliders"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="tt6"><b>Thanh trượt</b><small>Giảm chói, chỉnh nhanh</small></span></button><button type="button" class="tl6" data-go="find"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span class="tt6"><b>Tìm và đổi</b><small>Một thông số, nhiều file</small></span></button><button type="button" class="tl6" data-go="code"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg></span><span class="tt6"><b>Sửa code</b><small>Thông số, tên dễ hiểu</small></span></button><button type="button" class="tl6" data-go="export"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg></span><span class="tt6"><b>Xuất file</b><small>Đổi .rpf, .oiv</small></span></button><button type="button" class="tl6" data-go="open"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><span class="tt6"><b>Mở file mod</b><small>Trình đầy đủ</small></span></button></div><div class="sech tgh"><h3><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>Công cụ</h3></div><div class="tg6" id="tgT"><button type="button" class="tl6" data-go="mix"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-mix"/></svg></span><span class="tt6"><b>Trộn mod</b><small>Gộp nhiều file</small></span></button><button type="button" class="tl6" data-go="check"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tt6"><b>Kiểm tra mod</b><small>File nào dùng được</small></span></button><button type="button" class="tl6" data-go="oiv"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-oiv"/></svg></span><span class="tt6"><b>Gói OIV</b><small>Nhập và xuất .oiv</small></span></button><button type="button" class="tl6" data-go="script"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg></span><span class="tt6"><b>Script</b><small>Sửa .dll và .ini</small></span></button><button type="button" class="tl6" data-go="log"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-log"/></svg></span><span class="tt6"><b>Đọc lỗi</b><small>Tìm chỗ sập, cách sửa</small></span></button><button type="button" class="tl6" data-go="pc"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-pc"/></svg></span><span class="tt6"><b>Từ PC</b><small>Chuyển mod cho iPhone</small></span></button><button type="button" class="tl6 wide" data-go="xml"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-xml"/></svg></span><span class="tt6"><b>Sửa XML</b><small>Đọc và sửa file XML, không cần biết code</small></span></button></div><div class="sech"><h3><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Dự án gần đây</h3><button type="button" class="lnk" id="hAll">Xem tất cả<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div><div class="rec" id="hRec"></div></div><div id="vP" hidden><p class="pgh" id="pNote"></p><button type="button" class="pri" id="pNew">Mở file mới</button><div class="rec" id="pList"></div><button type="button" class="chip" id="pClr" style="margin-top:14px">Xóa tất cả</button></div><div id="vG" hidden><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Giao diện</h3><p class="m">Chọn màu nền của app.</p><div class="sg3" role="group" aria-label="Giao diện"><button type="button" data-th="dark" aria-pressed="true">Tối</button><button type="button" data-th="light" aria-pressed="false">Sáng</button><button type="button" data-th="auto" aria-pressed="false">Theo máy</button></div><label class="sw"><span>Màu nhấn theo giờ trong ngày<small>Bật thì màu của app đổi theo giờ đang chọn ở cảnh mô phỏng.</small></span><input type="checkbox" id="gAcc"></label></section><section class="setc" id="setBg"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Ảnh nền Trang chủ</h3><p class="m">Chọn cảnh động có sẵn, ảnh tĩnh, hoặc ảnh, GIF, video của bạn.</p><div class="sg3" id="bgMode" role="group" aria-label="Ảnh nền"><button type="button" data-bg="anim" aria-pressed="true">Cảnh động</button><button type="button" data-bg="still" aria-pressed="false">Ảnh tĩnh</button><button type="button" data-bg="mine" aria-pressed="false">Của bạn</button></div><div id="bgMine" hidden><input type="file" id="bgF" accept="image/*,video/*" aria-label="Chọn ảnh, GIF hoặc video"><div class="bgrow"><input type="url" id="bgU" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hoặc dán link https tới ảnh, GIF, MP4"><button type="button" class="chip" id="bgUGo">Dùng link</button></div><div class="bgdim"><span>Làm tối nền</span><input type="range" id="bgDim" min="0" max="70" step="5" value="25" aria-label="Làm tối nền"></div><button type="button" class="btn2" id="bgClr">Xóa ảnh của tôi</button><p class="m" id="bgM" role="status"></p></div><p class="bgnote">Ảnh và video của GTA V thuộc Rockstar Games nên app không kèm sẵn. Bạn tự chọn ảnh, GIF hoặc video mình có. File chỉ lưu trên máy này.</p></section><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Dữ liệu</h3><p class="m">App nhớ vài file bạn mở gần đây ngay trên máy này để mở lại bằng một chạm. Không có gì được tải lên mạng.</p><button type="button" class="btn2" id="gClr">Xóa dự án gần đây</button><p class="m" id="gClrM" role="status"></p></section><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Về Makegraphics</h3><p class="ver"><b>Makegraphics</b><br>Tác giả: <a class="tgl" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer">@ttxroy</a><br>Mở, chỉnh và xuất file .rpf, .oiv. File được xử lý ngay trên máy bạn.</p><a class="btn2 tgb" id="tgBtn" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>Nhắn tác giả trên Telegram</a></section></div><div id="vL" hidden><div class="drop"><b>Đọc lỗi từ file .log</b><p class="m">Chọn file log của game (run.log, run.prev.log, crash-….txt, hoặc log của script). App đọc ngay trên máy: tìm chỗ sập, lỗi lặp lại, mod đã nạp, RAM, nhiệt và FPS. Kết quả là gợi ý, không chắc chắn tuyệt đối.</p><input type="file" id="lgF"><details class="opts" id="lgP"><summary>Hoặc dán nội dung log</summary><textarea id="lgT" rows="6" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Dán log vào đây"></textarea><div class="row"><button type="button" class="chip" id="lgGo">Đọc đoạn đã dán</button></div></details><p class="m" id="lgD" role="status"></p><p class="er" id="lgE" role="alert" hidden></p></div><div id="lgV"></div></div><div id="vX" hidden><div class="drop"><b>Chuyển mod từ PC cho bản iPhone</b><p class="m">Chọn mod tải về cho PC (.zip, .oiv, .rpf, .dll, .rar, .7z). App phân loại từng file, bỏ file thừa, sửa đường dẫn kiểu PC, đóng lại thành file bản iPhone nhận được rồi đọc lại để kiểm tra. Phần nào không chuyển được thì nói rõ vì sao.</p><input type="file" id="pcF" multiple><p class="m" id="pcD" role="status"></p><p class="er" id="pcE" role="alert" hidden></p></div><div id="pcV"></div><details class="opts"><summary>Bản của bạn nhận gì, không nhận gì</summary><p>Nhận: .rpf không mã hóa (bỏ vào thư mục mods), add-on dlc.rpf có setup2.xml, .oiv chỉ thêm file, .zip .rar .7z qua IMPORT MOD, script .NET (.dll) qua IMPORT SCRIPT.</p><p>Không nhận: .asi, .exe, DLL gốc của Windows, ReShade và ENB, RPF mã hóa kiểu PC (cần make_mod_rpf.py trên máy tính), .oiv sửa file gốc của game, bản Enhanced (chỉ nhận Legacy).</p><p>Trang này không đổi định dạng texture hay model: chúng được giữ nguyên từng byte và app tự chuyển khi nhập. Chưa thử trên máy của bạn.</p></details></div><div id="vY" hidden><div class="drop"><b>Đọc và sửa XML dễ hiểu</b><p class="m">Chọn file .xml, .meta hoặc .dat, hoặc một file .rpf có XML bên trong. App hiện từng thông số bằng tên tiếng Việt, kèm ô nhập, nút cộng trừ và bảng chọn màu. Bạn không cần biết code. Lưu xong là file mới, file gốc không bị đổi.</p><input type="file" id="xmF"><div class="row"><button type="button" class="chip" id="xmSample">Mở ví dụ để làm quen</button></div><details class="opts" id="xmP"><summary>Hoặc dán nội dung XML</summary><textarea id="xmPT" rows="6" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Dán nội dung XML vào đây"></textarea><div class="row"><button type="button" class="chip" id="xmPGo">Đọc đoạn đã dán</button></div></details><p class="m" id="xmD" role="status"></p><p class="er" id="xmE" role="alert" hidden></p></div><div id="xmV"></div><details class="opts"><summary>XML là gì? Cách dùng nhanh</summary><p>XML là file chữ có các thẻ như &lt;độ_sáng value="0.5"/&gt;. Game đọc các thẻ này để biết độ sáng, màu, tốc độ... Bạn chỉ cần đổi số hoặc màu, không đụng vào các dấu &lt; &gt;.</p><p>Cách làm: mở file, gõ chữ vào ô Tìm (ví dụ mây, sương, màu), chọn mục cần đổi rồi kéo thanh trượt hoặc bấm cộng trừ. Chỗ nào đã đổi sẽ có viền tím và nút Khôi phục mục này.</p><p>Làm sai thì bấm Hoàn tác, hoặc Khôi phục file gốc. Mục Thay đổi liệt kê mọi thứ bạn đã đổi để kiểm tra lại trước khi lưu. Nếu file bị lỗi cú pháp, app báo dòng nào, giải thích bằng tiếng Việt và tự sửa được phần lớn lỗi thường gặp.</p><p>Lưu ý: app không biết game sẽ chấp nhận giá trị nào. Đổi từng chút một và thử trong game. Giữ lại bản gốc để quay về khi cần.</p></details></div><nav class="tabs" role="tablist" aria-label="Điều hướng"><button type="button" id="tH" class="on" role="tab" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</button><button type="button" id="tE" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Chỉnh sửa</button><button type="button" id="tP" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Dự án</button><button type="button" id="tK" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>Công cụ</button><button type="button" id="tG" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>Cài đặt</button></nav><div id="xbar"><button type="button" id="xbGo"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg>Đóng gói và xuất file mod<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button><button type="button" id="xplay" aria-label="Chạy cả ngày"><svg class="ic p1" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic p2" aria-hidden="true"><use href="#i-pause"/></svg></button></div><div id="xsh" role="dialog" aria-modal="true" aria-labelledby="xsT"><div class="bx"><h3 id="xsT">Xuất file mod</h3><p class="m">Chọn loại file muốn lưu về máy.</p><button type="button" class="pri" id="xsr">Xuất file .rpf</button><button type="button" class="alt" id="xso">Xuất file .oiv</button><button type="button" class="c" id="xsc">Đóng</button></div></div>
+</div><div class="sech tgh"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Chỉnh sửa file mod</h3></div><div class="tg6" id="tgE"><button type="button" class="tl6" data-go="color"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span><span class="tt6"><b>Màu và ánh sáng</b><small>Trời, nắng, mây, sương</small></span></button><button type="button" class="tl6" data-go="clouds"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="tt6"><b>Màu tầng mây</b><small>Thân, đáy, bóng mây</small></span></button><button type="button" class="tl6" data-go="sliders"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="tt6"><b>Thanh trượt</b><small>Giảm chói, chỉnh nhanh</small></span></button><button type="button" class="tl6" data-go="find"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span class="tt6"><b>Tìm và đổi</b><small>Một thông số, nhiều file</small></span></button><button type="button" class="tl6" data-go="code"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg></span><span class="tt6"><b>Sửa code</b><small>Thông số, tên dễ hiểu</small></span></button><button type="button" class="tl6" data-go="export"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg></span><span class="tt6"><b>Xuất file</b><small>Đổi .rpf, .oiv</small></span></button><button type="button" class="tl6 wide" data-go="open"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><span class="tt6"><b>Mở file mod</b><small>Trình đầy đủ</small></span></button></div><div class="sech tgh"><h3><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>Công cụ</h3></div><div class="tg6" id="tgT"><button type="button" class="tl6" data-go="mix"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-mix"/></svg></span><span class="tt6"><b>Trộn mod</b><small>Gộp nhiều file</small></span></button><button type="button" class="tl6" data-go="check"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tt6"><b>Kiểm tra mod</b><small>File nào dùng được</small></span></button><button type="button" class="tl6" data-go="oiv"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-oiv"/></svg></span><span class="tt6"><b>Gói OIV</b><small>Nhập và xuất .oiv</small></span></button><button type="button" class="tl6" data-go="script"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg></span><span class="tt6"><b>Script</b><small>Sửa .dll và .ini</small></span></button><button type="button" class="tl6" data-go="log"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-log"/></svg></span><span class="tt6"><b>Đọc lỗi</b><small>Tìm chỗ sập, cách sửa</small></span></button><button type="button" class="tl6" data-go="pc"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-pc"/></svg></span><span class="tt6"><b>Từ PC</b><small>Chuyển mod cho iPhone</small></span></button><button type="button" class="tl6 wide" data-go="xml"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-xml"/></svg></span><span class="tt6"><b>Sửa XML</b><small>Đọc và sửa file XML, không cần biết code</small></span></button></div><div class="sech"><h3><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Dự án gần đây</h3><button type="button" class="lnk" id="hAll">Xem tất cả<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div><div class="rec" id="hRec"></div></div><div id="vP" hidden><p class="pgh" id="pNote"></p><button type="button" class="pri" id="pNew">Mở file mới</button><div class="rec" id="pList"></div><button type="button" class="chip" id="pClr" style="margin-top:14px">Xóa tất cả</button></div><div id="vG" hidden><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Giao diện</h3><p class="m">Chọn màu nền của app.</p><div class="sg3" role="group" aria-label="Giao diện"><button type="button" data-th="dark" aria-pressed="true">Tối</button><button type="button" data-th="light" aria-pressed="false">Sáng</button><button type="button" data-th="auto" aria-pressed="false">Theo máy</button></div><label class="sw"><span>Màu nhấn theo giờ trong ngày<small>Bật thì màu của app đổi theo giờ đang chọn ở cảnh mô phỏng.</small></span><input type="checkbox" id="gAcc"></label></section><section class="setc" id="setBg"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Ảnh nền Trang chủ</h3><p class="m">Chọn cảnh động có sẵn, ảnh tĩnh, hoặc ảnh, GIF, video của bạn.</p><div class="sg3" id="bgMode" role="group" aria-label="Ảnh nền"><button type="button" data-bg="anim" aria-pressed="true">Cảnh động</button><button type="button" data-bg="still" aria-pressed="false">Ảnh tĩnh</button><button type="button" data-bg="mine" aria-pressed="false">Của bạn</button></div><div id="bgMine" hidden><input type="file" id="bgF" accept="image/*,video/*" aria-label="Chọn ảnh, GIF hoặc video"><div class="bgrow"><input type="url" id="bgU" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hoặc dán link https tới ảnh, GIF, MP4"><button type="button" class="chip" id="bgUGo">Dùng link</button></div><div class="bgdim"><span>Làm tối nền</span><input type="range" id="bgDim" min="0" max="70" step="5" value="25" aria-label="Làm tối nền"></div><button type="button" class="btn2" id="bgClr">Xóa ảnh của tôi</button><p class="m" id="bgM" role="status"></p></div><p class="bgnote">Ảnh và video của GTA V thuộc Rockstar Games nên app không kèm sẵn. Bạn tự chọn ảnh, GIF hoặc video mình có. File chỉ lưu trên máy này.</p></section><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Dữ liệu</h3><p class="m">App nhớ vài file bạn mở gần đây ngay trên máy này để mở lại bằng một chạm. Không có gì được tải lên mạng.</p><button type="button" class="btn2" id="gClr">Xóa dự án gần đây</button><p class="m" id="gClrM" role="status"></p></section><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Về Makegraphics</h3><p class="ver"><b>Makegraphics</b><br>Tác giả: <a class="tgl" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer">@ttxroy</a><br>Mở, chỉnh và xuất file .rpf, .oiv. File được xử lý ngay trên máy bạn.</p><a class="btn2 tgb" id="tgBtn" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>Nhắn tác giả trên Telegram</a></section></div><div id="vL" hidden><div class="drop"><b>Đọc lỗi từ file .log</b><p class="m">Chọn file log của game (run.log, run.prev.log, crash-….txt, hoặc log của script). App đọc ngay trên máy: tìm chỗ sập, lỗi lặp lại, mod đã nạp, RAM, nhiệt và FPS. Kết quả là gợi ý, không chắc chắn tuyệt đối.</p><input type="file" id="lgF"><details class="opts" id="lgP"><summary>Hoặc dán nội dung log</summary><textarea id="lgT" rows="6" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Dán log vào đây"></textarea><div class="row"><button type="button" class="chip" id="lgGo">Đọc đoạn đã dán</button></div></details><p class="m" id="lgD" role="status"></p><p class="er" id="lgE" role="alert" hidden></p></div><div id="lgV"></div></div><div id="vX" hidden><div class="drop"><b>Chuyển mod từ PC cho bản iPhone</b><p class="m">Chọn mod tải về cho PC (.zip, .oiv, .rpf, .dll, .rar, .7z). App phân loại từng file, bỏ file thừa, sửa đường dẫn kiểu PC, đóng lại thành file bản iPhone nhận được rồi đọc lại để kiểm tra. Phần nào không chuyển được thì nói rõ vì sao.</p><input type="file" id="pcF" multiple><p class="m" id="pcD" role="status"></p><p class="er" id="pcE" role="alert" hidden></p></div><div id="pcV"></div><details class="opts"><summary>Bản của bạn nhận gì, không nhận gì</summary><p>Nhận: .rpf không mã hóa (bỏ vào thư mục mods), add-on dlc.rpf có setup2.xml, .oiv chỉ thêm file, .zip .rar .7z qua IMPORT MOD, script .NET (.dll) qua IMPORT SCRIPT.</p><p>Không nhận: .asi, .exe, DLL gốc của Windows, ReShade và ENB, RPF mã hóa kiểu PC (cần make_mod_rpf.py trên máy tính), .oiv sửa file gốc của game, bản Enhanced (chỉ nhận Legacy).</p><p>Trang này không đổi định dạng texture hay model: chúng được giữ nguyên từng byte và app tự chuyển khi nhập. Chưa thử trên máy của bạn.</p></details></div><div id="vY" hidden><div class="drop"><b>Đọc và sửa XML dễ hiểu</b><p class="m">Chọn file .xml, .meta hoặc .dat, hoặc một file .rpf có XML bên trong. App hiện từng thông số bằng tên tiếng Việt, kèm ô nhập, nút cộng trừ và bảng chọn màu. Bạn không cần biết code. Lưu xong là file mới, file gốc không bị đổi.</p><input type="file" id="xmF"><div class="row"><button type="button" class="chip" id="xmSample">Mở ví dụ để làm quen</button></div><details class="opts" id="xmP"><summary>Hoặc dán nội dung XML</summary><textarea id="xmPT" rows="6" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Dán nội dung XML vào đây"></textarea><div class="row"><button type="button" class="chip" id="xmPGo">Đọc đoạn đã dán</button></div></details><p class="m" id="xmD" role="status"></p><p class="er" id="xmE" role="alert" hidden></p></div><div id="xmV"></div><details class="opts"><summary>XML là gì? Cách dùng nhanh</summary><p>XML là file chữ có các thẻ như &lt;độ_sáng value="0.5"/&gt;. Game đọc các thẻ này để biết độ sáng, màu, tốc độ... Bạn chỉ cần đổi số hoặc màu, không đụng vào các dấu &lt; &gt;.</p><p>Cách làm: mở file, gõ chữ vào ô Tìm (ví dụ mây, sương, màu), chọn mục cần đổi rồi kéo thanh trượt hoặc bấm cộng trừ. Chỗ nào đã đổi sẽ có viền tím và nút Khôi phục mục này.</p><p>Làm sai thì bấm Hoàn tác, hoặc Khôi phục file gốc. Mục Thay đổi liệt kê mọi thứ bạn đã đổi để kiểm tra lại trước khi lưu. Nếu file bị lỗi cú pháp, app báo dòng nào, giải thích bằng tiếng Việt và tự sửa được phần lớn lỗi thường gặp.</p><p>Lưu ý: app không biết game sẽ chấp nhận giá trị nào. Đổi từng chút một và thử trong game. Giữ lại bản gốc để quay về khi cần.</p></details></div><nav class="tabs" role="tablist" aria-label="Điều hướng"><button type="button" id="tH" class="on" role="tab" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</button><button type="button" id="tE" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Chỉnh sửa</button><button type="button" id="tP" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Dự án</button><button type="button" id="tK" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>Công cụ</button><button type="button" id="tG" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>Cài đặt</button></nav><div id="xbar"><button type="button" id="xbGo"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg>Đóng gói và xuất file mod<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button><button type="button" id="xplay" aria-label="Chạy cả ngày"><svg class="ic p1" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic p2" aria-hidden="true"><use href="#i-pause"/></svg></button></div><div id="xsh" role="dialog" aria-modal="true" aria-labelledby="xsT"><div class="bx"><h3 id="xsT">Xuất file mod</h3><p class="m">Chọn loại file muốn lưu về máy.</p><button type="button" class="pri" id="xsr">Xuất file .rpf</button><button type="button" class="alt" id="xso">Xuất file .oiv</button><button type="button" class="c" id="xsc">Đóng</button></div></div>
 <div id="vE" hidden>
 <div class="drop"><b>Mở file mod</b><p class="m">Chọn file .rpf hoặc .oiv để chỉnh ở đây. File .dll và .ini sẽ mở sang tab Script. File được xử lý ngay trên máy bạn, không tải lên đâu cả.</p><input type="file" id="f" multiple><p class="m" id="ld" role="status"></p><p class="er" id="er" role="alert" hidden></p></div>
 <ol class="how" id="intro"><li><span><b>Mở file</b> .rpf hoặc .oiv mod mà bạn đang dùng.</span></li><li><span><b>Chỉnh</b> bằng thanh trượt hoặc bộ chọn màu, cảnh 3D đổi theo ngay.</span></li><li><span><b>Xuất</b> lại file .rpf hoặc .oiv rồi dùng như cũ.</span></li></ol>
@@ -1268,7 +1313,7 @@ button.xmfi.chg{border-color:var(--ac)}
 <div class="vbt"><div class="seg" role="group" aria-label="Kiểu xem"><button id="m2">3D</button><button id="m1" class="on">Ảnh game</button></div><button id="play" aria-label="Chạy cả ngày" aria-pressed="false">▶</button><button id="cmp" aria-label="Giữ để xem bản gốc" aria-pressed="false" disabled>Gốc</button><button id="snap" aria-label="Chụp ảnh">📷</button></div>
 <div id="ts" class="toast" hidden></div>
 <div class="scrub"><div class="tl"><span><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><span><svg class="ic" aria-hidden="true"><use href="#i-sunrise"/></svg></span><span><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span><span><svg class="ic" aria-hidden="true"><use href="#i-sunset"/></svg></span><span><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span></div><input id="pt" class="tod" type="range" min="0" max="12" value="9" aria-label="Giờ trong ngày"></div></div></div>
-<p class="m" id="pi"></p><nav class="esg" aria-label="Các phần chỉnh sửa"><button type="button" data-to="eS1" class="on">Thanh trượt</button><button type="button" data-to="eS2">Màu</button><button type="button" data-to="eS3">Tìm</button><button type="button" data-to="eS4">Sửa mã</button><button type="button" data-to="eS5">Xuất</button></nav>
+<p class="m" id="pi"></p><nav class="esg" aria-label="Các phần chỉnh sửa"><button type="button" data-to="eS1" class="on">Thanh trượt</button><button type="button" data-to="eS2">Màu</button><button type="button" data-to="eS6">Mây</button><button type="button" data-to="eS3">Tìm</button><button type="button" data-to="eS4">Sửa mã</button><button type="button" data-to="eS5">Xuất</button></nav>
 <section id="scn" class="scn" hidden><h3 class="sh">Thời tiết</h3><div id="wt" class="tiles"></div><h3 class="sh">Giờ trong ngày</h3><div id="ht" class="tiles hrs"></div></section>
 <details class="opts"><summary>Tùy chọn cảnh</summary>
 <label class="m" for="pp">Nhìn lên trời</label><input id="pp" type="range" min="0" max="75" value="10">
@@ -1288,7 +1333,7 @@ button.xmfi.chg{border-color:var(--ac)}
 <div id="dc" class="dc"></div>
 <div id="ds"></div>
 <p class="sub">Phong cách có sẵn (cả ngày, thời tiết đang chọn)</p>
-<div id="dp" class="row wrap"></div></section>
+<div id="dp" class="row wrap"></div></section><section class="sec" id="eS6" style="--h1:#9ad7ff;--h2:#7a6cff"><h2><i><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg></i>Màu các tầng mây</h2><p class="m">Chỉnh màu thân mây, đáy mây, bóng mây và mây nhỏ theo từng giờ trong ngày, cho thời tiết đang chọn.</p><div id="clBody"><p class="m" id="clFb">Đang tải mục màu mây. Nếu dòng này không mất, mục màu mây chưa khởi động được. Các mục khác vẫn dùng bình thường.</p></div></section>
 <section class="sec" id="eS3" style="--h1:#6cc5ff;--h2:#4a7dff"><h2><i><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></i>Tìm và đổi hàng loạt</h2>
 <p class="m">Chọn nhóm rồi chạm một thông số để xem giải thích, hoặc gõ tên thông số để đổi ở mọi file có nó.</p>
 <div class="row" id="gs"></div><div id="gp"></div><div id="hint" class="r" hidden></div>
@@ -1382,11 +1427,323 @@ button.xmfi.chg{border-color:var(--ac)}
  addEventListener('error',function(e){try{var m=String(e&&e.message||'').slice(0,220);window.__errs.push({mod:window.__curMod,tab:document.body&&document.body.dataset.tab,msg:m,line:e&&e.lineno});
   if(window.__booted&&window.toast&&Date.now()-last>6000){last=Date.now();var N={e:'Chỉnh sửa',m:'Trộn mod',c:'Kiểm tra',o:'OIV',s:'Script',l:'Đọc lỗi',x:'Từ PC',y:'Sửa XML',h:'Trang chủ',p:'Dự án',g:'Cài đặt'};window.toast('Mục '+(N[document.body.dataset.tab]||'này')+' vừa gặp lỗi. Các mục khác vẫn dùng bình thường.')}}catch(x){}});})();
 
+/* ===== RX ===== */
+try{
+/* ===== RX: lớp đọc/ghi RPF7 dùng chung (giải nén, RPF lồng nhau, mã hoá chữ, resource lớn) =====
+   Không đụng giao diện. Mọi tab dùng window.RX; nếu RX hỏng thì từng tab quay về cách đọc cũ. */
+(function () {
+  'use strict';
+  var MAGIC = 0x52504637, OPEN = 0x4E45504F;
+  var TXT = /\.(xml|dat|meta|txt|json|ini|cfg)$/i;
+  var MAXDEPTH = 3, MAXENT = 128 << 20, MAXALL = 640 << 20;
+
+  /* ---------- inflate (deflate thô, RFC 1951), chạy đồng bộ, không cần DecompressionStream ---------- */
+  var LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  var LE = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  var DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  var DE = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  var CLO = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+  function rev(c, n) { var r = 0; for (var i = 0; i < n; i++) { r = (r << 1) | (c & 1); c >>= 1; } return r; }
+  /* bảng giải mã Huffman: tra theo maxLen bit; mỗi ô = (ký hiệu << 4) | độ dài mã */
+  function mkTab(lens, n) {
+    var cnt = new Uint16Array(16), i, max = 0;
+    for (i = 0; i < n; i++) { cnt[lens[i]]++; if (lens[i] > max) max = lens[i]; }
+    if (!max) return { t: new Uint16Array(2), m: 1 };
+    var left = 1;
+    for (i = 1; i < 16; i++) { left = (left << 1) - cnt[i]; if (left < 0) throw new Error('bảng mã Huffman sai'); }
+    var next = new Uint16Array(16), code = 0;
+    cnt[0] = 0;
+    for (i = 1; i < 16; i++) { code = (code + cnt[i - 1]) << 1; next[i] = code; }
+    var size = 1 << max, t = new Uint16Array(size);
+    for (var s = 0; s < n; s++) {
+      var l = lens[s]; if (!l) continue;
+      var c = rev(next[l]++, l), step = 1 << l, v = (s << 4) | l;
+      for (var k = c; k < size; k += step) t[k] = v;
+    }
+    return { t: t, m: max };
+  }
+  var FIXL = null, FIXD = null;
+  function fixed() {
+    if (FIXL) return;
+    var l = new Uint8Array(288), i;
+    for (i = 0; i < 144; i++) l[i] = 8; for (; i < 256; i++) l[i] = 9; for (; i < 280; i++) l[i] = 7; for (; i < 288; i++) l[i] = 8;
+    FIXL = mkTab(l, 288);
+    var d = new Uint8Array(30); for (i = 0; i < 30; i++) d[i] = 5;
+    FIXD = mkTab(d, 30);
+  }
+  function inflate(src, hint, cap) {
+    cap = cap || MAXENT;
+    var pos = 0, bb = 0, bc = 0, out = new Uint8Array(Math.min(cap, Math.max(hint || 0, 4096))), op = 0;
+    function grow(need) {
+      if (op + need <= out.length) return;
+      var n = out.length * 2; while (n < op + need) n *= 2;
+      if (op + need > cap) throw new Error('dữ liệu giải nén quá lớn');
+      if (n > cap) n = cap;
+      var o2 = new Uint8Array(n); o2.set(out.subarray(0, op)); out = o2;
+    }
+    function bits(n) {
+      while (bc < n) { if (pos >= src.length) throw new Error('dữ liệu nén bị cụt'); bb |= src[pos++] << bc; bc += 8; }
+      var v = bb & ((1 << n) - 1); bb >>>= n; bc -= n; return v;
+    }
+    function sym(h) {
+      while (bc < h.m && pos < src.length) { bb |= src[pos++] << bc; bc += 8; }
+      var e = h.t[bb & ((1 << h.m) - 1)], l = e & 15;
+      if (!l || l > bc) throw new Error('mã nén sai');
+      bb >>>= l; bc -= l; return e >> 4;
+    }
+    var fin = 0;
+    while (!fin) {
+      fin = bits(1); var ty = bits(2);
+      if (ty === 0) {
+        pos -= bc >> 3; bb = 0; bc = 0;
+        if (pos + 4 > src.length) throw new Error('khối nén bị cụt');
+        var ln = src[pos] | src[pos + 1] << 8, nl = src[pos + 2] | src[pos + 3] << 8;
+        if ((ln ^ 0xFFFF) !== nl) throw new Error('khối lưu thẳng sai');
+        pos += 4; if (pos + ln > src.length) throw new Error('khối nén bị cụt');
+        grow(ln); out.set(src.subarray(pos, pos + ln), op); op += ln; pos += ln;
+      } else if (ty === 1 || ty === 2) {
+        var HL, HD;
+        if (ty === 1) { fixed(); HL = FIXL; HD = FIXD; }
+        else {
+          var nlen = bits(5) + 257, ndist = bits(5) + 1, ncl = bits(4) + 4, i, cl = new Uint8Array(19);
+          if (nlen > 286 || ndist > 30) throw new Error('bảng nén sai');
+          for (i = 0; i < ncl; i++) cl[CLO[i]] = bits(3);
+          var HC = mkTab(cl, 19), lens = new Uint8Array(nlen + ndist);
+          for (i = 0; i < nlen + ndist;) {
+            var s = sym(HC);
+            if (s < 16) lens[i++] = s;
+            else {
+              var rep, val = 0;
+              if (s === 16) { if (!i) throw new Error('bảng nén sai'); val = lens[i - 1]; rep = 3 + bits(2); }
+              else if (s === 17) rep = 3 + bits(3); else rep = 11 + bits(7);
+              if (i + rep > nlen + ndist) throw new Error('bảng nén sai');
+              while (rep--) lens[i++] = val;
+            }
+          }
+          if (!lens[256]) throw new Error('bảng nén thiếu mã kết thúc');
+          HL = mkTab(lens.subarray(0, nlen), nlen); HD = mkTab(lens.subarray(nlen), ndist);
+        }
+        for (;;) {
+          var c = sym(HL);
+          if (c < 256) { if (op >= out.length) grow(1); out[op++] = c; }
+          else if (c === 256) break;
+          else {
+            c -= 257; if (c >= 29) throw new Error('mã độ dài sai');
+            var len = LB[c] + bits(LE[c]), ds = sym(HD);
+            if (ds >= 30) throw new Error('mã khoảng cách sai');
+            var dist = DB[ds] + bits(DE[ds]);
+            if (dist > op) throw new Error('khoảng cách vượt đầu dữ liệu');
+            if (op + len > out.length) grow(len);
+            var q = op - dist; for (var k = 0; k < len; k++) out[op++] = out[q++];
+          }
+        }
+      } else throw new Error('kiểu khối nén sai');
+    }
+    return out.subarray(0, op);
+  }
+  /* RPF7 dùng deflate thô; thử cả kiểu có tiêu đề zlib cho chắc. us = kích thước sau giải nén ghi trong bảng file */
+  function inflateAuto(src, us) {
+    var err = null, r;
+    try { r = inflate(src, us); if (!us || r.length === us) return r; err = new Error('kích thước sau giải nén không khớp (' + r.length + ' khác ' + us + ')'); } catch (e) { err = e; }
+    if (src.length > 2 && (src[0] & 15) === 8 && ((src[0] << 8) | src[1]) % 31 === 0) {
+      try { r = inflate(src.subarray(2), us); if (!us || r.length === us) return r; } catch (e2) { }
+    }
+    throw err;
+  }
+
+  /* ---------- chữ: UTF-8, UTF-8 có BOM, UTF-16, Latin-1; nhận ra file nhị phân ---------- */
+  function u16(u, s, le) {
+    var n = (u.length - s) >> 1, a = [], out = '', i, k;
+    for (i = 0; i < n; i++) {
+      a.push(le ? u[s + 2 * i] | u[s + 2 * i + 1] << 8 : u[s + 2 * i] << 8 | u[s + 2 * i + 1]);
+      if (a.length === 8192) { out += String.fromCharCode.apply(null, a); a = []; }
+    }
+    k = String.fromCharCode.apply(null, a); return out + k;
+  }
+  function decodeText(u) {
+    var n = u.length, i;
+    if (n >= 3 && u[0] === 0xEF && u[1] === 0xBB && u[2] === 0xBF) {
+      try { return { t: new TextDecoder('utf-8', { fatal: true }).decode(u.subarray(3)), enc: 'utf8bom' }; } catch (e) { return null; }
+    }
+    if (n >= 2 && u[0] === 0xFF && u[1] === 0xFE) return { t: u16(u, 2, true), enc: 'utf16le' };
+    if (n >= 2 && u[0] === 0xFE && u[1] === 0xFF) return { t: u16(u, 2, false), enc: 'utf16be' };
+    var sm = Math.min(n, 8192), nul = 0, odd = 0;
+    for (i = 0; i < sm; i++) if (u[i] === 0) { nul++; if (i & 1) odd++; }
+    if (nul) {
+      if (n >= 4 && nul > sm * 0.25 && (odd >= nul * 0.9 || nul - odd >= nul * 0.9)) {
+        var le = odd >= nul * 0.9; return { t: u16(u, 0, le), enc: le ? 'utf16le-nobom' : 'utf16be-nobom' };
+      }
+      return null;
+    }
+    try { return { t: new TextDecoder('utf-8', { fatal: true }).decode(u), enc: 'utf8' }; } catch (e) { }
+    var ctl = 0;
+    for (i = 0; i < sm; i++) { var c = u[i]; if (c < 9 || (c > 13 && c < 32)) ctl++; }
+    if (ctl > sm * 0.02) return null;
+    var s = '', a = [];
+    for (i = 0; i < n; i++) { a.push(u[i]); if (a.length === 8192) { s += String.fromCharCode.apply(null, a); a = []; } }
+    return { t: s + String.fromCharCode.apply(null, a), enc: 'latin1' };
+  }
+  function encodeText(t, enc) {
+    var i, n = t.length;
+    if (enc && enc.indexOf('utf16') === 0) {
+      var le = enc.indexOf('le') > 0, bom = enc.indexOf('nobom') < 0, o = new Uint8Array((n + (bom ? 1 : 0)) * 2), p = 0, c;
+      if (bom) { o[0] = le ? 0xFF : 0xFE; o[1] = le ? 0xFE : 0xFF; p = 2; }
+      for (i = 0; i < n; i++) { c = t.charCodeAt(i); if (le) { o[p++] = c & 255; o[p++] = c >> 8; } else { o[p++] = c >> 8; o[p++] = c & 255; } }
+      return o;
+    }
+    if (enc === 'latin1') {
+      var ok = true, b = new Uint8Array(n);
+      for (i = 0; i < n; i++) { var d = t.charCodeAt(i); if (d > 255) { ok = false; break; } b[i] = d; }
+      if (ok) return b;
+    }
+    var u = new TextEncoder().encode(t);
+    if (enc === 'utf8bom') { var r = new Uint8Array(u.length + 3); r[0] = 0xEF; r[1] = 0xBB; r[2] = 0xBF; r.set(u, 3); return r; }
+    return u;
+  }
+
+  /* ---------- đọc một file RPF7 (kèm các RPF lồng bên trong) ---------- */
+  function hx(n) { return n.toString(16); }
+  function open(u, o) {
+    o = o || {};
+    var depth = o.depth || 0, pre = o.prefix || '', B = o.budget || (o.budget = { all: 0 }), TX = o.txt || TXT;
+    if (!(u instanceof Uint8Array)) u = new Uint8Array(u);
+    if (u.length < 16) throw 'File trống hoặc bị cắt cụt, không phải file RPF7';
+    var d = new DataView(u.buffer, u.byteOffset, u.byteLength);
+    if (d.getUint32(0, true) !== MAGIC) throw 'Đây không phải file RPF7 (4 byte đầu: ' + [0, 1, 2, 3].map(function (k) { return ('0' + u[k].toString(16)).slice(-2); }).join(' ') + ')';
+    var n = d.getUint32(4, true), nlen = d.getUint32(8, true), enc = d.getUint32(12, true);
+    if (enc && enc !== OPEN) {
+      var ee = 'File RPF này bị mã hoá (mã ' + hx(enc) + '). Đây là kiểu mã hoá AES/NG của game gốc, app chưa mở được. Mod làm bằng OpenIV thường không mã hoá: hãy xuất lại từ OpenIV hoặc dùng bản không mã hoá.';
+      if (depth) { var er = new Error(ee); er.enc = enc; throw er; }
+      throw ee;
+    }
+    var ns = 16 + n * 16;
+    if (!n || ns > u.length) throw 'Bảng file bị cắt cụt hoặc hỏng';
+    var E = [], i;
+    function nm(off) { var e = ns + off, s = ''; while (e < u.length && u[e]) s += String.fromCharCode(u[e++]); return s; }
+    for (i = 0; i < n; i++) {
+      var b = 16 + i * 16;
+      if (d.getUint32(b + 4, true) === 0x7FFFFF00) E.push({ i: i, dir: 1, n: nm(d.getUint32(b, true)), idx: d.getUint32(b + 8, true), cnt: d.getUint32(b + 12, true) });
+      else {
+        var of = u[b + 5] | u[b + 6] << 8 | u[b + 7] << 16;
+        E.push({ i: i, n: nm(d.getUint16(b, true)), size: u[b + 2] | u[b + 3] << 8 | u[b + 4] << 16, off: of & 0x7FFFFF, res: !!(of & 0x800000), us: d.getUint32(b + 8, true), ef: d.getUint32(b + 12, true) });
+      }
+    }
+    if (!E[0].dir) throw 'File RPF bị hỏng (không có thư mục gốc)';
+    var arc = { u8: u, n: n, nlen: nlen, enc: enc, depth: depth, prefix: pre, E: E, files: [], dirs: [], stats: { files: 0, res: 0, bigRes: 0, text: 0, cmpText: 0, nest: 0, nestEnc: 0, bin: 0, binText: 0, rbf: 0, cmpFail: 0, trunc: 0, ef: 0, big: 0 } };
+    var seen = {};
+    function walk(ix, p) {
+      if (ix >= n || seen[ix]) throw 'File RPF bị hỏng (bảng thư mục sai)';
+      seen[ix] = 1; var e = E[ix];
+      if (!e.dir) { arc.files.push({ p: p + e.n, e: e }); return; }
+      var q = ix ? p + e.n + '/' : p; if (ix) arc.dirs.push(q.slice(0, -1));
+      for (var j = e.idx; j < e.idx + e.cnt; j++) walk(j, q);
+    }
+    walk(0, '');
+    /* khoảng dữ liệu của resource lớn (kích thước 0xFFFFFF): chép từ đầu nó tới đầu file kế tiếp */
+    var offs = arc.files.map(function (f) { return f.e.off * 512; }).sort(function (a, b) { return a - b; });
+    function span(off) { for (var k = 0; k < offs.length; k++) if (offs[k] > off) return offs[k] - off; return Math.max(0, u.length - off); }
+    var st = arc.stats;
+    arc.files.forEach(function (r) {
+      var e = r.e, start = e.off * 512; r.vp = pre + r.p; r.arc = arc; r.res = e.res; r.cmp = !e.res && e.size > 0; r.off = e.off; r.kind = 'bin'; st.files++;
+      var len = e.res ? (e.size === 0xFFFFFF ? span(start) : e.size) : (e.size ? e.size : e.us);
+      if (e.res && e.size === 0xFFFFFF) { st.bigRes++; r.big = true; }
+      if (start + len > u.length) { len = Math.max(0, u.length - start); r.trunc = true; st.trunc++; }
+      r.len = len; r.us = e.us; r.raw = function () { return u.subarray(start, start + len); };
+      if (e.ef) st.ef++;
+      if (e.res) { st.res++; r.kind = 'res'; return; }
+      var isRpf = /\.rpf$/i.test(r.p), isTxt = TX.test(r.p);
+      if (!isRpf && !isTxt) { st.bin++; return; }
+      var c;
+      try {
+        if (r.cmp) {
+          if (e.us > MAXENT || B.all + e.us > MAXALL) { st.big++; st.bin++; return; }
+          c = inflateAuto(r.raw(), e.us); B.all += c.length;
+        } else c = r.raw();
+      } catch (x) { r.cmpFail = true; st.cmpFail++; st.bin++; return; }
+      if (isRpf) {
+        if (depth >= MAXDEPTH || c.length < 16 || c[0] !== 0x37 || c[1] !== 0x46 || c[2] !== 0x50 || c[3] !== 0x52) { st.bin++; return; }
+        try { var ch = open(c, { depth: depth + 1, prefix: r.vp + '/', budget: B, txt: o.txt, keep: o.keep }); ch.rec = r; r.child = ch; r.kind = 'rpf'; st.nest++; }
+        catch (x2) { if (x2 && x2.enc) { r.kind = 'rpf-enc'; st.nestEnc++; } else { st.bin++; r.err = String(x2 && x2.message || x2); } }
+        return;
+      }
+      var t = decodeText(c);
+      if (!t) { r.kind = 'bin'; r.binText = true; st.bin++; st.binText++; var m4 = String.fromCharCode(c[0] || 0, c[1] || 0, c[2] || 0, c[3] || 0); if (m4 === 'RBF0' || m4 === 'PSIN' || m4 === 'PMIS' || m4 === 'RBF1') { r.game = m4; st.rbf++; } return; }
+      r.kind = 'text'; r.t = t.t; r.enc = t.enc; if (o.keep) r.data = c; st.text++; if (r.cmp) st.cmpText++;
+    });
+    return arc;
+  }
+
+  /* mọi file (kể cả bên trong RPF lồng nhau), đường dẫn đầy đủ nằm ở vp */
+  function leaves(arc, out) {
+    out = out || [];
+    arc.files.forEach(function (r) { out.push(r); if (r.child) leaves(r.child, out); });
+    return out;
+  }
+  function total(arc) {
+    var s = Object.assign({}, arc.stats);
+    arc.files.forEach(function (r) { if (r.child) { var c = total(r.child); for (var k in c) s[k] += c[k]; } });
+    return s;
+  }
+
+  /* ---------- dựng lại: giữ nguyên bảng tên, chỉ xếp lại dữ liệu; file sửa được ghi không nén ---------- */
+  function rebuildParts(arc, repl) {
+    var u = arc.u8, hd = 16 + arc.n * 16 + arc.nlen;
+    if (u.length < hd) throw 'File RPF bị hỏng (bảng file lớn hơn file)';
+    var fl = arc.files.slice().sort(function (a, b) { return a.e.off - b.e.off || a.e.i - b.e.i; }), first = Math.ceil(hd / 512) * 512, k;
+    for (k = 0; k < fl.length; k++) if (fl[k].len > 0 && fl[k].e.off * 512 >= hd) { first = fl[k].e.off * 512; break; }
+    var head = u.slice(0, hd), dv = new DataView(head.buffer), parts = [head], pos = hd;
+    function push(b) { parts.push(b); pos += b.length; }
+    push(new Uint8Array(first - hd));
+    for (k = 0; k < fl.length; k++) {
+      var r = fl[k], e = r.e, h = 16 + e.i * 16, nb = repl.get(r.p), b = nb || r.raw(), o = pos / 512;
+      if (o > 0x7FFFFF) throw 'File quá lớn để ghi (vượt giới hạn RPF)';
+      head[h + 5] = o & 255; head[h + 6] = o >> 8 & 255; head[h + 7] = (o >> 16 & 127) | (e.res ? 128 : 0);
+      if (nb) { head[h + 2] = head[h + 3] = head[h + 4] = 0; dv.setUint32(h + 8, nb.length, true); dv.setUint32(h + 12, 0, true); }
+      push(b);
+      var pad = (512 - b.length % 512) % 512; if (pad) push(new Uint8Array(pad));
+    }
+    return { parts: parts, size: pos };
+  }
+  function cat(pr) { var o = new Uint8Array(pr.size), p = 0; pr.parts.forEach(function (x) { o.set(x, p); p += x.length; }); return o; }
+  /* edit(vp) trả về dữ liệu mới (Uint8Array) cho file đã sửa, hoặc null. Trả về null nếu không có gì đổi. */
+  function dirty(arc, edit) {
+    return arc.files.some(function (r) { return r.child ? dirty(r.child, edit) : (r.kind === 'text' && !!edit(r.vp)); });
+  }
+  function saveParts(arc, edit) {
+    var repl = new Map();
+    arc.files.forEach(function (r) {
+      if (r.child) { if (dirty(r.child, edit)) repl.set(r.p, cat(saveParts(r.child, edit))); }
+      else if (r.kind === 'text') { var b = edit(r.vp); if (b) repl.set(r.p, b); }
+    });
+    return rebuildParts(arc, repl);
+  }
+  function save(arc, edit) { return new Blob(saveParts(arc, edit).parts); }
+
+  /* ---------- lời giải thích khi không có gì để chỉnh ---------- */
+  function explain(arc, nText) {
+    var s = total(arc), why = [];
+    if (nText) return '';
+    if (s.res) why.push(s.res + ' file ảnh, mô hình hoặc hiệu ứng (texture, model: không sửa bằng chữ được)');
+    if (s.rbf) why.push(s.rbf + ' file .meta hoặc .xml ở dạng nhị phân của game (RBF/PSO), cần đổi sang XML bằng OpenIV hoặc CodeWalker trước khi sửa');
+    if (s.binText - s.rbf > 0) why.push((s.binText - s.rbf) + ' file .dat hoặc .xml ở dạng nhị phân, không đọc thành chữ được');
+    if (s.cmpFail) why.push(s.cmpFail + ' file bị nén kiểu app chưa giải được');
+    if (s.nestEnc) why.push(s.nestEnc + ' file .rpf bên trong bị mã hoá');
+    if (s.trunc) why.push(s.trunc + ' file bị cắt cụt (file tải chưa đủ)');
+    if (s.big) why.push(s.big + ' file quá lớn để mở trong app');
+    if (s.bin - s.binText - s.cmpFail - s.big > 0 && !why.length) why.push(s.bin + ' file khác không phải file chữ');
+    return 'Không có file chữ nào (XML, DAT, JSON…) để chỉnh trong file .rpf này.' + (why.length ? ' Bên trong có: ' + why.join('; ') + '.' : '') + ' Bạn vẫn có thể xuất lại hoặc dùng tab Kiểm tra để xem bên trong có gì.';
+  }
+
+  window.RX = { inflate: inflate, inflateAuto: inflateAuto, decodeText: decodeText, encodeText: encodeText, open: open, leaves: leaves, total: total, rebuildParts: rebuildParts, saveParts: saveParts, save: save, cat: cat, explain: explain, TXT: TXT, version: 1 };
+})();
+
+}catch(e){window.__errs.push({mod:"rpfx",msg:String(e&&e.message||e)})}
+
 //CORE
 window.__simVis=()=>{const e=window.__vpEl||(window.__vpEl=document.querySelector('.stage .vp'));return !document.hidden&&!!e&&e.offsetParent!==null};
-let D,E,P,T,ED;
+let D,E,P,T,ED,AR=null;
 const u32=o=>D.getUint32(o,true);
-function parse(buf){
+function parse0(buf){
  if(buf.byteLength<16)throw'File trống hoặc bị cắt cụt, không phải file RPF7';
  D=new DataView(buf);
  if(u32(0)!=0x52504637)throw'Đây không phải file RPF7 (4 byte đầu: '+[0,1,2,3].map(k=>D.getUint8(k).toString(16).padStart(2,'0')).join(' ')+')';
@@ -1406,7 +1763,7 @@ function parse(buf){
   if(/\.(xml|dat|meta|txt|json|ini|cfg)$/i.test(p)&&!e.res&&!e.size)
    T[p]=new TextDecoder().decode(u.subarray(e.off*512,e.off*512+e.us))}
 }
-function build(){
+function build0(){
  const src=new Uint8Array(D.buffer),n=E.length,hd=16+n*16+u32(8);
  const fl=Object.entries(P).sort((a,b)=>a[1].off-b[1].off);
  if(fl.some(([,e])=>e.res&&e.size==0xFFFFFF))throw'Có file resource lớn, chưa hỗ trợ xuất';
@@ -1420,6 +1777,19 @@ function build(){
   const pad=(512-b.length%512)%512;ch.push(b,new Uint8Array(pad));pos+=b.length+pad}
  return new Blob(ch);
 }
+
+function parse(buf){
+ if(!window.RX){AR=null;return parse0(buf)}
+ const A=RX.open(new Uint8Array(buf));
+ AR=A;D=new DataView(buf);E=A.E;P={};T={};ED=new Set();
+ for(const r of RX.leaves(A)){P[r.vp]=r;if(r.kind=='text')T[r.vp]=r.t}
+}
+function build(){
+ if(!AR||!window.RX)return build0();
+ const b=RX.save(AR,p=>ED.has(p)&&T[p]!=null&&P[p]&&P[p].kind=='text'?RX.encodeText(T[p],P[p].enc):null);
+ return b
+}
+function rxNote(){if(!AR||!window.RX)return'';const s=RX.total(AR),a=[];if(s.cmpText)a.push(s.cmpText+' file nén đã được giải nén');if(s.nest)a.push(s.nest+' file .rpf lồng bên trong');if(s.nestEnc)a.push(s.nestEnc+' file .rpf lồng bị mã hoá nên bỏ qua');if(s.cmpFail)a.push(s.cmpFail+' file nén không giải được');if(s.trunc)a.push('có '+s.trunc+' file bị cắt cụt');return a.length?' ('+a.join(', ')+')':''}
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const NUM=/-?\d+\.?\d*(?:e[-+]?\d+)?/gi;
 const rxs=k=>[new RegExp('(<'+esc(k)+'>)([^<]*)(</'+esc(k)+'>)','g'),new RegExp('^('+esc(k)+')([ \\t]+)(-?[\\d.]+)(?=[ \\t\\r]*$)','gm')];
@@ -1443,7 +1813,7 @@ function show(){const s=$('#res');s.textContent='';const k=$('#k').value.trim();
  for(const x of r){const d=h('div','','r');d.append(h('b',x.p+' ('+x.c+' chỗ)'),h('span',x.vals.join('  ')));s.append(d)}}
 function files(){const s=$('#sel'),cur=s.value;s.textContent='';
  for(const p in T){const o=h('option',lab(p)+(ED.has(p)?' ✎':''));o.value=p;s.append(o)}
- if(cur&&T[cur]!=null)s.value=cur;else{const ks=Object.keys(T),pf=ks.find(p=>/timecycle\/w_clear\.xml$/i.test(p))||ks.find(p=>/<([A-Za-z0-9_]+)>[-0-9.eE+ \t\r\n]+<\/\1>/.test(T[p]));if(pf)s.value=pf}
+ if(cur&&T[cur]!=null)s.value=cur;else{const ks=Object.keys(T),pf=ks.find(p=>/timecycle\/w_clear\.xml$/i.test(p))||(wp().length&&!WPC.test(wp()[0])?(wp().find(p=>/w_clear\.xml$/i.test(p))||wp()[0]):0)||ks.find(p=>/<([A-Za-z0-9_]+)>[-0-9.eE+ \t\r\n]+<\/\1>/.test(T[p]));if(pf)s.value=pf}
  $('#ta').value=s.value?T[s.value]:'';pv();sl();catChips();ol();dz()}
 $('#f').addEventListener('click',e=>{try{e.target.value=''}catch(z){}});
 function er(x,f){let m=typeof x=='string'?x:'Không đọc được file ('+((x&&x.name)||'lỗi')+': '+String((x&&x.message)||x).slice(0,160)+')';
@@ -1456,14 +1826,20 @@ async function openFile(f){window.__edsrc=null;
  try{const buf=await f.arrayBuffer();
   step='phân tích file RPF';parse(buf);T0=Object.assign({},T);base=f.name.replace(/\.rpf$/i,'');
   step='dựng giao diện';
-  $('#ttl').textContent=f.name+': '+Object.keys(P).length+' file, '+Object.keys(T).length+' file chỉnh được';
-  const big=Object.values(P).some(e=>e.res&&e.size==0xFFFFFF);
-  $('#warn').textContent=big?'File này có resource lớn nên chưa xuất được.':(Object.keys(T).length?'':'Không có file XML hoặc DAT để chỉnh.');
+  $('#ttl').textContent=f.name+': '+Object.keys(P).length+' file, '+Object.keys(T).length+' file chỉnh được'+rxNote();
+  const big=!AR&&Object.values(P).some(e=>e.res&&e.size==0xFFFFFF);
+  $('#warn').textContent=big?'File này có resource lớn nên chưa xuất được.':(Object.keys(T).length?'':(AR&&window.RX?RX.explain(AR,0):'Không có file XML hoặc DAT để chỉnh.'));
   $('#be').disabled=big;$('#app').hidden=false;$('#intro').hidden=true;document.body.classList.add('loaded');$('#res').textContent='';$('#ops').hidden=true;$('#sel').textContent='';wl();tiles();files();glReset();ld.textContent='';if(window.edUi)window.edUi();
   if(!A3){A3=true;setTimeout(()=>{try{setMode('3d')}catch(x){toast('Không bật được 3D. Đang dùng ảnh game.')}},0)}}
  catch(x){ld.textContent='';$('#app').hidden=true;$('#intro').hidden=false;document.body.classList.remove('loaded');er(typeof x=='string'?x:x,f);if(typeof x!='string')ee.textContent+=' · Bước: '+step}};
-const wp=()=>Object.keys(T).filter(p=>/timecycle\/w_\w+\.xml$/i.test(p));
-function wl(){const s=$('#pw');s.textContent='';for(const p of wp()){const k=p.split('/').pop().replace(/\.xml$/i,'').toLowerCase(),o=h('option',WN[k]?WN[k]+' ('+k.toUpperCase()+')':k.toUpperCase());o.value=p;if(/w_clear\.xml$/i.test(p))o.selected=true;s.append(o)}}
+const WPC=/timecycle\/w_\w+\.xml$/i,isCyc=t=>typeof t=='string'&&/<timecycle_keyframe_data[\s>]/.test(t.slice(0,6000));
+let _wx={t:null,n:-1,r:null};
+const wp=()=>{const ks=Object.keys(T);if(_wx.t===T&&_wx.n===ks.length)return _wx.r.slice();const r=wp0(ks);_wx={t:T,n:ks.length,r};return r.slice()};
+const wp0=ks=>{const a=ks.filter(p=>WPC.test(p));if(a.length)return a;
+ const b=ks.filter(p=>/(^|\/)w_\w+\.xml$/i.test(p)&&isCyc(T[p]));if(b.length)return b;
+ return ks.filter(p=>/\.xml$/i.test(p)&&!/underwater/i.test(p)&&isCyc(T[p])&&/<cycle[\s>]/.test(T[p].slice(0,12000))&&!/<cycle\s+name="underwater/i.test(T[p].slice(0,12000)))};
+function wl(){const s=$('#pw');s.textContent='';const ps=wp(),cn={};for(const p of ps){const b=p.split('/').pop().toLowerCase();cn[b]=(cn[b]||0)+1}let sel=false;
+ for(const p of ps){const b=p.split('/').pop().toLowerCase(),k=b.replace(/\.xml$/i,''),sf=cn[b]>1?' · '+p.split('/').slice(-4,-1).join('/'):'',o=h('option',(WN[k]?WN[k]+' ('+k.toUpperCase()+')':k.toUpperCase())+sf);o.value=p;if(!sel&&/w_clear\.xml$/i.test(p)){o.selected=true;sel=true}s.append(o)}}
 function nv(p,k,i,d){const t=T[p];if(!t)return d;const m=new RegExp('<'+esc(k)+'>([^<]*)</'+esc(k)+'>').exec(t);
  if(m){const a=m[1].match(NUM);return a?+a[Math.min(i,a.length-1)]:d}
  const l=t.split('\n').find(x=>x.startsWith(k)&&/\s/.test(x[k.length]||''));return l?+l.slice(k.length).trim().split(/\s+/)[0]:d}
@@ -1760,7 +2136,7 @@ function pv(){try{if(window.__accTime&&window.__setAcc)window.__setAcc(TOD[+$('#
  const w=$('#pw').value,i=+$('#pt').value,P=PAx(w,i);CUR=P;if(VM=='3d'&&TH){try{TH.ap(P)}catch(x){VM='img';setView();toast('3D không đọc được thông số của file này. Đang dùng ảnh game.')}}v2();th();hud(w,i);if(CMP)$('#hp').textContent+=' · BẢN GỐC';{const cb=$('#cmp');if(cb)cb.disabled=!CMP&&!(T0&&ED&&ED.size)}
  $('#pi').textContent=(VM=='3d'?'Mô phỏng 3D: ':'Ảnh mô phỏng: ')+'kéo ngang trên ảnh để quay. Lúc '+HRS[i]+' giờ · quầng sáng '+P.mie.toFixed(2)+' · mây nhỏ '+P.sm.toFixed(2)+(P.wet?' · gợn '+P.dr.toFixed(2)+'/'+P.rs.toFixed(2):'')+(!PLAY&&!CMP&&ED&&ED.size?' · Giữ nút Gốc để so với bản chưa chỉnh.':'')}
 $('#pw').onchange=$('#pt').oninput=()=>{pv();sl();dz()};
-const PL=[['sky_sun_miescatter','Quầng sáng mặt trời',0,12,.1,'w'],['sky_sun_scatter_inten','Tán xạ ánh sáng',0,5000,50,'w'],['sky_sun_influence_radius','Bán kính ảnh hưởng',0,1500,10,'w'],['sky_sun_miephase','Hình dạng quầng',0,1,.01,'w'],['light_ray_mult','Tia nắng',0,5,.1,'w'],['sky_small_cloud_density_mult','Mây nhỏ',0,5,.05,'w'],['sky_cloud_gen_threshold','Độ phủ mây (nhỏ = nhiều)',0,1,.01,'w'],['puddles.ripples.dropfactor','Số gợn nước',0,2,.05,'v'],['puddles.ripples.ripplestrength','Độ rõ gợn nước',0,2,.05,'v']];
+const PL=[['sky_sun_miescatter','Quầng sáng mặt trời',0,12,.1,'w'],['sky_sun_scatter_inten','Tán xạ ánh sáng',0,5000,50,'w'],['sky_sun_influence_radius','Bán kính ảnh hưởng',0,1500,10,'w'],['sky_sun_miephase','Hình dạng quầng',0,1,.01,'w'],['light_ray_mult','Tia nắng',0,5,.1,'w'],['sky_small_cloud_density_mult','Mây nhỏ',0,5,.05,'w'],['sky_cloud_gen_threshold','Độ phủ mây (nhỏ = nhiều)',0,1,.01,'w'],['puddles.ripples.dropfactor','Số gợn nước',0,2,.05,'v'],['puddles.ripples.ripplestrength','Độ rõ gợn nước',0,2,.05,'v'],['puddles.strength','Độ rõ vũng nước',0,3,.05,'v'],['puddles.range','Tầm nhìn vũng nước',0,1,.01,'v'],['puddles.depth','Độ sâu vũng nước',0,3,.05,'v'],['rain.diffuse','Độ sáng hạt mưa',0,3,.05,'v'],['rain.ambient','Độ sáng nền của mưa',0,2,.05,'v']];
 const SRC=f=>f=='v'?Object.keys(T).find(p=>/visualsettings\.dat$/i.test(p)):$('#pw').value;
 function setv(p,k,i,v,all){const t=T[p],m=new RegExp('(<'+esc(k)+'>)([^<]*)(</'+esc(k)+'>)').exec(t);let s;
  if(m){const o=m[2].match(NUM)||[],j=Math.min(i,o.length-1),oi=+o[j],ra=oi?v/oi:null;let n=-1;
@@ -1781,7 +2157,7 @@ function glSet(r){let n=0;
  return n}
 function glUI(r,n){$('#gls').value=r;$('#glv').textContent=r?'−'+r+'%':'0%';
  const nf=wp().length;$('#gls').disabled=!nf;
- $('#glt').textContent=!nf?'File này không có file thời tiết để giảm chói.':r&&n===0?'Các file thời tiết ở đây không có thông số chói mặt trời nên chưa đổi được gì.':r?'Đã giảm tia nắng, quầng sáng, lóa ống kính và độ tán xạ của mặt trời'+(n!=null?' ('+n+' file thời tiết, mọi giờ)':'')+'. Xuất file để lưu.':'Chưa giảm. Kéo sang phải để giảm tia sáng, quầng sáng và lóa ống kính của mặt trời. Tính từ giá trị gốc của file.'}
+ $('#glt').textContent=!nf?'File này không có file thời tiết (timecycle) nên thanh giảm chói chưa dùng được. Mục Sửa mã và Tìm và đổi vẫn chỉnh được các file chữ khác.':r&&n===0?'Các file thời tiết ở đây không có thông số chói mặt trời nên chưa đổi được gì.':r?'Đã giảm tia nắng, quầng sáng, lóa ống kính và độ tán xạ của mặt trời'+(n!=null?' ('+n+' file thời tiết, mọi giờ)':'')+'. Xuất file để lưu.':'Chưa giảm. Kéo sang phải để giảm tia sáng, quầng sáng và lóa ống kính của mặt trời. Tính từ giá trị gốc của file.'}
 function glReset(){glUI(0);if(typeof qkUI0=='function')qkUI0()}
 let glT=0;
 $('#gls').oninput=()=>{const r=+$('#gls').value,n=glSet(r/100);glUI(r,n);pv();clearTimeout(glT);glT=setTimeout(files,250)};
@@ -1819,7 +2195,7 @@ function qkBuild(){const b=$('#qkl');b.textContent='';
   r.oninput=()=>{const v=+r.value,n=qkSet(sp,v);o.textContent=qkFmt(v);
    $('#qkt').textContent=v&&!n?'Các file thời tiết ở đây không có thông số cho "'+sp.l+'" nên chưa đổi được gì.':v?'Đã đổi "'+sp.l+'" '+qkFmt(v)+' ('+n+' file thời tiết). Xuất file để lưu.':QKHELP;
    pv();clearTimeout(glT);glT=setTimeout(files,250)}}}
-function qkUI0(){const on=wp().length>0;for(const sp of QK){const r=$('#qk_'+sp.id);r.value=0;r.disabled=!on;mxFill0(r);$('#qkv_'+sp.id).textContent='0%'}$('#qkr').disabled=!on;$('#qkt').textContent=on?QKHELP:'File này không có file thời tiết để chỉnh nhanh.'}
+function qkUI0(){const on=wp().length>0;for(const sp of QK){const r=$('#qk_'+sp.id);r.value=0;r.disabled=!on;mxFill0(r);$('#qkv_'+sp.id).textContent='0%'}$('#qkr').disabled=!on;$('#qkt').textContent=on?QKHELP:'File này không có file thời tiết (timecycle) nên các thanh chỉnh nhanh chưa dùng được. Mục Sửa mã và Tìm và đổi vẫn chỉnh được các file chữ khác.'}
 const mxFill0=r=>r.style.setProperty('--p',(+r.max>+r.min?(r.value-r.min)/(r.max-r.min)*100:0)+'%');
 $('#qkr').onclick=()=>{for(const sp of QK)qkSet(sp,0);qkUI0();pv();clearTimeout(glT);glT=setTimeout(files,250)};
 qkBuild();
@@ -1981,7 +2357,7 @@ const HRS=[0,5,6,7,8,9,13,17,18,19,20,21,22];
 const RG={GLOBAL:'toàn bản đồ',URBAN:'trong thành phố'};
 const TRI=[['r','g','b'],['red','green','blue']];
 const FN={'cloudkeyframes.xml':'Mây theo thời tiết','clouds.xml':'Loại mây','visualsettings.dat':'Cài đặt hình ảnh (mưa, vũng nước, đèn...)','weather.xml':'Thời tiết'};
-const lab=p=>{const b=p.split('/').pop().toLowerCase(),w=/timecycle\/(w_\w+)\.xml$/i.exec(p);return w?'Thời tiết: '+(WN[w[1].toLowerCase()]||w[1])+' — '+b:FN[b]?FN[b]+' — '+b:p};
+const lab=p=>{const b=p.split('/').pop().toLowerCase(),w=/timecycle\/(w_\w+)\.xml$/i.exec(p),k=p.toLowerCase().lastIndexOf('.rpf/'),nst=k>0?' · trong '+p.slice(0,k+4):'';return w?'Thời tiết: '+(WN[w[1].toLowerCase()]||w[1])+' — '+b+nst:FN[b]?FN[b]+' — '+b+nst:p};
 const f4=v=>String(+(+v).toFixed(4));
 let G=null,OC='all',olT=0;
 function nice(nm,col){const d=D2[nm];if(d)return{n:d[0],h:d[1]};
@@ -2118,7 +2494,8 @@ $('#be').onclick=async()=>{const m=$('#msg');
 </script><script>window.__curMod='mix';
 /* ===== Trộn mod: gộp nhiều file .rpf thành một, giữ nguyên cấu trúc từng file ===== */
 const MXT=/\.(xml|dat|meta|txt|json|ini|cfg)$/i,MXN=/^-?\d+\.?\d*(?:e[-+]?\d+)?$/i;
-function rpfRead(buf){
+function rpfRead(buf,opt){
+ opt=opt||{};
  const u=buf instanceof Uint8Array?buf:new Uint8Array(buf),d=new DataView(u.buffer,u.byteOffset,u.byteLength);
  if(u.length<16)throw'File trống hoặc bị cắt cụt, không phải file RPF7';
  if(d.getUint32(0,true)!=0x52504637)throw'Đây không phải file RPF7 (4 byte đầu: '+[0,1,2,3].map(k=>u[k].toString(16).padStart(2,'0')).join(' ')+')';
@@ -2134,10 +2511,14 @@ function rpfRead(buf){
  const files=[],dirs=[],seen=new Set();
  const w=(i,pre)=>{if(i>=n||seen.has(i))throw'File RPF bị hỏng (bảng thư mục sai)';seen.add(i);const e=E[i];
   if(!e.dir){const p=pre+e.n;
-   if(e.res&&e.size==0xFFFFFF)throw'Có resource lớn ('+p+'), chưa hỗ trợ trộn';
-   const L=e.res||e.size?e.size:e.us,s=e.off*512;
+   if(e.res&&e.size==0xFFFFFF&&!opt.big)throw'Có resource lớn ('+p+'), chưa hỗ trợ trộn';
+   const s=e.off*512;let L=e.res||e.size?e.size:e.us;
+   if(e.res&&e.size==0xFFFFFF){let nx=u.length;for(const x of E)if(!x.dir&&x.off*512>s&&x.off*512<nx)nx=x.off*512;L=Math.max(0,nx-s)}
    if(s+L>u.length)throw'File RPF bị cắt cụt (thiếu dữ liệu của '+p+')';
-   files.push({p,raw:e.raw,res:e.res,data:u.subarray(s,s+L),txt:!e.res&&!e.size&&MXT.test(p)});return}
+   const sub=u.subarray(s,s+L);
+   if(!e.res&&e.size>0&&window.RX&&e.us<=(128<<20)&&(opt.all||MXT.test(p))){
+    try{files.push({p,raw:e.raw,res:false,data:RX.inflateAuto(sub,e.us),txt:MXT.test(p),ed:1,cmp:1});return}catch(z){}}
+   files.push({p,raw:e.raw,res:e.res,data:sub,txt:!e.res&&!e.size&&MXT.test(p)});return}
   const b=i?pre+e.n+'/':pre;if(i)dirs.push(b.slice(0,-1));
   for(let j=e.idx;j<e.idx+e.cnt;j++)w(j,b)};
  w(0,'');
@@ -2159,7 +2540,7 @@ function rpfWrite(files,dirs,enc){
   else{const f=e.f;if(no[i]>0xFFFF)throw'Quá nhiều file để ghi vào một file RPF';
    out.set(f.raw,b);dv.setUint16(b,no[i],true);
    out[b+5]=e.blk&255;out[b+6]=e.blk>>8&255;out[b+7]=(e.blk>>16&127)|(f.res?128:0);
-   if(f.ed){out[b+2]=out[b+3]=out[b+4]=0;dv.setUint32(b+8,f.data.length,true)}
+   if(f.ed){out[b+2]=out[b+3]=out[b+4]=0;dv.setUint32(b+8,f.data.length,true);dv.setUint32(b+12,0,true)}
    out.set(f.data,e.blk*512)}
   for(let k=0;k<e.n.length;k++)out[16+n*16+no[i]+k]=e.n.charCodeAt(k)});
  return out}
@@ -2518,7 +2899,7 @@ async function zipData(file, z, maxBytes = 8 << 20) {
   const raw = await rd(file, start, z.csize);
   if (z.method === 0) return raw;
   if (z.method === 8) {
-    if (typeof DecompressionStream === 'undefined') return null;
+    if (typeof DecompressionStream === 'undefined') { try { return window.RX ? RX.inflate(raw, z.usize, maxBytes + 1) : null } catch (e) { return null } }
     const s = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
     return new Uint8Array(await new Response(s).arrayBuffer());
   }
@@ -2608,7 +2989,7 @@ async function oivToRpf(m) {
     if (!e) { left.push({ p, why: 'không thấy file nguồn trong gói', k: 'other' }); continue; }
     if (e.usize > XMAX) { left.push({ p, why: 'file quá lớn (' + kb(e.usize) + ')', k: 'other' }); continue; }
     if (e.method !== 0 && e.method !== 8) { left.push({ p, why: 'kiểu nén ZIP chưa hỗ trợ', k: 'other' }); continue; }
-    if (e.method === 8 && typeof DecompressionStream === 'undefined') throw 'Trình duyệt này không giải nén được file ZIP (thiếu DecompressionStream)';
+    if (e.method === 8 && typeof DecompressionStream === 'undefined' && !window.RX) throw 'Trình duyệt này không giải nén được file ZIP (thiếu DecompressionStream)';
     const d = await zipData(m.fileRef, e, XMAX);
     if (!d || d.length !== e.usize) { left.push({ p, why: 'không giải nén được', k: 'other' }); continue; }
     if (d.length > 3 && d[0] === 0x52 && d[1] === 0x53 && d[2] === 0x43) { left.push({ p, why: 'file đồ họa nhị phân (RSC), cần chuyển bằng công cụ trên máy tính', k: 'res' }); continue; }
@@ -2633,7 +3014,7 @@ async function oivKeep(m, left, cap) {
     const src = (srcOf.get(lk) || '').replace(/\\/g, '/').toLowerCase(), e = byName.get('content/' + src) || byName.get(src);
     if (!e) { skipped.push({ p: x.p, why: 'không thấy file nguồn trong gói' }); continue; }
     if (e.method !== 0 && e.method !== 8) { skipped.push({ p: x.p, why: 'kiểu nén ZIP chưa hỗ trợ' }); continue; }
-    if (e.method === 8 && typeof DecompressionStream === 'undefined') { skipped.push({ p: x.p, why: 'trình duyệt không giải nén được' }); continue; }
+    if (e.method === 8 && typeof DecompressionStream === 'undefined' && !window.RX) { skipped.push({ p: x.p, why: 'trình duyệt không giải nén được' }); continue; }
     if (total + e.usize > lim) { skipped.push({ p: x.p, why: 'quá lớn để giữ trong bộ nhớ (' + kb(e.usize) + ')' }); continue; }
     const d = await zipData(m.fileRef, e, lim);
     if (!d || d.length !== e.usize) { skipped.push({ p: x.p, why: 'không giải nén được' }); continue; }
@@ -3535,7 +3916,7 @@ async function makeOiv(meta, o = OS) {
     if (isMod(f)) continue;
     const p = f.p, sz = f.raw[2] | f.raw[3] << 8 | f.raw[4] << 16, enc = new DataView(f.raw.buffer, f.raw.byteOffset, 16).getUint32(12, true);
     if (f.res) { left.push({ p, why: 'file kiểu resource (texture, model), chưa đổi sang .oiv được' }); continue }
-    if (sz || enc) { left.push({ p, why: 'file đã nén hoặc mã hóa trong RPF, chưa đổi sang .oiv được' }); continue }
+    if (!f.cmp && (sz || enc)) { left.push({ p, why: 'file đã nén hoặc mã hóa trong RPF, chưa đổi sang .oiv được' }); continue }
     if (p.split('/').some(s => !s || s === '.' || s === '..') || /[^\x00-\xff]/.test(p)) { left.push({ p, why: 'đường dẫn không hợp lệ' }); continue }
     paths.push(p); ents.push({ name: 'content/' + p, data: f.data });
   }
@@ -3581,7 +3962,7 @@ async function load(file) {
     const sig = tl.decode(new Uint8Array(await file.slice(0, 4).arrayBuffer()));
     const base = file.name.replace(/\.txt$/i, '').replace(/\.(rpf|oiv|zip)$/i, '');
     if (sig === '7FPR') {
-      const r = rpfRead(await file.arrayBuffer());
+      const r = rpfRead(await file.arrayBuffer(), { all: true });
       OS = { kind: 'rpf', label: 'File RPF: ' + file.name, name: fname(base), r, left: [], size: file.size, meta: metaOf(r, base), notes: [], srcName: file.name, pkg: '' };
     } else if (sig.startsWith('PK')) {
       OS = await oivState(file, base);
@@ -3594,7 +3975,7 @@ async function fromEditor() {
   oer('');
   try {
     if ($('#app').hidden || typeof P === 'undefined' || !P) throw 'Chưa mở file nào trong tab Chỉnh sửa.';
-    const b = build(), r = rpfRead(await b.arrayBuffer()), e = window.__edsrc;
+    const b = build(), r = rpfRead(await b.arrayBuffer(), { all: true }), e = window.__edsrc;
     OS = { kind: 'editor', m: e && e.m, keep: e && e.keep, keepDone: !!(e && e.keepDone), keepSkipped: e && e.keepSkipped, label: 'Từ tab Chỉnh sửa: ' + base + '.rpf', name: fname(base + '_edit'), r, left: e ? e.left : [], size: b.size, meta: e ? e.meta : metaOf(r, base), notes: ['Đã gồm mọi thay đổi bạn vừa sửa trong tab Chỉnh sửa.'], srcName: base + '.rpf', pkg: '' };
     view();
   } catch (x) { oer(typeof x === 'string' ? x : 'Không lấy được file: ' + String((x && x.message) || x).slice(0, 160)) }
@@ -3603,7 +3984,7 @@ async function fromMix() {
   oer('');
   try {
     if (!MXR) throw 'Chưa có kết quả trong tab Trộn mod. Chọn ít nhất 2 file .rpf ở đó trước.';
-    const r = rpfRead(MXR.bytes);
+    const r = rpfRead(MXR.bytes, { all: true });
     OS = { kind: 'mix', label: 'Kết quả từ tab Trộn mod (' + MXR.count + ' file)', name: 'Makegraphics_mix', r, left: [], size: MXR.bytes.length, meta: metaOf(r, 'Makegraphics mix'), notes: [], srcName: 'Makegraphics_mix.rpf', pkg: '' };
     view();
   } catch (x) { oer(typeof x === 'string' ? x : 'Không lấy được kết quả: ' + String((x && x.message) || x).slice(0, 160)) }
@@ -3665,8 +4046,30 @@ async function edOpenOiv(file) {
     if (file.size > CAP) throw 'File ' + kbs(file.size) + ' quá lớn, vượt giới hạn ' + kbs(CAP) + ' mà trang xử lý được trên điện thoại';
     base = file.name.replace(/\.txt$/i, '').replace(/\.(oiv|zip)$/i, '');
     st = await oivState(file, base);
-  } catch (x) { ld.textContent = ''; $('#app').hidden = true; $('#intro').hidden = false; document.body.classList.remove('loaded'); er(x, file); return }
+  } catch (x) {
+    if (typeof x === 'string' && /không có assembly\.xml/.test(x)) { try { await edViaPc(file, 'ZIP của PC'); return } catch (z) { x = typeof z === 'string' ? z : x } }
+    ld.textContent = ''; $('#app').hidden = true; $('#intro').hidden = false; document.body.classList.remove('loaded'); er(x, file); return
+  }
   try { await toEditor(st, st.meta, base) } catch (x) { ld.textContent = ''; er(x, file) }
+}
+const ED_LOOSE = [[/^w_\w+\.xml$/i, 'common/data/timecycle/'], [/^timecycle_mods_\d+\.xml$/i, 'common/data/timecycle/'], [/^underwater_deep\.xml$/i, 'common/data/timecycle/'], [/^(visualsettings\.dat|cloudkeyframes\.xml|clouds\.xml|watertune\.xml|hbaosettings\.xml|lensflare_[fmt]\.xml)$/i, 'common/data/'], [/^vfxlightningsettings\.xml$/i, 'common/data/effects/'], [/^(weather|time)\.xml$/i, 'common/data/levels/gta5/'], [/^blizzard_(emitter|render)_mist\.xml$/i, 'common/data/levels/gta5/weather/']];
+async function edViaPc(file, label) {
+  const T2 = window.__tools2;
+  if (!T2 || !T2.pcOne || !T2.PX) throw 'Bộ chuyển của tab Từ PC chưa sẵn sàng. Hãy đóng hẳn app rồi mở lại.';
+  const PX = T2.PX; $('#ld').textContent = 'Đang chuyển ' + file.name + ' sang .rpf…'; await wait();
+  const it = await T2.pcOne(file, 0), outs = (it.outputs || []).filter(o => o.kind === 'rpf'), got = outs.map(o => PX.out.get(o.id)).filter(Boolean);
+  (it.outputs || []).forEach(o => PX.out.delete(o.id));
+  if (!got.length) { const why = ((it.notes || []).filter(n => n.t === 'bad' || n.t === 'warn')[0] || {}).x || it.headline || 'không có gì chuyển được sang .rpf'; throw file.name + ': không phải gói .oiv và app chưa chuyển được sang .rpf (' + why + '). Xem chi tiết ở tab Từ PC.' }
+  await openFile(new File([got[0].bytes], got[0].name));
+  const t = $('#ttl'); if (t && t.textContent) t.textContent += ' · chuyển từ ' + label + (got.length > 1 ? ' (tạo ra ' + got.length + ' file .rpf, đang mở file đầu)' : '');
+}
+async function edOpenLooseText(f) {
+  const nm = f.name.replace(/\.txt$/i, ''), hit = ED_LOOSE.find(x => x[0].test(nm)), T2 = window.__tools2;
+  if (hit && window.__zipWrite && T2 && T2.pcOne) {
+    try { const z = await window.__zipWrite([{ name: hit[1] + nm, data: new Uint8Array(await f.arrayBuffer()) }]); await edViaPc(new File([z], nm.replace(/\.[^.]+$/, '') + '.zip'), 'file ' + nm); return } catch (x) { }
+  }
+  if (T2 && T2.xmlOpen) { tabTo('y'); toast('Đây là file chữ lẻ, không phải .rpf. Mình mở nó ở tab Sửa XML.'); T2.xmlOpen(f); return }
+  $('#er').textContent = nm + ' là file chữ lẻ, không phải .rpf. Mở nó ở tab Sửa XML.'; $('#er').hidden = false;
 }
 window.edOpen = async files => {
   const scr = files.filter(f => /\.(dll|ini)(\.txt)?$/i.test(f.name)), rest = files.filter(f => !scr.includes(f));
@@ -3677,6 +4080,7 @@ window.edOpen = async files => {
   let sig = ''; try { sig = tl.decode(new Uint8Array(await f.slice(0, 4).arrayBuffer())) } catch (e) { }
   if (sig.startsWith('PK')) return edOpenOiv(f);
   if (sig.startsWith('MZ')) { $('#er').textContent = f.name + ' là chương trình Windows. Muốn sửa script thì đổi đuôi file thành .dll rồi chọn lại.'; $('#er').hidden = false; return }
+  if (sig !== '7FPR' && /\.(xml|dat|meta|txt|json|ini|cfg)(\.txt)?$/i.test(f.name)) return edOpenLooseText(f);
   return openFile(f);
 };
 window.edExportOiv = async () => {
@@ -3684,7 +4088,7 @@ window.edExportOiv = async () => {
   try {
     if ($('#app').hidden) throw 'Chưa mở file nào.';
     msg.textContent = 'Đang tạo gói .oiv…'; await wait();
-    const r = rpfRead(await build().arrayBuffer()), s = window.__edsrc;
+    const r = rpfRead(await build().arrayBuffer(), { all: true }), s = window.__edsrc;
     const o = s ? { r, left: s.left, m: s.m, keep: s.keep, keepDone: s.keepDone } : { r, left: [] };
     if (s) { await ensureKeep(o); s.keep = o.keep; s.keepDone = true; s.keepSkipped = o.keepSkipped }
     const meta = s ? s.meta : metaOf(r, base), t = await makeOiv(meta, o);
@@ -5251,7 +5655,8 @@ root.LogFix = { analyze, rank, scan, FAM, famsOf, bisInit, bisAnswer, bisBack, b
     const lh = new Uint8Array(await file.slice(e.lho, e.lho + 30).arrayBuffer()), dv = new DataView(lh.buffer);
     const st = e.lho + 30 + dv.getUint16(26, true) + dv.getUint16(28, true), slice = file.slice(st, st + e.csize);
     if (e.method === 0) return new Uint8Array(await slice.slice(0, n).arrayBuffer());
-    if (e.method !== 8 || typeof DecompressionStream === 'undefined') return null;
+    if (e.method !== 8) return null;
+    if (typeof DecompressionStream === 'undefined') { if (!window.RX || e.csize > (24 << 20)) return null; try { return RX.inflate(new Uint8Array(await slice.arrayBuffer()), 0, 64 << 20).slice(0, n); } catch (z) { return null; } }
     const rd = slice.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), got = []; let len = 0;
     try { while (len < n) { const r = await rd.read(); if (r.done) break; got.push(r.value); len += r.value.length; } } finally { try { rd.cancel(); } catch (z) { } }
     const o = new Uint8Array(Math.min(n, len)); let k = 0; for (const g of got) { for (const b of g) { if (k < o.length) o[k++] = b; } } return o;
@@ -6641,7 +7046,17 @@ HDTextureDist|Khoảng cách dùng texture chi tiết|`;
     if (XS.from !== 'rpf' || !XS.rpf || !XS.rpfPath) return;
     if (dirty()) XS.rpfEd.set(XS.rpfPath, { text: XS.src, enc: XS.enc }); else XS.rpfEd.delete(XS.rpfPath);
   }
+  async function writeRpfX(m) {
+    stash(); const r = XS.rpf, n = XS.rpfEd.size;
+    if (!n) throw 'Bạn chưa sửa file nào trong .rpf này.';
+    const out = RX.cat(RX.saveParts(r.arc, vp => { const x = XS.rpfEd.get(vp); return x ? encodeText(x.text, x.enc) : null; }));
+    const chk = RX.open(out, { txt: TEXTISH, keep: true }), by = new Map(RX.leaves(chk).map(e => [e.vp, e]));
+    for (const [p, x] of XS.rpfEd) { const e = by.get(p); if (!e || !e.data || decodeBytes(e.data).text !== x.text) throw 'File .rpf mới đọc lại không khớp ở ' + p + ', nên mình không lưu để tránh làm hỏng.'; }
+    await saveFile(fname(XS.rpfName.replace(/\.rpf$/i, '')) + '_da_sua.rpf', out, m);
+    m.textContent += ' Đã ghi ' + n + ' file đã sửa vào .rpf. Chép file này vào thư mục mods.';
+  }
   async function writeRpf(m) {
+    if (XS.rpf && XS.rpf.arc) return writeRpfX(m);
     if (typeof rpfWrite !== 'function' || typeof rpfRead !== 'function') throw 'Công cụ ghi file .rpf chưa chạy được. Hãy đóng hẳn app rồi mở lại.';
     stash(); const r = XS.rpf, n = XS.rpfEd.size;
     if (!n) throw 'Bạn chưa sửa file nào trong .rpf này.';
@@ -6696,9 +7111,18 @@ HDTextureDist|Khoảng cách dùng texture chi tiết|`;
     } catch (x) { xmD(''); xmE(typeof x === 'string' ? x : 'Không mở được file: ' + String((x && x.message) || x).slice(0, 120)); }
   }
   async function loadRpf(f) {
-    if (typeof rpfRead !== 'function') throw 'Công cụ đọc file .rpf chưa chạy được nên chưa mở được file này. Hãy đóng hẳn app rồi mở lại.';
     if (f.size > 200 << 20) throw 'File .rpf quá lớn (' + kbs(f.size) + ') để mở ở đây.';
     xmD('Đang đọc file .rpf…'); await wait();
+    if (window.RX) {
+      const arc = RX.open(new Uint8Array(await f.arrayBuffer()), { txt: TEXTISH, keep: true }), recs = RX.leaves(arc).filter(e => e.kind === 'text');
+      const st = RX.total(arc), list = recs.map(e => ({ p: e.vp, n: e.data.length })).sort((a, b) => (/\.(xml|meta)$/i.test(b.p) ? 1 : 0) - (/\.(xml|meta)$/i.test(a.p) ? 1 : 0) || a.p.localeCompare(b.p));
+      if (!list.length) throw RX.explain(arc, 0).replace('trong file .rpf này.', 'trong file .rpf này (tab này mở được XML, meta, dat, txt…).');
+      XS.rpf = { arc, by: new Map(recs.map(e => [e.vp, e])) }; XS.rpfName = f.name; XS.from = 'rpf'; XS.has = true; XS.rpfAll = list; XS.rpfEd = new Map(); XS.rpfPath = ''; XS.name = ''; XS.list = { all: list, q: '' };
+      xmD('Có ' + list.length + ' file chữ trong ' + f.name + (st.cmpText ? ' (đã giải nén ' + st.cmpText + ' file nén)' : '') + (st.nest ? ', gồm ' + st.nest + ' file .rpf lồng bên trong' : '') + '. Chọn một file để sửa.'); renderAll(); toTop();
+      if (list.length === 1) openFromRpf(list[0].p);
+      return;
+    }
+    if (typeof rpfRead !== 'function') throw 'Công cụ đọc file .rpf chưa chạy được nên chưa mở được file này. Hãy đóng hẳn app rồi mở lại.';
     const r = rpfRead(await f.arrayBuffer());
     const list = r.files.filter(e => e.data && (e.txt || TEXTISH.test(e.p))).map(e => ({ p: e.p, n: e.data.length })).sort((a, b) => (/\.(xml|meta)$/i.test(b.p) ? 1 : 0) - (/\.(xml|meta)$/i.test(a.p) ? 1 : 0) || a.p.localeCompare(b.p));
     if (!list.length) throw 'Trong file .rpf này không có file chữ nào (XML, meta, dat...). Có thể toàn là texture và model.';
@@ -6707,7 +7131,7 @@ HDTextureDist|Khoảng cách dùng texture chi tiết|`;
     if (list.length === 1) openFromRpf(list[0].p);
   }
   function openFromRpf(p) {
-    const e = XS.rpf.files.find(x => x.p === p); if (!e) return;
+    const e = XS.rpf.arc ? XS.rpf.by.get(p) : XS.rpf.files.find(x => x.p === p); if (!e) return;
     const d = decodeBytes(e.data), st = XS.rpfEd.get(p), nm = base(p), all = XS.rpfAll, ed = XS.rpfEd;
     openText(nm, d.text, d.enc, { size: e.data.length, from: 'rpf', rpf: XS.rpf, rpfName: XS.rpfName, rpfPath: p, rpfAll: all, rpfEd: ed }, st ? st.text : null);
     xmD('Đã mở ' + p + '.');
@@ -6740,6 +7164,395 @@ HDTextureDist|Khoảng cách dùng texture chi tiết|`;
   window.__tools2 = Object.assign(window.__tools2 || {}, { xmlOpen: loadFile, xmlSample: loadSample });
 })();
 ;(window.__mods=window.__mods||{}).xml=1;
+</script><script>window.__curMod='clouds';
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const hx = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const te = new TextEncoder(), tdU = new TextDecoder('utf-8'), tdL = new TextDecoder('latin1');
+  const kbs = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : n >= 1024 ? Math.round(n / 1024) + ' KB' : n + ' B';
+  const wait = () => new Promise(r => setTimeout(r, 0));
+  const base = p => String(p).replace(/\\/g, '/').split('/').pop();
+  const fname = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'mod';
+  const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 64) || 'mod';
+  async function saveFile(nm, bytes, el) {
+    const ext = nm.slice(nm.lastIndexOf('.')), plain = /^\.txt$/i.test(ext);
+    const strips = /webkit/.test(String(saveOut));   /* bản IPA bỏ một đuôi .txt cuối tên; bản web giữ nguyên */
+    try {
+      const r = await saveOut(plain && !strips ? nm : nm + '.txt', new Blob([bytes]));
+      el.textContent = r == 'ok' ? (plain ? 'Đã lưu ' + nm + '.' : 'Đã lưu. Vào Tệp, đổi tên file và xóa đuôi .txt cuối cùng để còn ' + ext + '.') : r == 'ipa' ? 'Chọn Lưu vào Tệp trong bảng vừa hiện.' : r == 'dl' ? 'Đã tạo ' + nm : r;
+    } catch (x) { el.textContent = typeof x == 'string' ? x : 'Không lưu được file.'; }
+  }
+  /* ===== Màu các tầng mây =====
+     Khối 1: màu thân mây, đáy mây, bóng mây, mây nhỏ theo 13 mốc giờ (file timecycle của thời tiết đang chọn).
+     Khối 2: bộ mây theo thời tiết trong cloudkeyframes.xml (14 mốc giờ, mỗi bộ có vài dải màu).
+     Chỉ sửa đúng các con số màu trong chữ gốc, mọi thứ khác giữ nguyên. Ghi qua T / ED / hist / pv của trình chỉnh sửa. */
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const rxs = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const getT = () => { try { return (typeof T === 'object' && T) ? T : null } catch (e) { return null } };
+  const isLoaded = () => { const a = $('#app'); return document.body.classList.contains('loaded') && !!a && !a.hidden };
+  const HR = (() => { try { if (Array.isArray(HRS) && HRS.length) return HRS } catch (e) { } return [0, 5, 6, 7, 8, 9, 13, 17, 18, 19, 20, 21, 22] })();
+  const hl = t => (Number.isInteger(t) ? t : +(+t).toFixed(1)) + 'h';
+  const wxName = k => { try { if (WN && WN[k]) return WN[k] } catch (e) { } return String(k).replace(/^w_/, '').toUpperCase() };
+  const labOf = p => { try { if (typeof lab === 'function') return lab(p) } catch (e) { } return String(p).split('/').pop() };
+  const wkey = p => String(p).split('/').pop().replace(/\.xml$/i, '').toLowerCase();
+
+  const TIERS = [
+    { k: 'sky_cloud_mid_col', n: 'Thân mây', h: 'Màu chính của đám mây. Ảnh mô phỏng phía trên đổi theo mục này.' },
+    { k: 'sky_cloud_base_col', n: 'Đáy mây', h: 'Màu phần dưới của mây. Chỉ thấy trong game.' },
+    { k: 'sky_cloud_shadow_col', n: 'Bóng mây', h: 'Màu phần tối, khuất nắng của mây. Chỉ thấy trong game.' },
+    { k: 'sky_small_cloud_col', n: 'Mây nhỏ', h: 'Màu các đốm mây nhỏ rải trên trời. Chỉ thấy trong game.' }
+  ];
+  const TRK = [
+    ['CloudColor', 'Màu chỉnh chung', 'Ghi chú trong file: chỉnh màu chung. 1 là giữ nguyên.'],
+    ['CloudAmbientColor', 'Màu tổng thể', 'Ghi chú trong file: màu tổng thể.'],
+    ['CloudSkyColor', 'Ánh sáng từ trên', 'Ghi chú trong file: ánh sáng chiếu từ trên xuống.'],
+    ['CloudBounceColor', 'Ánh sáng từ dưới', 'Ghi chú trong file: ánh sáng hắt từ dưới lên.']
+  ];
+  const TRK2 = [
+    ['CloudLightColor', 'Màu ánh sáng', 'Ghi chú trong file: không có tác dụng.'],
+    ['CloudEastColor', 'Màu phía đông', 'Ghi chú trong file: đừng đụng vào.'],
+    ['CloudWestColor', 'Màu phía tây', 'Ghi chú trong file: đừng đụng vào.']
+  ];
+  const KFN = {
+    HEAVYclouds: 'Mây dày, u ám', RAINclouds: 'Mây mưa', STORMclouds: 'Mây giông bão', MEDIUMclouds: 'Mây vừa', LIGHTclouds: 'Mây nhẹ, trời quang',
+    SMOGclouds: 'Mây mù khói', CONTRAILSclouds: 'Vệt máy bay, nắng đẹp', NOclouds: 'Không mây', default: 'Mặc định', POSTRAINclouds: 'Mây sau mưa',
+    FOGGYclouds: 'Mây sương mù', SNOWclouds: 'Mây tuyết', XMASclouds: 'Mây Giáng sinh', BLIZZARDclouds: 'Mây bão tuyết', SNOWclouds2: 'Mây tuyết nhẹ', HALLOWEENclouds: 'Mây Halloween'
+  };
+  const WXSET = {
+    w_extrasunny: 'CONTRAILSclouds', w_clear: 'LIGHTclouds', w_clouds: 'MEDIUMclouds', w_smog: 'SMOGclouds', w_foggy: 'FOGGYclouds', w_overcast: 'HEAVYclouds', w_rain: 'RAINclouds',
+    w_thunder: 'STORMclouds', w_clearing: 'POSTRAINclouds', w_neutral: 'NOclouds', w_snow: 'SNOWclouds', w_blizzard: 'BLIZZARDclouds', w_snowlight: 'SNOWclouds2', w_xmas: 'XMASclouds', w_halloween: 'HALLOWEENclouds'
+  };
+  const CHIPS = [['Trắng ấm', '#fff1dc'], ['Xám mưa', '#8f98a3'], ['Hồng', '#ff9ec7'], ['Cam hoàng hôn', '#ff9a52'], ['Tím', '#a58cff'], ['Xanh lạnh', '#8fc4ff']];
+
+  /* ---------- đọc và ghi số màu trong chữ gốc ---------- */
+  const NUMRE = '-?\\d*\\.?\\d+(?:[eE][-+]?\\d+)?';
+  function toks(body, base) {
+    const re = new RegExp(NUMRE, 'g'), out = []; let m;
+    while ((m = re.exec(body))) out.push({ s: base + m.index, e: base + m.index + m[0].length, v: parseFloat(m[0]), txt: m[0] });
+    return out;
+  }
+  const fmt = (v, old) => { const d = ((/\.(\d+)/.exec(old) || [0, ''])[1] || '').length; return v.toFixed(clamp(d, 4, 6)) };
+
+  /* file timecycle: mỗi màu là 3 thẻ _r _g _b, mỗi thẻ 13 số (một số cho mỗi mốc giờ), thường có 2 vùng (GLOBAL, URBAN) */
+  function tcLocate(p, k) {
+    const t = T[p]; if (t == null) return null;
+    const per = ['r', 'g', 'b'].map(c => {
+      const re = new RegExp('<' + k + '_' + c + '>([^<]*)</' + k + '_' + c + '>', 'g'), a = []; let m;
+      while ((m = re.exec(t))) a.push(toks(m[1], m.index + k.length + c.length + 3));
+      return a;
+    });
+    const nO = Math.min(per[0].length, per[1].length, per[2].length); if (!nO) return null;
+    const occ = [];
+    for (let o = 0; o < nO; o++) {
+      const n = Math.min(per[0][o].length, per[1][o].length, per[2][o].length); if (!n) return null;
+      occ.push(Array.from({ length: n }, (_, i) => [per[0][o][i], per[1][o][i], per[2][o][i]]));
+    }
+    const std = occ[0].length === HR.length;
+    return { occ, hrs: std ? HR.slice() : null, labels: std ? HR.map(hl) : occ[0].map((_, i) => String(i + 1)) };
+  }
+  /* cloudkeyframes.xml: mỗi dải màu có các hàng "giờ r g b a"; chữ ghi chú <!-- --> bị bỏ qua */
+  function kfLocate(p, set, track) {
+    const t = T[p]; if (t == null) return null;
+    const mm = new RegExp('<Name>\\s*' + rxs(set) + '\\s*</Name>').exec(t); if (!mm) return null;
+    const a = mm.index; let b = t.indexOf('</Item>', a); if (b < 0) b = t.length;
+    const ts = t.indexOf('<' + track + '>', a); if (ts < 0 || ts > b) return null;
+    const k0 = t.indexOf('<keyEntryData', ts); if (k0 < 0 || k0 > b) return null;
+    const gt = t.indexOf('>', k0), k1 = t.indexOf('</keyEntryData>', gt); if (gt < 0 || k1 < 0 || k1 > b) return null;
+    const body = t.slice(gt + 1, k1).replace(/<!--[\s\S]*?-->/g, m => ' '.repeat(m.length));
+    const re = /\S+/g, all = []; let m;
+    while ((m = re.exec(body))) {
+      const v = Number(m[0]); if (!isFinite(v)) return null;
+      all.push({ s: gt + 1 + m.index, e: gt + 1 + m.index + m[0].length, v, txt: m[0] });
+    }
+    if (!all.length || all.length % 5) return null;
+    const hours = [], hrs = [];
+    for (let i = 0; i < all.length; i += 5) { hrs.push(all[i].v); hours.push([all[i + 1], all[i + 2], all[i + 3]]) }
+    return { occ: [hours], hrs, labels: hrs.map(hl) };
+  }
+  function model(p, locate) {
+    return {
+      p, locate,
+      read() { const L = locate(); return L ? L.occ[0].map(h => h.map(x => x.v)) : null },
+      edit(fn) {
+        const L = locate(); if (!L) return false; const reps = [];
+        L.occ.forEach((hours, o) => hours.forEach((h, i) => {
+          const nw = fn(i, h.map(x => x.v), o); if (!nw) return;
+          for (let c = 0; c < 3; c++) {
+            if (nw[c] == null || !isFinite(nw[c])) continue;
+            const tk = h[c], v = Math.max(0, nw[c]); if (Math.abs(tk.v - v) < 1e-9) continue;
+            const txt = fmt(v, tk.txt); if (txt !== tk.txt) reps.push({ s: tk.s, e: tk.e, t: txt });
+          }
+        }));
+        if (!reps.length) return false;
+        reps.sort((a, b) => b.s - a.s);
+        let t = T[p]; for (const r of reps) t = t.slice(0, r.s) + r.t + t.slice(r.e);
+        T[p] = t; return true;
+      }
+    };
+  }
+
+  /* ---------- tính màu ---------- */
+  const inten = a => Math.max(1, a[0], a[1], a[2]);               /* màu sáng hơn 1 (HDR): ô chọn màu hiện bản đã chia, độ sáng giữ nguyên */
+  const h2 = v => Math.round(clamp(v, 0, 1) * 255).toString(16).padStart(2, '0');
+  const toHex = a => { const m = inten(a); return '#' + a.map(v => h2(v / m)).join('') };
+  const hexRgb = x => [1, 3, 5].map(j => parseInt(x.slice(j, j + 2), 16) / 255);
+  const fromHex = (old, x) => { const m = inten(old); return [1, 3, 5].map((j, c) => { const b = parseInt(x.slice(j, j + 2), 16); return b === Math.round(clamp(old[c] / m, 0, 1) * 255) ? null : b / 255 * m }) };
+  const luma = a => .2126 * a[0] + .7152 * a[1] + .0722 * a[2];
+  function tintOf(cur, C) {
+    const y0 = luma(cur); if (y0 < 1e-6) return null;
+    const s = y0 / Math.max(luma(C), .02); let n = C.map(v => v * s);
+    const mx = Math.max(n[0], n[1], n[2]), lim = inten(cur); if (mx > lim) n = n.map(v => v * lim / mx);
+    return n;
+  }
+  const scaleV = (v, f) => { const n = v * f; return f > 1 ? Math.min(n, Math.max(v, 4)) : n };
+
+  /* ---------- trạng thái và vẽ ---------- */
+  const ST = { set: '', setW: '', w: '', last: null, stale: true };
+  const CARDS = [];
+  let msgT = 0, olT = 0, tt = 0;
+  function say(t) { const m = $('#clMsg'); if (!m) return; m.textContent = t; clearTimeout(msgT); msgT = setTimeout(() => { if (m.textContent === t) m.textContent = '' }, 5000) }
+  const ptIdx = () => { const e = $('#pt'); return e ? (+e.value || 0) : 0 };
+  function setPt(i) { const e = $('#pt'); if (!e) return; e.value = clamp(i, 0, HR.length - 1); e.dispatchEvent(new Event('input', { bubbles: true })) }
+
+  function refreshEditor(p) {
+    try {
+      const s = $('#sel');
+      if (s && s.value === p) { const ta = $('#ta'); if (ta && document.activeElement !== ta) ta.value = T[p] }
+      const o = s && [...s.options].find(x => x.value === p); if (o && o.textContent.indexOf('✎') < 0) o.textContent += ' ✎';
+    } catch (e) { }
+    clearTimeout(olT);
+    olT = setTimeout(() => {
+      try { if (typeof ol === 'function') ol() } catch (e) { }
+      try { if (typeof dz === 'function') dz() } catch (e) { }
+      try { if (typeof G !== 'undefined' && G && G.p == p && G.upd) G.upd() } catch (e) { }
+    }, 350);
+  }
+  function done(p, card, text) {
+    ST.last = p;
+    try { ED.add(p) } catch (e) { }
+    try { hist(p) } catch (e) { }
+    try { pv() } catch (e) { }
+    refreshEditor(p);
+    if (card) card.sync();
+    undoUi();
+    if (text) say(text);
+  }
+  function undoUi() {
+    const u = $('#clU'), r = $('#clR'); if (!u || !r) return;
+    let cu = false, cr = false;
+    try { const p = ST.last; if (p && T[p] != null) { const k = hs(p); cu = k.i > 0 || k.a[k.i] !== T[p]; cr = k.i < k.a.length - 1 } } catch (e) { }
+    u.disabled = !cu; r.disabled = !cr;
+  }
+  function undoP(d) {
+    const p = ST.last; if (!p || getT() == null || T[p] == null) return;
+    const k = hs(p);
+    if (k.a[k.i] !== T[p]) { k.a.length = k.i + 1; k.a.push(T[p]); k.i++ }
+    const j = k.i + d; if (j < 0 || j >= k.a.length) return;
+    k.i = j; T[p] = k.a[j]; try { ED.add(p) } catch (e) { }
+    try { pv() } catch (e) { }
+    refreshEditor(p); syncAll(); undoUi();
+    say((d < 0 ? 'Đã hoàn tác trong ' : 'Đã làm lại trong ') + labOf(p));
+  }
+
+  /* một thẻ màu: dải ô chọn màu theo giờ + chỉnh cả ngày */
+  function buildCard(o) {
+    const L0 = o.model.locate(); if (!L0) return null;
+    const n = L0.occ[0].length, root = el('div', 'clc'), hd = el('div', 'clh');
+    hd.append(el('b', '', o.title)); if (o.hint) hd.append(el('span', 'm', o.hint));
+    const strip = el('div', 'cls'), cells = [];
+    const curIdx = () => {
+      const L = o.model.locate(); if (!L) return -1;
+      if (!L.hrs) return ptIdx() < n ? ptIdx() : -1;
+      if (L.hrs.length === HR.length && o.std) return ptIdx();
+      const h = HR[clamp(ptIdx(), 0, HR.length - 1)]; let r = 0; L.hrs.forEach((t, i) => { if (t <= h + 1e-9) r = i }); return r;
+    };
+    const card = {
+      model: o.model, n, root, cells,
+      hilite() { const c = curIdx(); cells.forEach((x, i) => x.cell.classList.toggle('on', i === c)) },
+      sync() {
+        const v = o.model.read(); if (!v || v.length !== n) return false;
+        v.forEach((a, i) => { const x = cells[i].inp, hx = toHex(a); if (x.value !== hx && document.activeElement !== x) x.value = hx });
+        card.hilite(); return true;
+      }
+    };
+    for (let i = 0; i < n; i++) {
+      const cell = el('div', 'clx'), inp = el('input'), lb = el('button', 'clt', L0.labels[i]);
+      inp.type = 'color'; inp.value = '#000000'; inp.setAttribute('aria-label', o.title + ' lúc ' + L0.labels[i]);
+      lb.type = 'button'; lb.setAttribute('aria-label', 'Xem ' + L0.labels[i] + ' trong ảnh mô phỏng');
+      inp.addEventListener('input', () => {
+        const cur = o.model.read(); if (!cur || !cur[i]) return;
+        const nw = fromHex(cur[i], inp.value); if (nw.every(x => x == null)) return;
+        if (o.model.edit(j => j === i ? nw : null)) done(o.model.p, card, 'Đã đổi ' + o.title.toLowerCase() + ' lúc ' + L0.labels[i] + '.');
+      });
+      lb.addEventListener('click', () => {
+        const L = o.model.locate(); if (!L) return;
+        let idx = i;
+        if (!(o.std && L.hrs && L.hrs.length === HR.length)) { const h = L.hrs ? L.hrs[i] : HR[Math.min(i, HR.length - 1)]; let bd = 1e9; HR.forEach((t, j) => { const d = Math.abs(t - h); if (d < bd) { bd = d; idx = j } }) }
+        setPt(idx);
+      });
+      cell.append(inp, lb); strip.append(cell); cells.push({ cell, inp, lb });
+    }
+    /* chỉnh cả ngày */
+    const dt = el('details', 'opts cld'), sm = el('summary', '', 'Chỉnh cả ngày');
+    const r1 = el('div', 'clr'), lbl = el('span', 'clk', 'Sáng hơn hoặc tối hơn'), rg = el('input'), out = el('output', '', '100%'), ap = el('button', 'mini', 'Áp dụng');
+    rg.type = 'range'; rg.min = 50; rg.max = 150; rg.step = 5; rg.value = 100; rg.setAttribute('aria-label', 'Sáng hơn hoặc tối hơn cả ngày: ' + o.title);
+    ap.type = 'button';
+    rg.addEventListener('input', () => { out.textContent = rg.value + '%' });
+    ap.addEventListener('click', () => {
+      const f = (+rg.value) / 100; if (Math.abs(f - 1) < 1e-9) { say('Kéo thanh khác 100% rồi bấm Áp dụng.'); return }
+      const ok = o.model.edit((i, cur) => cur.map(v => scaleV(v, f)));
+      rg.value = 100; out.textContent = '100%';
+      if (ok) done(o.model.p, card, 'Đã ' + (f > 1 ? 'làm sáng ' : 'làm tối ') + o.title.toLowerCase() + ' ' + Math.round(Math.abs(f - 1) * 100) + '% cả ngày.'); else say('Không có số nào đổi.');
+    });
+    const w1 = el('div', 'clw'); w1.append(rg, out); r1.append(lbl, w1, ap);
+    const r2 = el('div', 'clr2'), pk = el('input'), chips = el('div', 'clchips');
+    pk.type = 'color'; pk.value = '#ff9ec7'; pk.className = 'clp'; pk.setAttribute('aria-label', 'Chọn màu để nhuộm hoặc đặt cả ngày: ' + o.title);
+    for (const [nm, hx] of CHIPS) { const b = el('button', 'chip', nm); b.type = 'button'; b.addEventListener('click', () => { pk.value = hx }); chips.append(b) }
+    const b1 = el('button', 'mini', 'Nhuộm màu này'), b2 = el('button', 'mini', 'Đặt đúng màu này');
+    b1.type = b2.type = 'button';
+    b1.addEventListener('click', () => {
+      const C = hexRgb(pk.value);
+      if (o.model.edit((i, cur) => tintOf(cur, C))) done(o.model.p, card, 'Đã nhuộm ' + o.title.toLowerCase() + ' cả ngày, giữ độ sáng từng giờ.'); else say('Không có số nào đổi.');
+    });
+    b2.addEventListener('click', () => {
+      const C = hexRgb(pk.value);
+      if (o.model.edit(() => C.slice())) done(o.model.p, card, 'Đã đặt ' + o.title.toLowerCase() + ' cùng một màu cả ngày.'); else say('Không có số nào đổi.');
+    });
+    const pr = el('div', 'clpr'); pr.append(el('span', 'clk', 'Chọn màu'), pk);
+    const bt = el('div', 'clbt'); bt.append(b1, b2);
+    r2.append(pr, chips, bt, el('p', 'm clnote', 'Nhuộm giữ độ sáng từng giờ nên đêm vẫn tối. Đặt đúng màu thì cả ngày và đêm cùng một màu.'));
+    dt.append(sm, r1, r2);
+    root.append(hd, strip, dt);
+    card.o = o; card.sync();
+    return card;
+  }
+
+  /* ---------- ghép thời tiết với bộ mây ---------- */
+  function wxMap() {
+    const out = Object.assign({}, WXSET), t = getT();
+    const wp = t && Object.keys(t).find(x => /levels\/gta5\/weather\.xml$/i.test(x));
+    if (wp) for (const c of String(t[wp]).split('</Item>')) {
+      const a = /<TimeCycleFilename>[^<]*?([A-Za-z0-9_]+)\.xml\s*<\/TimeCycleFilename>/i.exec(c), b = /<CloudSettingsName>\s*([^<]*?)\s*<\/CloudSettingsName>/.exec(c);
+      if (a && b) out[a[1].toLowerCase()] = b[1];
+    }
+    return out;
+  }
+  const kfPath = () => { const t = getT(); return t ? Object.keys(t).find(p => /(^|\/)cloudkeyframes\.xml$/i.test(p)) || null : null };
+  const kfSets = p => { const t = T[p], re = /<Name>\s*([^<]*?)\s*<\/Name>\s*<Settings>/g, out = []; let m; while ((m = re.exec(t))) if (out.indexOf(m[1]) < 0) out.push(m[1]); return out };
+  const wpList = () => { const t = getT(); if (!t) return []; try { if (typeof wp === 'function') return wp().filter(p => t[p] != null) } catch (e) { } return Object.keys(t).filter(p => /timecycle\/w_\w+\.xml$/i.test(p)) };
+  const kfLabel = n => KFN[n] ? KFN[n] + ' (' + n + ')' : n;
+
+  function render() {
+    const body = $('#clBody'); if (!body) return;
+    CARDS.length = 0; ST.stale = true;
+    const t = getT();
+    body.textContent = '';
+    if (!t || !isLoaded()) { body.append(el('p', 'm', 'Mở file .rpf hoặc .oiv có thông số thời tiết để chỉnh màu mây.')); return }
+    const wps = wpList(), kp = kfPath();
+    if (!wps.length && !kp) { ST.stale = false; body.append(el('p', 'm', 'File này không có màu mây để chỉnh (không thấy file thời tiết w_*.xml hay cloudkeyframes.xml).')); return }
+
+    const bar = el('div', 'clbar'), u = el('button', 'chip', '↶ Hoàn tác'), r = el('button', 'chip', '↷ Làm lại'), msg = el('p', 'm clmsg');
+    u.type = r.type = 'button'; u.id = 'clU'; r.id = 'clR'; msg.id = 'clMsg'; msg.setAttribute('role', 'status');
+    u.addEventListener('click', () => undoP(-1)); r.addEventListener('click', () => undoP(1));
+    bar.append(u, r, msg); body.append(bar);
+
+    /* khối 1: thời tiết đang chọn */
+    let w = ($('#pw') || {}).value;
+    if (wps.length) {
+      if (!w || wps.indexOf(w) < 0) w = wps[0];
+      ST.w = w;
+      const A = el('div', 'cla'), hd = el('div', 'clhd'), sel = el('select');
+      sel.id = 'clW'; sel.setAttribute('aria-label', 'Thời tiết đang chỉnh');
+      for (const p of wps) { const o = el('option', '', wxName(wkey(p))); o.value = p; sel.append(o) }
+      sel.value = w;
+      sel.addEventListener('change', () => { const pw = $('#pw'); if (pw) { pw.value = sel.value; pw.dispatchEvent(new Event('change', { bubbles: true })) } else { render() } });
+      hd.append(el('p', 'sub', 'Màu mây theo giờ'), sel);
+      A.append(hd, el('p', 'm', 'Mỗi ô là màu mây ở một mốc giờ. Chạm ô để chọn màu. Chạm số giờ bên dưới để xem giờ đó trong ảnh mô phỏng.'));
+      let n = 0;
+      for (const ti of TIERS) {
+        const c = buildCard({ title: ti.n, hint: ti.h, std: true, model: model(w, () => tcLocate(w, ti.k)) });
+        if (c) { CARDS.push(c); A.append(c.root); n++ }
+      }
+      if (!n) A.append(el('p', 'm', 'File thời tiết này không có thông số màu mây (sky_cloud_mid_col...).'));
+      body.append(A);
+    } else {
+      body.append(el('p', 'm', 'File này không có file thời tiết (timecycle), nên không có màu mây theo giờ. Bên dưới là bộ mây theo thời tiết.'));
+    }
+
+    /* khối 2: cloudkeyframes */
+    if (kp) {
+      const sets = kfSets(kp), B = el('div', 'clb');
+      if (sets.length) {
+        if (ST.setW !== (w || '')) {
+          const m = wxMap()[wkey(w || '')], f = m && sets.find(s => s.toLowerCase() === m.toLowerCase());
+          ST.set = f || (sets.indexOf(ST.set) >= 0 ? ST.set : sets[0]); ST.setW = w || '';
+        } else if (sets.indexOf(ST.set) < 0) ST.set = sets[0];
+        const hd = el('div', 'clhd'), sel = el('select');
+        sel.id = 'clS'; sel.setAttribute('aria-label', 'Bộ mây đang chỉnh');
+        for (const s of sets) { const o = el('option', '', kfLabel(s)); o.value = s; sel.append(o) }
+        sel.value = ST.set;
+        sel.addEventListener('change', () => { ST.set = sel.value; ST.setW = w || ''; render() });
+        hd.append(el('p', 'sub', 'Bộ mây theo thời tiết'), sel);
+        const mp = wxMap(), who = Object.keys(mp).filter(k => String(mp[k]).toLowerCase() === ST.set.toLowerCase() && (!wps.length || wps.some(p => wkey(p) === k))).map(wxName);
+        B.append(hd, el('p', 'm', (who.length ? 'Bộ này dùng cho thời tiết: ' + who.join(', ') + '. ' : '') + 'Mỗi ô là một mốc giờ của file cloudkeyframes.xml.'));
+        let n = 0;
+        for (const [k, nm, hint] of TRK) {
+          const c = buildCard({ title: nm, hint, std: false, model: model(kp, () => kfLocate(kp, ST.set, k)) });
+          if (c) { CARDS.push(c); B.append(c.root); n++ }
+        }
+        const more = el('details', 'opts clmore'); more.append(el('summary', '', 'Dải màu ít dùng'));
+        more.append(el('p', 'm', 'Ba dải này trong file được ghi chú là không tác dụng hoặc đừng đụng vào. Chỉ sửa nếu bạn biết mod của bạn dùng chúng.'));
+        let n2 = 0;
+        for (const [k, nm, hint] of TRK2) {
+          const c = buildCard({ title: nm, hint, std: false, model: model(kp, () => kfLocate(kp, ST.set, k)) });
+          if (c) { CARDS.push(c); more.append(c.root); n2++ }
+        }
+        if (!n) B.append(el('p', 'm', 'Không đọc được các dải màu của bộ này.'));
+        if (n2) B.append(more);
+      } else {
+        B.append(el('p', 'sub', 'Bộ mây theo thời tiết'), el('p', 'm', 'Không đọc được danh sách bộ mây trong cloudkeyframes.xml.'));
+      }
+      body.append(B);
+    }
+    ST.stale = false;
+    body.append(el('p', 'm clfoot', 'Ảnh mô phỏng chỉ đổi theo Thân mây. Các màu khác chỉ thấy trong game, nên đổi từng chút một rồi thử. Bấm Hoàn tác nếu không ưng.'));
+    undoUi();
+  }
+
+  /* ---------- đồng bộ ---------- */
+  const visible = () => { const e = $('#eS6'); return !!e && e.offsetParent !== null && isLoaded() };
+  function syncAll() {
+    if (!visible()) { ST.stale = true; return }
+    if (ST.stale) { render(); return }
+    { const pw = $('#pw'); if (pw && ST.w && wpList().indexOf(pw.value) >= 0 && pw.value !== ST.w) { render(); return } }
+    for (const c of CARDS) { if (!c.sync()) { render(); return } }
+    undoUi();
+  }
+  function request() { if (visible()) render(); else ST.stale = true }
+  function sched() { clearTimeout(tt); tt = setTimeout(syncAll, 90) }
+
+  ['input', 'change', 'click', 'keyup'].forEach(ev => document.addEventListener(ev, e => {
+    const t = e.target; if (t && t.closest && t.closest('#eS6')) return;
+    sched();
+  }, true));
+  { const pw = $('#pw'); if (pw) pw.addEventListener('change', () => { ST.stale = true; clearTimeout(tt); tt = setTimeout(() => { if (visible()) render() }, 30) }) }
+  new MutationObserver(() => { if (ST.stale) sched() }).observe(document.body, { attributes: true, attributeFilter: ['data-solo', 'data-tab', 'class'] });
+  { const s = $('#eS6'); if (s && window.IntersectionObserver) new IntersectionObserver(es => { if (es.some(x => x.isIntersecting) && ST.stale) sched() }).observe(s) }
+  {
+    const prev = window.edUi;
+    window.edUi = function () {
+      const r = prev && prev.apply(this, arguments);
+      try { ST.last = null; ST.set = ''; ST.setW = ''; ST.stale = true; request() } catch (e) { }
+      return r;
+    };
+  }
+  render();
+
+  window.__clouds = { render, syncAll, request, ST, tcLocate, kfLocate, model, toHex, fromHex };
+})();
+;(window.__mods=window.__mods||{}).clouds=1;
 </script><script>window.__curMod='nav';
 
 /* ===== v2: pages, recents, settings, section nav, export sheet ===== */
@@ -6879,12 +7692,12 @@ HDTextureDist|Khoảng cách dùng texture chi tiết|`;
   window.__tabHook = k => { cur = k; abUpd(); if (k === 'p' || k === 'h') renderRec(); try { health(k) } catch (e) { } };
 
   /* ---------- editor: section nav + stage height ---------- */
-  const SECS = ['eS1', 'eS2', 'eS3', 'eS4', 'eS5'];
+  const SECS = ['eS1', 'eS2', 'eS6', 'eS3', 'eS4', 'eS5'];
   function goSec(id) { const e = document.getElementById(id); if (!e) return; if (id === 'eS3') { const k = $('#k'); k && setTimeout(() => { try { k.focus({ preventScroll: true }) } catch (z) {} }, 450) } e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }) }
   window.__goSec = goSec;
   function spy() {
     if (cur !== 'e' || !document.body.classList.contains('loaded')) return;
-    const line = (parseFloat(getComputedStyle(root).getPropertyValue('--stH')) || 220) + 90;
+    const line = (parseFloat(getComputedStyle(root).getPropertyValue('--stH')) || 220) + 130;
     let on = SECS[0];
     for (const id of SECS) { const e = document.getElementById(id); if (e && e.getBoundingClientRect().top <= line) on = id }
     if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = SECS[SECS.length - 1];
@@ -6932,7 +7745,7 @@ HDTextureDist|Khoảng cách dùng texture chi tiết|`;
   const solo = k => () => { if (window.__soloTo) window.__soloTo(k); else open() };
   const GO = {
     open: () => open(),
-    color: solo('color'), sliders: solo('sliders'), find: solo('find'), code: solo('code'), export: solo('export'),
+    color: solo('color'), clouds: solo('clouds'), sliders: solo('sliders'), find: solo('find'), code: solo('code'), export: solo('export'),
     mix: () => window.tabTo('m'),
     check: () => window.tabTo('c'),
     oiv: () => { window.tabTo('o'); if (window.ovShow) window.ovShow() },
@@ -6982,7 +7795,8 @@ HDTextureDist|Khoảng cách dùng texture chi tiết|`;
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const SOLO = {
     color: { t: 'Màu và ánh sáng', s: 'Chỉnh bầu trời, nắng, mây, sương', need: 'sky', head: 'Mở file để chỉnh màu và ánh sáng', txt: 'Chọn file .rpf hoặc .oiv có thông số thời tiết (timecycle). Chỉnh màu trời, nắng, mây, sương rồi xuất lại.', miss: 'thông số thời tiết (timecycle), nên không có màu trời, nắng, mây hay sương để chỉnh' },
-    sliders: { t: 'Thanh trượt', s: 'Giảm chói, chỉnh nhanh cả ngày', need: 'sky', head: 'Mở file để dùng thanh trượt', txt: 'Giảm chói mặt trời, chỉnh nhanh cả ngày và chọn bộ có sẵn bằng thanh trượt, rồi xuất lại.', miss: 'thông số thời tiết (timecycle), nên các thanh trượt không có gì để chỉnh' },
+    clouds: { t: 'Màu tầng mây', s: 'Thân, đáy, bóng và mây nhỏ', need: 'cloud', head: 'Mở file để chỉnh màu mây', txt: 'Chọn file .rpf hoặc .oiv có thông số thời tiết (timecycle) hoặc cloudkeyframes.xml. Chỉnh màu từng tầng mây theo giờ rồi xuất lại.', miss: 'thông số thời tiết (timecycle) hay cloudkeyframes.xml, nên không có màu mây để chỉnh' },
+    sliders: { t: 'Thanh trượt', s: 'Giảm chói, chỉnh nhanh cả ngày', need: 'slide', head: 'Mở file để dùng thanh trượt', txt: 'Giảm chói mặt trời, chỉnh nhanh cả ngày và chọn bộ có sẵn bằng thanh trượt, rồi xuất lại.', miss: 'file thời tiết (timecycle) hay visualsettings.dat, nên các thanh trượt không có gì để chỉnh' },
     find: { t: 'Tìm và đổi', s: 'Đổi một thông số ở mọi file', need: 'text', head: 'Mở file để tìm và đổi', txt: 'Gõ tên một thông số để đổi giá trị ở mọi file có nó, rồi xuất lại.', miss: 'file chữ nào (XML hoặc DAT) để tìm' },
     code: { t: 'Sửa mã', s: 'Thông số bằng tên dễ hiểu', need: 'text', head: 'Mở file để sửa mã', txt: 'Chọn thông số bằng tên tiếng Việt, xem biểu đồ theo giờ, sửa rồi xuất lại.', miss: 'file chữ nào (XML hoặc DAT) để sửa' },
     export: { t: 'Xuất file', s: 'Lưu thành .rpf hoặc .oiv', need: 'any', head: 'Mở file để xuất lại', txt: 'Chọn file .rpf hoặc .oiv, rồi lưu thành .rpf hoặc .oiv. Không cần chỉnh gì.', miss: '' }
@@ -6993,7 +7807,10 @@ HDTextureDist|Khoảng cách dùng texture chi tiết|`;
   const need = k => {
     if (!loaded()) return true;
     const t = texts();
-    if (k === 'sky') return t.some(p => /timecycle\//i.test(p));
+    const wx = () => { try { return typeof wp === 'function' && wp().length > 0 } catch (e) { return false } };
+    if (k === 'sky') return wx() || t.some(p => /timecycle\//i.test(p));
+    if (k === 'cloud') return wx() || t.some(p => /timecycle\//i.test(p) || /cloudkeyframes\.xml$/i.test(p));
+    if (k === 'slide') return wx() || t.some(p => /visualsettings\.dat$/i.test(p));
     if (k === 'text') return t.length > 0;
     return true;
   };
@@ -7015,7 +7832,9 @@ HDTextureDist|Khoảng cách dùng texture chi tiết|`;
     document.body.dataset.solomiss = '1';
     if (!n) { n = document.createElement('div'); n.id = 'soloNote'; n.setAttribute('role', 'status'); const a = $('#app'); a.insertBefore(n, a.firstChild); }
     const nm = ($('#ttl').textContent || '').split(':')[0] || 'File này';
-    n.innerHTML = '<b>Mục này chưa dùng được với file đang mở</b>' + nm.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) + ' không có ' + S.miss + '. Bấm Đổi ở trên để mở file khác.';
+    const nt = texts().length, esc = x => x.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    n.innerHTML = '<b>Mục này chưa dùng được với file đang mở</b>' + esc(nm) + ' không có ' + S.miss + '.' + (nt && S.need !== 'text' ? ' Nhưng file có ' + nt + ' file chữ khác để chỉnh: <span class="solonx"><button type="button" class="mini" data-go="code">Sửa mã</button> <button type="button" class="mini" data-go="find">Tìm và đổi</button></span>' : '') + ' Hoặc bấm Đổi ở trên để mở file khác.';
+    n.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => soloTo(b.dataset.go); });
     n.hidden = false;
   }
   function refresh() { const k = document.body.dataset.solo; drop(k); note(); try { window.__abUpd && window.__abUpd() } catch (e) { } }
