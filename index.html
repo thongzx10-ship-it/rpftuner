@@ -731,7 +731,7 @@ html:root:root[data-theme="light"] .tl6{background:var(--panel)}
 body.kb .tabs{transform:translate(-50%,120%)}
 .tabs::before{top:9px;bottom:calc(9px + env(safe-area-inset-bottom,0px));left:10px;width:calc((100% - 20px - 16px)/5);border-radius:18px;background:linear-gradient(180deg,rgba(139,92,246,.42),rgba(139,92,246,.14));box-shadow:inset 0 0 0 1px var(--acB),0 0 24px -4px var(--glow);transform:translateX(calc(var(--i)*(100% + 4px)))}
 body[data-tab="h"] .tabs{--i:0}body[data-tab="e"] .tabs{--i:1}body[data-tab="p"] .tabs{--i:2}
-body[data-tab="m"] .tabs,body[data-tab="c"] .tabs,body[data-tab="o"] .tabs,body[data-tab="s"] .tabs,body[data-tab="l"] .tabs,body[data-tab="x"] .tabs{--i:3}
+body[data-tab="m"] .tabs,body[data-tab="c"] .tabs,body[data-tab="o"] .tabs,body[data-tab="s"] .tabs,body[data-tab="l"] .tabs,body[data-tab="x"] .tabs,body[data-tab="y"] .tabs{--i:3}
 body[data-tab="g"] .tabs{--i:4}
 .tabs button{min-height:54px;padding:8px 0 6px;border-radius:18px;font-size:10.5px}
 .tabs button .ic{width:23px;height:23px}
@@ -740,13 +740,14 @@ body[data-tab="g"] .tabs{--i:4}
 html:root:root[data-theme="light"] .tabs button.on{color:var(--acT)}
 
 /* tools segmented control */
-.tseg{display:none;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0 10px;padding:4px;border-radius:18px;background:var(--well);border:1px solid var(--line)}
-body[data-tab="m"] .tseg,body[data-tab="c"] .tseg,body[data-tab="o"] .tseg,body[data-tab="s"] .tseg,body[data-tab="l"] .tseg,body[data-tab="x"] .tseg{display:grid}
+.tseg{display:none;grid-template-columns:repeat(12,1fr);gap:4px;margin:6px 0 10px;padding:4px;border-radius:18px;background:var(--well);border:1px solid var(--line)}
+body[data-tab="m"] .tseg,body[data-tab="c"] .tseg,body[data-tab="o"] .tseg,body[data-tab="s"] .tseg,body[data-tab="l"] .tseg,body[data-tab="x"] .tseg,body[data-tab="y"] .tseg{display:grid}
 .tseg button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:8px 2px 6px;border:0;border-radius:14px;background:none;box-shadow:none;color:var(--mut);font-size:11.5px;font-weight:600}
 .tseg button .ic{width:20px;height:20px}
 .tseg button.on{background:var(--segOn);color:var(--fg);box-shadow:inset 0 0 0 1px var(--acB),0 0 18px -6px var(--glow)}
 .tseg button.on .ic{stroke:var(--acT)}
-#vM,#vO,#vS,#vC,#vL,#vX{margin-top:4px}
+#vM,#vO,#vS,#vC,#vL,#vX,#vY{margin-top:4px}
+.tseg button{grid-column:span 3}.tseg button:nth-child(n+5){grid-column:span 4}
 
 /* page views */
 #vP,#vG{animation:viewIn .34s ease backwards}
@@ -1070,6 +1071,126 @@ a.tgb{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
 a.tgb .ic{width:20px;height:20px}
 a.tgb,a.tgl{-webkit-tap-highlight-color:transparent}
 a.tgb:active{transform:scale(.985);border-color:var(--acT)}
+/* ===== Sửa XML (tab Y) ===== */
+.tl6.wide{grid-column:1/-1;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;min-height:78px;padding:12px 18px;text-align:left}
+.tl6.wide .ti6{height:auto}
+.tl6.wide .tt6{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0}
+.tl6:not(.wide) .tt6{display:contents}
+#vY,#vY *{min-width:0;overflow-wrap:anywhere}
+#vY{--xok:#2e9d62;--xokb:rgba(46,157,98,.14);--xbad:#d64545;--xbadb:rgba(214,69,69,.12);--xwn:#b7791f;--xwnb:rgba(183,121,31,.14)}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]) #vY{--xok:#5fdc9a;--xokb:rgba(95,220,154,.14);--xbad:#ff7b7b;--xbadb:rgba(255,100,100,.14);--xwn:#f0b455;--xwnb:rgba(240,180,85,.14)}}
+html:root[data-theme="dark"] #vY{--xok:#5fdc9a;--xokb:rgba(95,220,154,.14);--xbad:#ff7b7b;--xbadb:rgba(255,100,100,.14);--xwn:#f0b455;--xwnb:rgba(240,180,85,.14)}
+#vY .drop .row{flex-wrap:wrap}
+#vY textarea{min-height:90px}
+#xmV{margin-top:12px;scroll-margin-top:96px}
+.xmhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin:2px 0 8px}
+.xmti{display:flex;flex-direction:column;gap:2px;min-width:0}
+.xmti b{font-size:17px;line-height:1.3}.xmti small{color:var(--mut);font-size:13px;line-height:1.4}
+.xmst{flex:none;padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.xmst.ok{background:var(--xokb);color:var(--xok)}.xmst.bad{background:var(--xbadb);color:var(--xbad)}
+.xmwarn{margin:6px 0;padding:10px 12px;border-radius:12px;background:var(--xwnb);color:var(--fg);font-size:13.5px;line-height:1.5;border:1px solid var(--xwn)}
+.xmbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.xmbar .chip:disabled{opacity:.4}
+.xmseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0;padding:4px;border-radius:16px;background:var(--well);border:1px solid var(--line)}
+.xmseg button{min-height:42px;padding:6px 4px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--mut);font-size:14px;font-weight:600}
+.xmseg button.on{background:var(--segOn,var(--panel));color:var(--fg);box-shadow:inset 0 0 0 1px var(--acB)}
+.xmsrch{margin:6px 0}
+.xmq{padding-left:14px}
+.xmchips{display:flex;gap:6px;overflow-x:auto;margin:6px -2px 8px;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.xmchips::-webkit-scrollbar{display:none}
+.xmchips .chip{flex:none;white-space:nowrap}
+.xmcnt{margin:8px 0;color:var(--mut);font-size:13.5px}
+.xmpur{margin:4px 0 8px;font-size:14px;color:var(--mut)}
+.xmempty{margin:10px 0;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--mut);font-size:14px;line-height:1.5;text-align:center}
+.xmr{margin:8px 0;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.xmr.chg{border-color:var(--ac);box-shadow:0 0 0 1px var(--acB),0 0 22px -10px var(--ac)}
+.xmrh{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.xmrt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.xmrt b{font-size:15.5px;line-height:1.35;font-weight:650}
+.xmt{color:var(--mut);font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.xmk{flex:none;padding:2px 8px;border-radius:99px;background:var(--well);color:var(--mut);font-size:11.5px;font-weight:600;white-space:nowrap}
+.xmp{margin:4px 0 0;color:var(--mut);font-size:12.5px;line-height:1.4}
+.xmh{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.xmg{}
+.xmh.xmg{font-size:12.5px;opacity:.9}
+.xmb{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.xmn{display:flex;gap:8px;align-items:center}
+.xmn .xmi{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+.xms{flex:none;width:44px;height:44px;padding:0;border-radius:14px;font-size:22px;line-height:1;font-weight:600}
+.xmi.bad{border-color:var(--xbad);background:var(--xbadb)}
+#vY input.xmi{width:100%;padding:9px 10px;min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--well);color:var(--fg);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+#vY input.xmi[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+#vY input.xmtx,#vY .xmta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+#vY .xmta{min-height:84px;margin:0}
+.xmsw{display:inline-flex;align-items:center;gap:12px;cursor:pointer;min-height:44px}
+.xmsw input{position:absolute;opacity:0;width:1px;height:1px}
+.xmswk{position:relative;width:52px;height:30px;border-radius:99px;background:var(--trk,var(--line));transition:background .15s;flex:none}
+.xmswk::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .15s}
+.xmsw input:checked+.xmswk{background:var(--ac)}
+.xmsw input:checked+.xmswk::after{transform:translateX(22px)}
+.xmsw input:focus-visible+.xmswk{outline:2px solid var(--ac);outline-offset:2px}
+.xmswt{font-size:15px;font-weight:600}
+.xmc1{display:flex;align-items:center;gap:12px}
+input.xmcol{-webkit-appearance:none;appearance:none;flex:none;width:56px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer}
+input.xmcol::-webkit-color-swatch-wrapper{padding:3px}input.xmcol::-webkit-color-swatch{border:0;border-radius:9px}
+.xmhx{font-size:13px;color:var(--mut);font-family:ui-monospace,Menlo,Consolas,monospace}
+.xmal{display:flex;flex-direction:column;gap:2px}.xmal small{color:var(--mut);font-size:12.5px}
+.xmv{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.xmvi{display:flex;flex-direction:column;gap:3px}.xmvi small{color:var(--mut);font-size:12px;font-weight:600}
+.xmstrip{display:flex;flex-wrap:wrap;gap:8px}
+.xmli{display:flex;flex-direction:column;gap:3px;width:76px}.xmli small{color:var(--mut);font-size:11.5px;font-weight:600;text-align:center}
+.xmli input.xmi{text-align:center;padding:8px 4px}
+.xmli input.xmchip{width:100%;height:44px}
+.xmmu{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--well)}
+.xmmu small{grid-column:1/-1;color:var(--mut);font-size:12.5px}
+.xmmu output{font-size:13.5px;font-weight:700;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.xmmu .xmgo{grid-column:1/-1;justify-self:start}
+.xmmu .xmgo:disabled{opacity:.4}
+.xmo{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.xmo[hidden]{display:none}.xmo small{color:var(--mut);font-size:12.5px}.xmo .xmm{flex-basis:100%}
+.xmlk{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5}
+details.xmg{margin:8px 0;border-radius:16px;border:1px solid var(--line);background:var(--well)}
+details.xmg>summary{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:13px 14px;cursor:pointer;list-style:none;min-height:46px}
+details.xmg>summary::-webkit-details-marker{display:none}
+details.xmg>summary b{font-size:15.5px;line-height:1.35}
+details.xmg>summary small{flex:none;color:var(--mut);font-size:12.5px}
+details.xmg>summary::after{content:"+";flex:none;color:var(--mut);font-weight:500;font-size:20px;line-height:1;margin-left:4px}
+details.xmg[open]>summary::after{content:"–"}
+details.xmg[open]>summary{border-bottom:1px solid var(--line)}
+.xmgb{padding:6px 10px 10px}
+.xmgb details.xmg{background:var(--panel)}
+.xmid{margin:6px 2px 0;color:var(--mut);font-size:12.5px}
+.xmmore{margin:8px 0;width:100%}
+.xmerr{margin:8px 0;padding:12px;border-radius:16px;background:var(--xbadb);border:1px solid var(--xbad)}
+.xmeh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.xmeh b{font-size:15.5px}.xmeh small{color:var(--mut);font-size:13px}
+.xmfixall{margin:2px 0 8px;width:100%}
+.xme{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.xme.e{border-left:4px solid var(--xbad)}.xme.w{border-left:4px solid var(--xwn)}
+.xme b{font-size:14px}.xme p{margin:3px 0;font-size:14px;line-height:1.5}.xme .xmtip{color:var(--mut);font-size:13px}
+.xme .row{flex-wrap:wrap;margin:6px 0 0}
+.xmtv .xmtools{display:flex;gap:8px;margin:6px 0;align-items:center}
+#vY .xmtv .xmtools input.xmi{width:120px;flex:none}
+#vY textarea.xmraw{display:block;width:100%;min-height:46vh;max-height:70vh;margin:6px 0;padding:12px;font-size:13px;line-height:1.5;white-space:pre;overflow:auto;resize:vertical;tab-size:2;-webkit-overflow-scrolling:touch}
+.xmfr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.xmtv .row{flex-wrap:wrap}
+.xmchg .xmcr{margin:8px 0;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.xmdf{margin:4px 0 6px;font-size:14px}.xmdf s{color:var(--mut)}.xmdf b{color:var(--acT)}
+pre.xmdiff{margin:8px 0;padding:12px;border-radius:12px;background:var(--well);font-size:12.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto}
+.xmsave{margin:16px 0 8px;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--acB)}
+.xmsave h3{margin:0 0 4px;font-size:16px}
+.xmsv{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.xmsv>button{flex:1 1 150px}
+.xmnote{margin:8px 0 0;color:var(--mut);font-size:12.5px;line-height:1.5}
+.xmpick{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.xmpick>b{font-size:16px}.xmpick>small{color:var(--mut);font-size:13px}
+.xmfl{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+button.xmfi{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;padding:11px 14px;border-radius:14px;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--fg)}
+button.xmfi.chg{border-color:var(--ac)}
+.xmfn{display:flex;flex-direction:column;min-width:0}.xmfn b{font-size:14.5px}.xmfn small{color:var(--mut);font-size:12px}
+.xmfs{flex:none;color:var(--mut);font-size:12.5px}
+#vY details.opts p{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
+@media (max-width:360px){.xms{width:40px}.xmli{width:68px}.xmfr{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.xmswk,.xmswk::after{transition:none}}
 </style></head><body data-tab="h">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1238"/><stop offset=".34" stop-color="#4b3b8f"/><stop offset=".58" stop-color="#d4587c"/><stop offset=".78" stop-color="#ff9d5c"/><stop offset="1" stop-color="#ffd98c"/></linearGradient>
@@ -1093,9 +1214,9 @@ a.tgb:active{transform:scale(.985);border-color:var(--acT)}
 <g fill="#e9dcc0" opacity=".55"><rect x="60" y="226" width="26" height="2.6"/><rect x="150" y="226" width="26" height="2.6"/><rect x="240" y="226" width="26" height="2.6"/><rect x="330" y="226" width="26" height="2.6"/></g>
 <g stroke="#0d0819" fill="none" stroke-linecap="round"><path d="M344 196Q350 150 340 104" stroke-width="4"/><g stroke-width="3"><path d="M340 104Q312 92 296 108"/><path d="M340 104Q320 82 300 88"/><path d="M340 104Q342 80 330 70"/><path d="M340 104Q364 84 384 94"/><path d="M340 104Q368 100 380 120"/><path d="M340 104Q330 124 308 130"/></g><path d="M382 200Q378 168 386 140" stroke-width="3"/><g stroke-width="2.4"><path d="M386 140Q366 132 358 144"/><path d="M386 140Q400 124 400 124"/><path d="M386 140Q388 122 380 114"/></g></g>
 <g transform="translate(214 0)"><ellipse cx="0" cy="214" rx="46" ry="5" fill="#000" opacity=".45"/><path d="M-42 210V196Q-42 190 -36 188L-30 176Q-27 170 -20 170H20Q27 170 30 176L36 188Q42 190 42 196V210Z" fill="#0b0716"/><path d="M-27 178L-22 173H22L27 178Z" fill="#2a2150"/><path d="M-30 176Q-27 170 -20 170H20Q27 170 30 176" fill="none" stroke="#ff9a6a" stroke-width=".9" opacity=".75"/><path d="M-22 173.5H22" stroke="#ffb98a" stroke-width=".7" opacity=".5"/><circle cx="-26" cy="192" r="14" fill="url(#gTail)"/><circle cx="26" cy="192" r="14" fill="url(#gTail)"/><rect x="-37" y="190" width="22" height="5" rx="2" fill="#ff4a36"/><rect x="15" y="190" width="22" height="5" rx="2" fill="#ff4a36"/><rect x="-9" y="198" width="18" height="7" rx="1" fill="#e9e3d0" opacity=".9"/><rect x="-40" y="208" width="14" height="7" rx="2" fill="#050309"/><rect x="26" y="208" width="14" height="7" rx="2" fill="#050309"/></g>
-</symbol><symbol id="i-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 010 17.2z" fill="currentColor"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l.9-4.1L16.3 4.5a2.1 2.1 0 013 3L7.9 18.9 4 20z"/><path d="M14.5 6.3l3.2 3.2"/></symbol><symbol id="i-mix" viewBox="0 0 24 24"><path d="M12 2.8L3.2 7.6l8.8 4.8 8.8-4.8L12 2.8z"/><path d="M3.2 12l8.8 4.8 8.8-4.8"/><path d="M3.2 16.4l8.8 4.8 8.8-4.8"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M15.8 15.8l5 5"/><path d="M8 10.9l2 2 3.4-3.7"/></symbol><symbol id="i-oiv" viewBox="0 0 24 24"><path d="M3.5 7.2h17v3.6h-17z"/><path d="M5 10.8V19a1.2 1.2 0 001.2 1.2h11.6A1.2 1.2 0 0019 19v-8.2"/><path d="M10 14.4h4"/><path d="M5.4 7.2l1.2-3h10.8l1.2 3"/></symbol><symbol id="i-script" viewBox="0 0 24 24"><path d="M8.4 7.4L3.8 12l4.6 4.6"/><path d="M15.6 7.4l4.6 4.6-4.6 4.6"/><path d="M13.4 5.2l-2.8 13.6"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6z"/><path d="M12 12l8-4.6M12 12L4 7.4M12 12v9.2"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M16.5 7H20M4 17h3.5M12 17h8"/><circle cx="14.2" cy="7" r="2.2"/><circle cx="9.7" cy="17" r="2.2"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 100 17.6c1.5 0 2.2-1.1 1.7-2.3-.5-1.3.4-2.5 1.8-2.5h2.1a3.4 3.4 0 003.4-3.4C21 7 17 3.2 12 3.2z"/><circle cx="7.6" cy="11.4" r="1.05" fill="currentColor"/><circle cx="10.4" cy="7.6" r="1.05" fill="currentColor"/><circle cx="15.2" cy="7.8" r="1.05" fill="currentColor"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M15.8 15.8l5 5"/></symbol><symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15.2V3.4"/><path d="M7.6 7.6L12 3.2l4.4 4.4"/><path d="M5 12.2v6.3a1.7 1.7 0 001.7 1.7h10.6a1.7 1.7 0 001.7-1.7v-6.3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M14 3.2H7.4a1.6 1.6 0 00-1.6 1.6v14.4a1.6 1.6 0 001.6 1.6h9.2a1.6 1.6 0 001.6-1.6V8.4L14 3.2z"/><path d="M14 3.2v5.2h4.2"/><path d="M12 17.4v-5.2M9.6 14.4L12 12l2.4 2.4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.7A1.7 1.7 0 015.7 7h2.1l1.3-2h5.8l1.3 2h2.1A1.7 1.7 0 0120 8.7v8.6a1.7 1.7 0 01-1.7 1.7H5.7A1.7 1.7 0 014 17.3V8.7z"/><circle cx="12" cy="12.9" r="3.4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8.2 5.8v12.4l10-6.2-10-6.2z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.6" y="5.4" width="3.8" height="13.2" rx="1" fill="currentColor"/><rect x="13.6" y="5.4" width="3.8" height="13.2" rx="1" fill="currentColor"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.4 12S5.9 5.6 12 5.6 21.6 12 21.6 12 18.1 18.4 12 18.4 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.9"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.9 5.9A9.6 9.6 0 0112 5.6c6.1 0 9.6 6.4 9.6 6.4a15.6 15.6 0 01-3 3.7M6.2 7.6A15.6 15.6 0 002.4 12S5.9 18.4 12 18.4a9.3 9.3 0 004-.9"/><path d="M9.9 9.9a2.9 2.9 0 004.2 4.2"/><path d="M3.6 3.6l16.8 16.8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.6 14.6A8.2 8.2 0 019.4 4.4a8.2 8.2 0 1010.2 10.2z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.9"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol><symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M5.7 16.6a6.3 6.3 0 0112.6 0M2.8 16.6h18.4M7.6 20.2h8.8M12 3.4v5.4M9.7 5.7L12 3.4l2.3 2.3"/></symbol><symbol id="i-sunset" viewBox="0 0 24 24"><path d="M5.7 16.6a6.3 6.3 0 0112.6 0M2.8 16.6h18.4M7.6 20.2h8.8M12 3.4v5.4M9.7 6.5L12 8.8l2.3-2.3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.6 11.2L12 4l8.4 7.2"/><path d="M5.6 9.8V19a1.2 1.2 0 001.2 1.2h3.4v-5.4h3.6v5.4h3.4a1.2 1.2 0 001.2-1.2V9.8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.4 7.4a1.8 1.8 0 011.8-1.8h4l2 2.4h7.6a1.8 1.8 0 011.8 1.8v8.2a1.8 1.8 0 01-1.8 1.8H5.2a1.8 1.8 0 01-1.8-1.8V7.4z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13.5l1.5 1.2-1.6 2.8-1.8-.6a7.2 7.2 0 01-1.6.9l-.4 1.9h-3.2l-.4-1.9a7.2 7.2 0 01-1.6-.9l-1.8.6-1.6-2.8 1.5-1.2a7.4 7.4 0 010-1.9L4.9 10.4l1.6-2.8 1.8.6a7.2 7.2 0 011.6-.9l.4-1.9h3.2l.4 1.9a7.2 7.2 0 011.6.9l1.8-.6 1.6 2.8-1.5 1.2c.1.6.1 1.3 0 1.9z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M14.6 5.4L8 12l6.6 6.6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9.4 5.4L16 12l-6.6 6.6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M5.4 9.4L12 16l6.6-6.6"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.2 4.8 5.2 4.8 10a4.8 4.8 0 01-9.6 0c0-1.9.9-3.2 1.9-4.2.1 1.2.7 2 1.5 2.4C10.2 8.4 10.9 5.4 12 3z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11.2L20 7.8V19a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.6 7l.8 12.2a1.4 1.4 0 001.4 1.3h6.4a1.4 1.4 0 001.4-1.3L17.4 7M10 11v6M14 11v6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.4 12h15M13.4 6l6 6-6 6"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.7 4.3 3.5 10.9c-.7.3-.7 1.2 0 1.4l4.3 1.4 1.7 5.2c.2.6 1 .8 1.4.3l2.4-2.4 4.2 3.1c.5.4 1.3.1 1.4-.6l2.4-13.5c.1-.8-.7-1.3-1.6-1z"/><path d="M8 13.8 17.2 7.4"/></symbol><symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 010 16.8z" fill="currentColor"/></symbol><symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 8.4h10M7 12h13M4 15.6h9M10 19.2h8"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.4a4.4 4.4 0 01-.5-8.8 5.6 5.6 0 0110.8 1.4 3.7 3.7 0 01-.5 7.4H7.2z"/></symbol><symbol id="i-wand" viewBox="0 0 24 24"><path d="M12 3.2l1.6 4.4 4.4 1.6-4.4 1.6L12 15.2l-1.6-4.4L6 9.2l4.4-1.6L12 3.2z"/><path d="M18.4 14.4l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1z"/><path d="M5.6 15.2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6z"/></symbol><symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.8-3.8a6 6 0 01-7.9 7.9l-6.9 6.9a2.1 2.1 0 01-3-3l6.9-6.9a6 6 0 017.9-7.9l-3.8 3.8z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".7" fill="currentColor"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><path d="M6.2 3.6h8.4L19 8v11.6a1 1 0 01-1 1H6.2a1 1 0 01-1-1V4.6a1 1 0 011-1z"/><path d="M14.4 3.6V8H19M8.6 12.4h6.8M8.6 15.4h6.8M8.6 18.2h3.6"/></symbol><symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.8" y="4.4" width="12.6" height="9" rx="1.5"/><path d="M6.4 17h5.4M9.1 13.4V17"/><rect x="17.2" y="8.6" width="4" height="8.6" rx="1.1"/><path d="M18.8 15.2h.8"/></symbol><linearGradient id="gIc" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" style="stop-color:var(--ic1,#d8c8ff)"/><stop offset="1" style="stop-color:var(--ic2,#8b5cf6)"/></linearGradient><linearGradient id="gIc2" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" style="stop-color:var(--ic3,#fff)"/><stop offset="1" style="stop-color:var(--ic4,#c9b2ff)"/></linearGradient></defs></svg>
+</symbol><symbol id="i-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 010 17.2z" fill="currentColor"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l.9-4.1L16.3 4.5a2.1 2.1 0 013 3L7.9 18.9 4 20z"/><path d="M14.5 6.3l3.2 3.2"/></symbol><symbol id="i-mix" viewBox="0 0 24 24"><path d="M12 2.8L3.2 7.6l8.8 4.8 8.8-4.8L12 2.8z"/><path d="M3.2 12l8.8 4.8 8.8-4.8"/><path d="M3.2 16.4l8.8 4.8 8.8-4.8"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M15.8 15.8l5 5"/><path d="M8 10.9l2 2 3.4-3.7"/></symbol><symbol id="i-oiv" viewBox="0 0 24 24"><path d="M3.5 7.2h17v3.6h-17z"/><path d="M5 10.8V19a1.2 1.2 0 001.2 1.2h11.6A1.2 1.2 0 0019 19v-8.2"/><path d="M10 14.4h4"/><path d="M5.4 7.2l1.2-3h10.8l1.2 3"/></symbol><symbol id="i-script" viewBox="0 0 24 24"><path d="M8.4 7.4L3.8 12l4.6 4.6"/><path d="M15.6 7.4l4.6 4.6-4.6 4.6"/><path d="M13.4 5.2l-2.8 13.6"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6z"/><path d="M12 12l8-4.6M12 12L4 7.4M12 12v9.2"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M16.5 7H20M4 17h3.5M12 17h8"/><circle cx="14.2" cy="7" r="2.2"/><circle cx="9.7" cy="17" r="2.2"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 100 17.6c1.5 0 2.2-1.1 1.7-2.3-.5-1.3.4-2.5 1.8-2.5h2.1a3.4 3.4 0 003.4-3.4C21 7 17 3.2 12 3.2z"/><circle cx="7.6" cy="11.4" r="1.05" fill="currentColor"/><circle cx="10.4" cy="7.6" r="1.05" fill="currentColor"/><circle cx="15.2" cy="7.8" r="1.05" fill="currentColor"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M15.8 15.8l5 5"/></symbol><symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15.2V3.4"/><path d="M7.6 7.6L12 3.2l4.4 4.4"/><path d="M5 12.2v6.3a1.7 1.7 0 001.7 1.7h10.6a1.7 1.7 0 001.7-1.7v-6.3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M14 3.2H7.4a1.6 1.6 0 00-1.6 1.6v14.4a1.6 1.6 0 001.6 1.6h9.2a1.6 1.6 0 001.6-1.6V8.4L14 3.2z"/><path d="M14 3.2v5.2h4.2"/><path d="M12 17.4v-5.2M9.6 14.4L12 12l2.4 2.4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.7A1.7 1.7 0 015.7 7h2.1l1.3-2h5.8l1.3 2h2.1A1.7 1.7 0 0120 8.7v8.6a1.7 1.7 0 01-1.7 1.7H5.7A1.7 1.7 0 014 17.3V8.7z"/><circle cx="12" cy="12.9" r="3.4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8.2 5.8v12.4l10-6.2-10-6.2z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.6" y="5.4" width="3.8" height="13.2" rx="1" fill="currentColor"/><rect x="13.6" y="5.4" width="3.8" height="13.2" rx="1" fill="currentColor"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.4 12S5.9 5.6 12 5.6 21.6 12 21.6 12 18.1 18.4 12 18.4 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.9"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.9 5.9A9.6 9.6 0 0112 5.6c6.1 0 9.6 6.4 9.6 6.4a15.6 15.6 0 01-3 3.7M6.2 7.6A15.6 15.6 0 002.4 12S5.9 18.4 12 18.4a9.3 9.3 0 004-.9"/><path d="M9.9 9.9a2.9 2.9 0 004.2 4.2"/><path d="M3.6 3.6l16.8 16.8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.6 14.6A8.2 8.2 0 019.4 4.4a8.2 8.2 0 1010.2 10.2z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.9"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol><symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M5.7 16.6a6.3 6.3 0 0112.6 0M2.8 16.6h18.4M7.6 20.2h8.8M12 3.4v5.4M9.7 5.7L12 3.4l2.3 2.3"/></symbol><symbol id="i-sunset" viewBox="0 0 24 24"><path d="M5.7 16.6a6.3 6.3 0 0112.6 0M2.8 16.6h18.4M7.6 20.2h8.8M12 3.4v5.4M9.7 6.5L12 8.8l2.3-2.3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.6 11.2L12 4l8.4 7.2"/><path d="M5.6 9.8V19a1.2 1.2 0 001.2 1.2h3.4v-5.4h3.6v5.4h3.4a1.2 1.2 0 001.2-1.2V9.8"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.4 7.4a1.8 1.8 0 011.8-1.8h4l2 2.4h7.6a1.8 1.8 0 011.8 1.8v8.2a1.8 1.8 0 01-1.8 1.8H5.2a1.8 1.8 0 01-1.8-1.8V7.4z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13.5l1.5 1.2-1.6 2.8-1.8-.6a7.2 7.2 0 01-1.6.9l-.4 1.9h-3.2l-.4-1.9a7.2 7.2 0 01-1.6-.9l-1.8.6-1.6-2.8 1.5-1.2a7.4 7.4 0 010-1.9L4.9 10.4l1.6-2.8 1.8.6a7.2 7.2 0 011.6-.9l.4-1.9h3.2l.4 1.9a7.2 7.2 0 011.6.9l1.8-.6 1.6 2.8-1.5 1.2c.1.6.1 1.3 0 1.9z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M14.6 5.4L8 12l6.6 6.6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9.4 5.4L16 12l-6.6 6.6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M5.4 9.4L12 16l6.6-6.6"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.2 4.8 5.2 4.8 10a4.8 4.8 0 01-9.6 0c0-1.9.9-3.2 1.9-4.2.1 1.2.7 2 1.5 2.4C10.2 8.4 10.9 5.4 12 3z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11.2L20 7.8V19a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.6 7l.8 12.2a1.4 1.4 0 001.4 1.3h6.4a1.4 1.4 0 001.4-1.3L17.4 7M10 11v6M14 11v6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.4 12h15M13.4 6l6 6-6 6"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.7 4.3 3.5 10.9c-.7.3-.7 1.2 0 1.4l4.3 1.4 1.7 5.2c.2.6 1 .8 1.4.3l2.4-2.4 4.2 3.1c.5.4 1.3.1 1.4-.6l2.4-13.5c.1-.8-.7-1.3-1.6-1z"/><path d="M8 13.8 17.2 7.4"/></symbol><symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 010 16.8z" fill="currentColor"/></symbol><symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 8.4h10M7 12h13M4 15.6h9M10 19.2h8"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.4a4.4 4.4 0 01-.5-8.8 5.6 5.6 0 0110.8 1.4 3.7 3.7 0 01-.5 7.4H7.2z"/></symbol><symbol id="i-wand" viewBox="0 0 24 24"><path d="M12 3.2l1.6 4.4 4.4 1.6-4.4 1.6L12 15.2l-1.6-4.4L6 9.2l4.4-1.6L12 3.2z"/><path d="M18.4 14.4l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1z"/><path d="M5.6 15.2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6z"/></symbol><symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.8-3.8a6 6 0 01-7.9 7.9l-6.9 6.9a2.1 2.1 0 01-3-3l6.9-6.9a6 6 0 017.9-7.9l-3.8 3.8z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".7" fill="currentColor"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><path d="M6.2 3.6h8.4L19 8v11.6a1 1 0 01-1 1H6.2a1 1 0 01-1-1V4.6a1 1 0 011-1z"/><path d="M14.4 3.6V8H19M8.6 12.4h6.8M8.6 15.4h6.8M8.6 18.2h3.6"/></symbol><symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.8" y="4.4" width="12.6" height="9" rx="1.5"/><path d="M6.4 17h5.4M9.1 13.4V17"/><rect x="17.2" y="8.6" width="4" height="8.6" rx="1.1"/><path d="M18.8 15.2h.8"/></symbol><symbol id="i-xml" viewBox="0 0 24 24"><path d="M6.2 3.6h8.4L19 8v11.6a1 1 0 01-1 1H6.2a1 1 0 01-1-1V4.6a1 1 0 011-1z"/><path d="M14.4 3.6V8H19M10.2 11.4l-2.4 2.5 2.4 2.5M13.8 11.4l2.4 2.5-2.4 2.5"/></symbol><linearGradient id="gIc" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" style="stop-color:var(--ic1,#d8c8ff)"/><stop offset="1" style="stop-color:var(--ic2,#8b5cf6)"/></linearGradient><linearGradient id="gIc2" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" style="stop-color:var(--ic3,#fff)"/><stop offset="1" style="stop-color:var(--ic4,#c9b2ff)"/></linearGradient></defs></svg>
 
-<header class="ab" id="ab"><button type="button" class="ab-b" id="abB" aria-label="Về trang chủ"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><span class="ab-i logo gic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ab-i pg gic" id="abPg" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><div class="ab-t"><h1 id="abT">Makegraphics</h1><small id="abS">Chỉnh sửa · Đồ họa · Code · File game</small></div><div class="ab-acts" id="abAct"></div></header><nav class="tseg" role="tablist" aria-label="Công cụ"><button type="button" id="tM" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-mix"/></svg>Trộn mod</button><button type="button" id="tC" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Kiểm tra</button><button type="button" id="tO" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-oiv"/></svg>OIV</button><button type="button" id="tS" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg>Script</button><button type="button" id="tL" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-log"/></svg>Đọc lỗi</button><button type="button" id="tX" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-pc"/></svg>Từ PC</button></nav><div id="vH"><div class="hero" id="hero">
+<header class="ab" id="ab"><button type="button" class="ab-b" id="abB" aria-label="Về trang chủ"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><span class="ab-i logo gic" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ab-i pg gic" id="abPg" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><div class="ab-t"><h1 id="abT">Makegraphics</h1><small id="abS">Chỉnh sửa · Đồ họa · Code · File game</small></div><div class="ab-acts" id="abAct"></div></header><nav class="tseg" role="tablist" aria-label="Công cụ"><button type="button" id="tM" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-mix"/></svg>Trộn mod</button><button type="button" id="tC" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Kiểm tra</button><button type="button" id="tO" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-oiv"/></svg>OIV</button><button type="button" id="tS" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg>Script</button><button type="button" id="tL" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-log"/></svg>Đọc lỗi</button><button type="button" id="tX" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-pc"/></svg>Từ PC</button><button type="button" id="tY" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-xml"/></svg>Sửa XML</button></nav><div id="vH"><div class="hero" id="hero">
 <div class="bgm" id="hBg" aria-hidden="true"></div><svg class="sc a" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="400" height="250" fill="url(#gSky)"/>
 <g class="hs-st" fill="#fff" opacity=".7"><circle cx="40" cy="16" r="1"/><circle cx="120" cy="28" r="1.2"/><circle cx="196" cy="12" r=".9"/><circle cx="250" cy="30" r="1"/><circle cx="330" cy="14" r="1.1"/><circle cx="372" cy="40" r=".9"/></g><g class="hs-bd"><g fill="none" stroke="#3b2658" stroke-width="1.3" stroke-linecap="round" opacity=".7"><path d="M196 66q3.5-4.5 7 0q3.5-4.5 7 0"/><path d="M220 77q3-4 6 0q3-4 6 0"/><path d="M184 83q2.6-3.4 5.2 0q2.6-3.4 5.2 0"/></g></g>
@@ -1134,7 +1255,7 @@ a.tgb:active{transform:scale(.985);border-color:var(--acT)}
 <div class="scr"></div><div class="cut"></div><div class="knob">‹›</div>
 <span class="tag tgl">Gốc</span><span class="tag tgr">Đã chỉnh</span>
 <div class="ht"><h2>Chỉnh sửa đồ họa game</h2><p>Mở file mod, chỉnh ánh sáng và bầu trời, rồi xuất lại.</p></div><a class="by" id="hBy" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer" aria-label="@ttxroy, tác giả. Mở Telegram"><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>@ttxroy</a><button type="button" class="cta" id="hCta">Bắt đầu chỉnh sửa<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-</div><div class="sech tgh"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Chỉnh sửa file mod</h3></div><div class="tg6" id="tgE"><button type="button" class="tl6" data-go="color"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span><b>Màu và ánh sáng</b><small>Trời, nắng, mây, sương</small></button><button type="button" class="tl6" data-go="sliders"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><b>Thanh trượt</b><small>Giảm chói, chỉnh nhanh</small></button><button type="button" class="tl6" data-go="find"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><b>Tìm và đổi</b><small>Một thông số, nhiều file</small></button><button type="button" class="tl6" data-go="code"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg></span><b>Sửa code</b><small>Thông số, tên dễ hiểu</small></button><button type="button" class="tl6" data-go="export"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg></span><b>Xuất file</b><small>Đổi .rpf, .oiv</small></button><button type="button" class="tl6" data-go="open"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><b>Mở file mod</b><small>Trình đầy đủ</small></button></div><div class="sech tgh"><h3><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>Công cụ</h3></div><div class="tg6" id="tgT"><button type="button" class="tl6" data-go="mix"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-mix"/></svg></span><b>Trộn mod</b><small>Gộp nhiều file</small></button><button type="button" class="tl6" data-go="check"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><b>Kiểm tra mod</b><small>File nào dùng được</small></button><button type="button" class="tl6" data-go="oiv"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-oiv"/></svg></span><b>Gói OIV</b><small>Nhập và xuất .oiv</small></button><button type="button" class="tl6" data-go="script"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg></span><b>Script</b><small>Sửa .dll và .ini</small></button><button type="button" class="tl6" data-go="log"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-log"/></svg></span><b>Đọc lỗi</b><small>Tìm chỗ sập, cách sửa</small></button><button type="button" class="tl6" data-go="pc"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-pc"/></svg></span><b>Từ PC</b><small>Chuyển mod cho iPhone</small></button></div><div class="sech"><h3><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Dự án gần đây</h3><button type="button" class="lnk" id="hAll">Xem tất cả<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div><div class="rec" id="hRec"></div></div><div id="vP" hidden><p class="pgh" id="pNote"></p><button type="button" class="pri" id="pNew">Mở file mới</button><div class="rec" id="pList"></div><button type="button" class="chip" id="pClr" style="margin-top:14px">Xóa tất cả</button></div><div id="vG" hidden><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Giao diện</h3><p class="m">Chọn màu nền của app.</p><div class="sg3" role="group" aria-label="Giao diện"><button type="button" data-th="dark" aria-pressed="true">Tối</button><button type="button" data-th="light" aria-pressed="false">Sáng</button><button type="button" data-th="auto" aria-pressed="false">Theo máy</button></div><label class="sw"><span>Màu nhấn theo giờ trong ngày<small>Bật thì màu của app đổi theo giờ đang chọn ở cảnh mô phỏng.</small></span><input type="checkbox" id="gAcc"></label></section><section class="setc" id="setBg"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Ảnh nền Trang chủ</h3><p class="m">Chọn cảnh động có sẵn, ảnh tĩnh, hoặc ảnh, GIF, video của bạn.</p><div class="sg3" id="bgMode" role="group" aria-label="Ảnh nền"><button type="button" data-bg="anim" aria-pressed="true">Cảnh động</button><button type="button" data-bg="still" aria-pressed="false">Ảnh tĩnh</button><button type="button" data-bg="mine" aria-pressed="false">Của bạn</button></div><div id="bgMine" hidden><input type="file" id="bgF" accept="image/*,video/*" aria-label="Chọn ảnh, GIF hoặc video"><div class="bgrow"><input type="url" id="bgU" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hoặc dán link https tới ảnh, GIF, MP4"><button type="button" class="chip" id="bgUGo">Dùng link</button></div><div class="bgdim"><span>Làm tối nền</span><input type="range" id="bgDim" min="0" max="70" step="5" value="25" aria-label="Làm tối nền"></div><button type="button" class="btn2" id="bgClr">Xóa ảnh của tôi</button><p class="m" id="bgM" role="status"></p></div><p class="bgnote">Ảnh và video của GTA V thuộc Rockstar Games nên app không kèm sẵn. Bạn tự chọn ảnh, GIF hoặc video mình có. File chỉ lưu trên máy này.</p></section><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Dữ liệu</h3><p class="m">App nhớ vài file bạn mở gần đây ngay trên máy này để mở lại bằng một chạm. Không có gì được tải lên mạng.</p><button type="button" class="btn2" id="gClr">Xóa dự án gần đây</button><p class="m" id="gClrM" role="status"></p></section><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Về Makegraphics</h3><p class="ver"><b>Makegraphics</b><br>Tác giả: <a class="tgl" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer">@ttxroy</a><br>Mở, chỉnh và xuất file .rpf, .oiv. File được xử lý ngay trên máy bạn.</p><a class="btn2 tgb" id="tgBtn" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>Nhắn tác giả trên Telegram</a></section></div><div id="vL" hidden><div class="drop"><b>Đọc lỗi từ file .log</b><p class="m">Chọn file log của game (run.log, run.prev.log, crash-….txt, hoặc log của script). App đọc ngay trên máy: tìm chỗ sập, lỗi lặp lại, mod đã nạp, RAM, nhiệt và FPS. Kết quả là gợi ý, không chắc chắn tuyệt đối.</p><input type="file" id="lgF"><details class="opts" id="lgP"><summary>Hoặc dán nội dung log</summary><textarea id="lgT" rows="6" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Dán log vào đây"></textarea><div class="row"><button type="button" class="chip" id="lgGo">Đọc đoạn đã dán</button></div></details><p class="m" id="lgD" role="status"></p><p class="er" id="lgE" role="alert" hidden></p></div><div id="lgV"></div></div><div id="vX" hidden><div class="drop"><b>Chuyển mod từ PC cho bản iPhone</b><p class="m">Chọn mod tải về cho PC (.zip, .oiv, .rpf, .dll, .rar, .7z). App phân loại từng file, bỏ file thừa, sửa đường dẫn kiểu PC, đóng lại thành file bản iPhone nhận được rồi đọc lại để kiểm tra. Phần nào không chuyển được thì nói rõ vì sao.</p><input type="file" id="pcF" multiple><p class="m" id="pcD" role="status"></p><p class="er" id="pcE" role="alert" hidden></p></div><div id="pcV"></div><details class="opts"><summary>Bản của bạn nhận gì, không nhận gì</summary><p>Nhận: .rpf không mã hóa (bỏ vào thư mục mods), add-on dlc.rpf có setup2.xml, .oiv chỉ thêm file, .zip .rar .7z qua IMPORT MOD, script .NET (.dll) qua IMPORT SCRIPT.</p><p>Không nhận: .asi, .exe, DLL gốc của Windows, ReShade và ENB, RPF mã hóa kiểu PC (cần make_mod_rpf.py trên máy tính), .oiv sửa file gốc của game, bản Enhanced (chỉ nhận Legacy).</p><p>Trang này không đổi định dạng texture hay model: chúng được giữ nguyên từng byte và app tự chuyển khi nhập. Chưa thử trên máy của bạn.</p></details></div><nav class="tabs" role="tablist" aria-label="Điều hướng"><button type="button" id="tH" class="on" role="tab" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</button><button type="button" id="tE" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Chỉnh sửa</button><button type="button" id="tP" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Dự án</button><button type="button" id="tK" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>Công cụ</button><button type="button" id="tG" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>Cài đặt</button></nav><div id="xbar"><button type="button" id="xbGo"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg>Đóng gói và xuất file mod<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button><button type="button" id="xplay" aria-label="Chạy cả ngày"><svg class="ic p1" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic p2" aria-hidden="true"><use href="#i-pause"/></svg></button></div><div id="xsh" role="dialog" aria-modal="true" aria-labelledby="xsT"><div class="bx"><h3 id="xsT">Xuất file mod</h3><p class="m">Chọn loại file muốn lưu về máy.</p><button type="button" class="pri" id="xsr">Xuất file .rpf</button><button type="button" class="alt" id="xso">Xuất file .oiv</button><button type="button" class="c" id="xsc">Đóng</button></div></div>
+</div><div class="sech tgh"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Chỉnh sửa file mod</h3></div><div class="tg6" id="tgE"><button type="button" class="tl6" data-go="color"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span><span class="tt6"><b>Màu và ánh sáng</b><small>Trời, nắng, mây, sương</small></span></button><button type="button" class="tl6" data-go="sliders"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="tt6"><b>Thanh trượt</b><small>Giảm chói, chỉnh nhanh</small></span></button><button type="button" class="tl6" data-go="find"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><span class="tt6"><b>Tìm và đổi</b><small>Một thông số, nhiều file</small></span></button><button type="button" class="tl6" data-go="code"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg></span><span class="tt6"><b>Sửa code</b><small>Thông số, tên dễ hiểu</small></span></button><button type="button" class="tl6" data-go="export"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg></span><span class="tt6"><b>Xuất file</b><small>Đổi .rpf, .oiv</small></span></button><button type="button" class="tl6" data-go="open"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><span class="tt6"><b>Mở file mod</b><small>Trình đầy đủ</small></span></button></div><div class="sech tgh"><h3><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>Công cụ</h3></div><div class="tg6" id="tgT"><button type="button" class="tl6" data-go="mix"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-mix"/></svg></span><span class="tt6"><b>Trộn mod</b><small>Gộp nhiều file</small></span></button><button type="button" class="tl6" data-go="check"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tt6"><b>Kiểm tra mod</b><small>File nào dùng được</small></span></button><button type="button" class="tl6" data-go="oiv"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-oiv"/></svg></span><span class="tt6"><b>Gói OIV</b><small>Nhập và xuất .oiv</small></span></button><button type="button" class="tl6" data-go="script"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-script"/></svg></span><span class="tt6"><b>Script</b><small>Sửa .dll và .ini</small></span></button><button type="button" class="tl6" data-go="log"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-log"/></svg></span><span class="tt6"><b>Đọc lỗi</b><small>Tìm chỗ sập, cách sửa</small></span></button><button type="button" class="tl6" data-go="pc"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-pc"/></svg></span><span class="tt6"><b>Từ PC</b><small>Chuyển mod cho iPhone</small></span></button><button type="button" class="tl6 wide" data-go="xml"><span class="ti6 gic"><svg class="ic" aria-hidden="true"><use href="#i-xml"/></svg></span><span class="tt6"><b>Sửa XML</b><small>Đọc và sửa file XML, không cần biết code</small></span></button></div><div class="sech"><h3><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Dự án gần đây</h3><button type="button" class="lnk" id="hAll">Xem tất cả<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div><div class="rec" id="hRec"></div></div><div id="vP" hidden><p class="pgh" id="pNote"></p><button type="button" class="pri" id="pNew">Mở file mới</button><div class="rec" id="pList"></div><button type="button" class="chip" id="pClr" style="margin-top:14px">Xóa tất cả</button></div><div id="vG" hidden><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Giao diện</h3><p class="m">Chọn màu nền của app.</p><div class="sg3" role="group" aria-label="Giao diện"><button type="button" data-th="dark" aria-pressed="true">Tối</button><button type="button" data-th="light" aria-pressed="false">Sáng</button><button type="button" data-th="auto" aria-pressed="false">Theo máy</button></div><label class="sw"><span>Màu nhấn theo giờ trong ngày<small>Bật thì màu của app đổi theo giờ đang chọn ở cảnh mô phỏng.</small></span><input type="checkbox" id="gAcc"></label></section><section class="setc" id="setBg"><h3><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Ảnh nền Trang chủ</h3><p class="m">Chọn cảnh động có sẵn, ảnh tĩnh, hoặc ảnh, GIF, video của bạn.</p><div class="sg3" id="bgMode" role="group" aria-label="Ảnh nền"><button type="button" data-bg="anim" aria-pressed="true">Cảnh động</button><button type="button" data-bg="still" aria-pressed="false">Ảnh tĩnh</button><button type="button" data-bg="mine" aria-pressed="false">Của bạn</button></div><div id="bgMine" hidden><input type="file" id="bgF" accept="image/*,video/*" aria-label="Chọn ảnh, GIF hoặc video"><div class="bgrow"><input type="url" id="bgU" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hoặc dán link https tới ảnh, GIF, MP4"><button type="button" class="chip" id="bgUGo">Dùng link</button></div><div class="bgdim"><span>Làm tối nền</span><input type="range" id="bgDim" min="0" max="70" step="5" value="25" aria-label="Làm tối nền"></div><button type="button" class="btn2" id="bgClr">Xóa ảnh của tôi</button><p class="m" id="bgM" role="status"></p></div><p class="bgnote">Ảnh và video của GTA V thuộc Rockstar Games nên app không kèm sẵn. Bạn tự chọn ảnh, GIF hoặc video mình có. File chỉ lưu trên máy này.</p></section><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Dữ liệu</h3><p class="m">App nhớ vài file bạn mở gần đây ngay trên máy này để mở lại bằng một chạm. Không có gì được tải lên mạng.</p><button type="button" class="btn2" id="gClr">Xóa dự án gần đây</button><p class="m" id="gClrM" role="status"></p></section><section class="setc"><h3><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Về Makegraphics</h3><p class="ver"><b>Makegraphics</b><br>Tác giả: <a class="tgl" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer">@ttxroy</a><br>Mở, chỉnh và xuất file .rpf, .oiv. File được xử lý ngay trên máy bạn.</p><a class="btn2 tgb" id="tgBtn" href="https://t.me/ttxroy" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-tg"/></svg>Nhắn tác giả trên Telegram</a></section></div><div id="vL" hidden><div class="drop"><b>Đọc lỗi từ file .log</b><p class="m">Chọn file log của game (run.log, run.prev.log, crash-….txt, hoặc log của script). App đọc ngay trên máy: tìm chỗ sập, lỗi lặp lại, mod đã nạp, RAM, nhiệt và FPS. Kết quả là gợi ý, không chắc chắn tuyệt đối.</p><input type="file" id="lgF"><details class="opts" id="lgP"><summary>Hoặc dán nội dung log</summary><textarea id="lgT" rows="6" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Dán log vào đây"></textarea><div class="row"><button type="button" class="chip" id="lgGo">Đọc đoạn đã dán</button></div></details><p class="m" id="lgD" role="status"></p><p class="er" id="lgE" role="alert" hidden></p></div><div id="lgV"></div></div><div id="vX" hidden><div class="drop"><b>Chuyển mod từ PC cho bản iPhone</b><p class="m">Chọn mod tải về cho PC (.zip, .oiv, .rpf, .dll, .rar, .7z). App phân loại từng file, bỏ file thừa, sửa đường dẫn kiểu PC, đóng lại thành file bản iPhone nhận được rồi đọc lại để kiểm tra. Phần nào không chuyển được thì nói rõ vì sao.</p><input type="file" id="pcF" multiple><p class="m" id="pcD" role="status"></p><p class="er" id="pcE" role="alert" hidden></p></div><div id="pcV"></div><details class="opts"><summary>Bản của bạn nhận gì, không nhận gì</summary><p>Nhận: .rpf không mã hóa (bỏ vào thư mục mods), add-on dlc.rpf có setup2.xml, .oiv chỉ thêm file, .zip .rar .7z qua IMPORT MOD, script .NET (.dll) qua IMPORT SCRIPT.</p><p>Không nhận: .asi, .exe, DLL gốc của Windows, ReShade và ENB, RPF mã hóa kiểu PC (cần make_mod_rpf.py trên máy tính), .oiv sửa file gốc của game, bản Enhanced (chỉ nhận Legacy).</p><p>Trang này không đổi định dạng texture hay model: chúng được giữ nguyên từng byte và app tự chuyển khi nhập. Chưa thử trên máy của bạn.</p></details></div><div id="vY" hidden><div class="drop"><b>Đọc và sửa XML dễ hiểu</b><p class="m">Chọn file .xml, .meta hoặc .dat, hoặc một file .rpf có XML bên trong. App hiện từng thông số bằng tên tiếng Việt, kèm ô nhập, nút cộng trừ và bảng chọn màu. Bạn không cần biết code. Lưu xong là file mới, file gốc không bị đổi.</p><input type="file" id="xmF"><div class="row"><button type="button" class="chip" id="xmSample">Mở ví dụ để làm quen</button></div><details class="opts" id="xmP"><summary>Hoặc dán nội dung XML</summary><textarea id="xmPT" rows="6" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Dán nội dung XML vào đây"></textarea><div class="row"><button type="button" class="chip" id="xmPGo">Đọc đoạn đã dán</button></div></details><p class="m" id="xmD" role="status"></p><p class="er" id="xmE" role="alert" hidden></p></div><div id="xmV"></div><details class="opts"><summary>XML là gì? Cách dùng nhanh</summary><p>XML là file chữ có các thẻ như &lt;độ_sáng value="0.5"/&gt;. Game đọc các thẻ này để biết độ sáng, màu, tốc độ... Bạn chỉ cần đổi số hoặc màu, không đụng vào các dấu &lt; &gt;.</p><p>Cách làm: mở file, gõ chữ vào ô Tìm (ví dụ mây, sương, màu), chọn mục cần đổi rồi kéo thanh trượt hoặc bấm cộng trừ. Chỗ nào đã đổi sẽ có viền tím và nút Khôi phục mục này.</p><p>Làm sai thì bấm Hoàn tác, hoặc Khôi phục file gốc. Mục Thay đổi liệt kê mọi thứ bạn đã đổi để kiểm tra lại trước khi lưu. Nếu file bị lỗi cú pháp, app báo dòng nào, giải thích bằng tiếng Việt và tự sửa được phần lớn lỗi thường gặp.</p><p>Lưu ý: app không biết game sẽ chấp nhận giá trị nào. Đổi từng chút một và thử trong game. Giữ lại bản gốc để quay về khi cần.</p></details></div><nav class="tabs" role="tablist" aria-label="Điều hướng"><button type="button" id="tH" class="on" role="tab" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</button><button type="button" id="tE" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Chỉnh sửa</button><button type="button" id="tP" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Dự án</button><button type="button" id="tK" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>Công cụ</button><button type="button" id="tG" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>Cài đặt</button></nav><div id="xbar"><button type="button" id="xbGo"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg>Đóng gói và xuất file mod<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button><button type="button" id="xplay" aria-label="Chạy cả ngày"><svg class="ic p1" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic p2" aria-hidden="true"><use href="#i-pause"/></svg></button></div><div id="xsh" role="dialog" aria-modal="true" aria-labelledby="xsT"><div class="bx"><h3 id="xsT">Xuất file mod</h3><p class="m">Chọn loại file muốn lưu về máy.</p><button type="button" class="pri" id="xsr">Xuất file .rpf</button><button type="button" class="alt" id="xso">Xuất file .oiv</button><button type="button" class="c" id="xsc">Đóng</button></div></div>
 <div id="vE" hidden>
 <div class="drop"><b>Mở file mod</b><p class="m">Chọn file .rpf hoặc .oiv để chỉnh ở đây. File .dll và .ini sẽ mở sang tab Script. File được xử lý ngay trên máy bạn, không tải lên đâu cả.</p><input type="file" id="f" multiple><p class="m" id="ld" role="status"></p><p class="er" id="er" role="alert" hidden></p></div>
 <ol class="how" id="intro"><li><span><b>Mở file</b> .rpf hoặc .oiv mod mà bạn đang dùng.</span></li><li><span><b>Chỉnh</b> bằng thanh trượt hoặc bộ chọn màu, cảnh 3D đổi theo ngay.</span></li><li><span><b>Xuất</b> lại file .rpf hoặc .oiv rồi dùng như cũ.</span></li></ol>
@@ -1259,7 +1380,7 @@ a.tgb:active{transform:scale(.985);border-color:var(--acT)}
 <script>window.__curMod='editor';
 (function(){window.__mods={};window.__errs=[];window.__curMod='editor';window.__booted=false;var last=0;
  addEventListener('error',function(e){try{var m=String(e&&e.message||'').slice(0,220);window.__errs.push({mod:window.__curMod,tab:document.body&&document.body.dataset.tab,msg:m,line:e&&e.lineno});
-  if(window.__booted&&window.toast&&Date.now()-last>6000){last=Date.now();var N={e:'Chỉnh sửa',m:'Trộn mod',c:'Kiểm tra',o:'OIV',s:'Script',l:'Đọc lỗi',x:'Từ PC',h:'Trang chủ',p:'Dự án',g:'Cài đặt'};window.toast('Mục '+(N[document.body.dataset.tab]||'này')+' vừa gặp lỗi. Các mục khác vẫn dùng bình thường.')}}catch(x){}});})();
+  if(window.__booted&&window.toast&&Date.now()-last>6000){last=Date.now();var N={e:'Chỉnh sửa',m:'Trộn mod',c:'Kiểm tra',o:'OIV',s:'Script',l:'Đọc lỗi',x:'Từ PC',y:'Sửa XML',h:'Trang chủ',p:'Dự án',g:'Cài đặt'};window.toast('Mục '+(N[document.body.dataset.tab]||'này')+' vừa gặp lỗi. Các mục khác vẫn dùng bình thường.')}}catch(x){}});})();
 
 //CORE
 window.__simVis=()=>{const e=window.__vpEl||(window.__vpEl=document.querySelector('.stage .vp'));return !document.hidden&&!!e&&e.offsetParent!==null};
@@ -2160,10 +2281,10 @@ function mxRun(S,sel,ref){
 /* ===== Giao diện trộn mod ===== */
 let MXS=[],MXSEL={},MXW={},MXREF=null,MXNOTE='',MXR=null,MXB=0;const MXC=Object.fromEntries(CATS);
 const mxNm=s=>s.title||s.name,mxSh=s=>{const t=mxNm(s);return t.length>22?t.slice(0,21)+'…':t},mxMB=n=>(n/1048576).toFixed(n<1048576?2:1);
-function tabTo(k){if(k!='e')playSet(false);const VW={h:'vH',e:'vE',p:'vP',g:'vG',m:'vM',c:'vC',o:'vO',s:'vS',l:'vL',x:'vX'};for(const x in VW)$('#'+VW[x]).hidden=x!=k;
- if('mcoslx'.includes(k))window.__lastTool=k;const dk={h:'tH',e:'tE',p:'tP',g:'tG',m:'tK',c:'tK',o:'tK',s:'tK',l:'tK',x:'tK'}[k];
+function tabTo(k){if(k!='e')playSet(false);const VW={h:'vH',e:'vE',p:'vP',g:'vG',m:'vM',c:'vC',o:'vO',s:'vS',l:'vL',x:'vX',y:'vY'};for(const x in VW)$('#'+VW[x]).hidden=x!=k;
+ if('mcoslxy'.includes(k))window.__lastTool=k;const dk={h:'tH',e:'tE',p:'tP',g:'tG',m:'tK',c:'tK',o:'tK',s:'tK',l:'tK',x:'tK',y:'tK'}[k];
  for(const t of['tH','tE','tP','tK','tG']){const on=t==dk;$('#'+t).classList.toggle('on',on);$('#'+t).setAttribute('aria-selected',String(on))}
- for(const[x,t]of[['m','tM'],['c','tC'],['o','tO'],['s','tS'],['l','tL'],['x','tX']]){const on=x==k;$('#'+t).classList.toggle('on',on);$('#'+t).setAttribute('aria-selected',String(on))}
+ for(const[x,t]of[['m','tM'],['c','tC'],['o','tO'],['s','tS'],['l','tL'],['x','tX'],['y','tY']]){const on=x==k;$('#'+t).classList.toggle('on',on);$('#'+t).setAttribute('aria-selected',String(on))}
  document.body.dataset.tab=k;if(!window.__keepSolo)document.body.removeAttribute('data-solo');window.scrollTo(0,0);if(window.__tabHook)window.__tabHook(k)}
 const mxSig=()=>MXS.map(s=>s.fn+':'+s.size).sort().join('|');
 const mxKey=()=>{let x=5381;const s=mxSig();for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))>>>0;return 'mkg_mix_'+x};
@@ -3829,7 +3950,8 @@ window.__tools = { parseDll, patchDll, verifyDll, parseIni, zipWrite, crc32 };
       sf: ['Chọn .dll và .ini', 'Chọn được nhiều file một lần'],
       lgF: ['Chọn file log', 'run.log, crash-….txt, .log, .txt'],
       bgF: ['Chọn ảnh, GIF hoặc video', 'jpg png gif webp mp4 mov'],
-      pcF: ['Chọn mod từ PC', '.zip .oiv .rpf .dll .rar .7z, chọn nhiều file được']
+      pcF: ['Chọn mod từ PC', '.zip .oiv .rpf .dll .rar .7z, chọn nhiều file được'],
+      xmF: ['Chọn file XML', '.xml .meta .dat .txt .rpf']
     };
     const size = n => n < 1024 ? n + ' B' : n < 1048576 ? Math.round(n / 1024) + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
     function wrap(inp) {
@@ -5440,6 +5562,1184 @@ root.LogFix = { analyze, rank, scan, FAM, famsOf, bisInit, bisAnswer, bisBack, b
   window.__tools2 = Object.assign(window.__tools2 || {}, { pcRun, pcOne, PX, toRpfPath, stripWrap });
 })();
 ;(window.__mods=window.__mods||{}).pc=1;
+</script><script>window.__curMod='xmlparse';
+/* ===== XmlLite: bộ đọc XML chịu lỗi. Nhớ vị trí từng giá trị trong file gốc để sửa đúng chỗ mà không đổi phần còn lại ===== */
+(function (G) {
+  'use strict';
+  const ENT = /&(?:#[0-9]+|#x[0-9a-fA-F]+|amp|lt|gt|quot|apos);/y;
+  const RNAME = /[A-Za-z_:\u00C0-\uFFFF][-\w:.\u00B7\u00C0-\uFFFF]*/y;
+  const RANAME = /[^\s=\/>"'<]+/y;
+  const VNAME = /^[A-Za-z_:\u00C0-\uFFFF][-\w:.\u00B7\u00C0-\uFFFF]*$/;
+  const DECL = /^<\?xml\s+version\s*=\s*("|')1\.[0-9]+\1(\s+encoding\s*=\s*("|')[A-Za-z][A-Za-z0-9._-]*\3)?(\s+standalone\s*=\s*("|')(yes|no)\5)?\s*\?>$/;
+  const isWs = c => c === 32 || c === 9 || c === 10 || c === 13;
+  const dec = s => String(s).indexOf('&') < 0 ? String(s) : String(s).replace(/&(#x[0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);/g, (m, g) => {
+    if (g[0] === '#') { const n = g[1] === 'x' ? parseInt(g.slice(2), 16) : parseInt(g.slice(1), 10); try { return String.fromCodePoint(n) } catch (e) { return m } }
+    return { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[g];
+  });
+  const encText = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const encAttr = (s, q) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(q === "'" ? /'/g : /"/g, q === "'" ? '&apos;' : '&quot;');
+
+  function lineIndex(src) {
+    const st = [0]; let i = -1;
+    while ((i = src.indexOf('\n', i + 1)) >= 0) st.push(i + 1);
+    return pos => {
+      let lo = 0, hi = st.length - 1;
+      while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (st[mid] <= pos) lo = mid; else hi = mid - 1; }
+      return { line: lo + 1, col: pos - st[lo] + 1, start: st[lo] };
+    };
+  }
+
+  /* các thao tác sửa chữ: [{s,e,r,key?}] áp từ cuối lên đầu để vị trí không lệch */
+  function applyOps(src, ops) {
+    const seen = new Set(), list = [];
+    for (const o of ops) { if (o.key) { if (seen.has(o.key)) continue; seen.add(o.key); } list.push(o); }
+    list.sort((a, b) => b.s - a.s || b.e - a.e);
+    let out = src, lastS = Infinity;
+    for (const o of list) { if (o.e > lastS) continue; out = out.slice(0, o.s) + o.r + out.slice(o.e); lastS = o.s; }
+    return out;
+  }
+
+  function parse(src) {
+    src = String(src);
+    const L = src.length, nodes = [], errs = [], st = [], ln = lineIndex(src);
+    let i = 0, roots = 0, rootDone = false, fatal = false;
+    const lnTxt = p => ln(p).line;
+    const E = (code, pos, msg, tip, fix, lvl) => {
+      if (errs.length >= 80) return;
+      const lc = ln(Math.max(0, Math.min(pos, L)));
+      errs.push({ code, pos, line: lc.line, col: lc.col, msg, tip: tip || '', fix: fix || null, lvl: lvl || 'err' });
+    };
+    const bom = L > 0 && src.charCodeAt(0) === 0xFEFF; if (bom) i = 1;
+    { const re = /[\x00-\x08\x0B\x0C\x0E-\x1F]/g; let m, n = 0; while ((m = re.exec(src)) && n++ < 5) E('ctrl', m.index, 'Có ký tự điều khiển ẩn (mã ' + m[0].charCodeAt(0) + ') mà XML không cho phép', 'Thường do copy dán từ nơi khác. Xóa ký tự này.', { label: 'Xóa ký tự ẩn', ops: [{ s: m.index, e: m.index + 1, r: '', key: 'ctrl' + m.index }] }); }
+
+    const onText = (a, b) => {
+      const t = src.slice(a, b);
+      if (!st.length) {
+        const m = /\S/.exec(t);
+        if (m) {
+          let z = t.length; while (z > 0 && /\s/.test(t[z - 1])) z--;
+          E('outside', a + m.index, rootDone ? 'Có chữ nằm sau thẻ ngoài cùng' : 'Có chữ nằm trước thẻ đầu tiên', 'Chữ phải nằm bên trong một thẻ. Nếu đây là chữ thừa, hãy xóa.', { label: 'Xóa chữ thừa', ops: [{ s: a + m.index, e: a + z, r: '' }] });
+        }
+        return;
+      }
+      if (/\S/.test(t)) nodes[st[st.length - 1]].tx = true;
+      const re = /&/g; let m;
+      while ((m = re.exec(t))) {
+        ENT.lastIndex = m.index;
+        if (!ENT.test(t)) E('amp', a + m.index, 'Dấu & chưa đúng cách', 'Trong XML phải viết &amp; thay cho dấu &. Chỉ các mã &amp; &lt; &gt; &quot; &apos; và &#số; là hợp lệ.', { label: 'Đổi & thành &amp;', ops: [{ s: a + m.index, e: a + m.index + 1, r: '&amp;', key: 'amp' + (a + m.index) }] });
+      }
+    };
+
+    const openNode = (name, ts, te, attrs, sc) => {
+      const parent = st.length ? st[st.length - 1] : -1;
+      const nd = { id: nodes.length, p: parent, n: name, a: attrs, k: [], ts, te, cs: te, ce: te, es: -1, ee: -1, sc, tx: false, cm: false };
+      nodes.push(nd);
+      if (parent >= 0) nodes[parent].k.push(nd.id);
+      else {
+        roots++;
+        if (roots > 1 || rootDone) E('roots', ts, 'Có hơn một thẻ ngoài cùng (<' + name + '>)', 'Một file XML chỉ có một thẻ ngoài cùng, mọi thứ khác phải nằm bên trong nó.');
+      }
+      if (sc) { nd.es = nd.ee = nd.ce = te; if (parent < 0) rootDone = true; } else st.push(nd.id);
+      return nd;
+    };
+    const closeNode = (nd, es, ee) => { nd.es = es; nd.ce = es; nd.ee = ee; if (nd.p < 0) rootDone = true; };
+
+    while (i < L && !fatal) {
+      const lt = src.indexOf('<', i), te = lt < 0 ? L : lt;
+      if (te > i) onText(i, te);
+      if (lt < 0) break;
+      i = lt;
+      const c1 = src.charCodeAt(i + 1);
+      if (src.startsWith('<!--', i)) {
+        const end = src.indexOf('-->', i + 4);
+        if (end < 0) { E('comment', i, 'Ghi chú <!-- không có dấu đóng -->', 'Thêm --> ở cuối ghi chú.'); fatal = true; break; }
+        const body = src.slice(i + 4, end);
+        if (body.indexOf('--') >= 0 || body.endsWith('-')) E('dash', i, 'Trong ghi chú có hai dấu gạch ngang liền nhau (--)', 'Một số trình đọc XML không chấp nhận. Game thường vẫn đọc được.', null, 'warn');
+        if (st.length) nodes[st[st.length - 1]].cm = true;
+        i = end + 3; continue;
+      }
+      if (src.startsWith('<![CDATA[', i)) {
+        const end = src.indexOf(']]>', i + 9);
+        if (end < 0) { E('cdata', i, 'Khối <![CDATA[ không có dấu đóng ]]>', 'Thêm ]]> ở cuối khối.'); fatal = true; break; }
+        if (!st.length) E('outside', i, 'Khối CDATA nằm ngoài thẻ', 'Khối này phải nằm trong một thẻ.');
+        else { const nd = nodes[st[st.length - 1]]; nd.cm = true; nd.tx = true; }
+        i = end + 3; continue;
+      }
+      if (c1 === 63) { /* <? */
+        const end = src.indexOf('?>', i + 2);
+        if (end < 0) { E('pi', i, 'Dòng khai báo <? không có dấu đóng ?>', 'Thêm ?> ở cuối dòng khai báo.'); fatal = true; break; }
+        if (!/^<\?[A-Za-z_:][-\w:.]*(\s|\?>)/.test(src.slice(i, i + 80))) E('decl2', i, 'Dòng <? ... ?> viết chưa đúng', 'Dạng chuẩn: <?xml version="1.0" encoding="UTF-8"?>');
+        if (/^<\?xml(\s|\?)/i.test(src.slice(i, i + 7))) {
+          const first = bom ? 1 : 0, dtxt = src.slice(i, end + 2);
+          if (!DECL.test(dtxt)) {
+            const enc = /encoding\s*=\s*["']([A-Za-z][A-Za-z0-9._-]*)["']/.exec(dtxt);
+            E('decl2', i, 'Dòng khai báo <?xml ...?> viết chưa đúng', 'Dạng chuẩn: <?xml version="1.0" encoding="UTF-8"?>', { label: 'Viết lại dòng khai báo cho đúng', ops: [{ s: i, e: end + 2, r: '<?xml version="1.0" encoding="' + (enc ? enc[1] : 'UTF-8') + '"?>' }] });
+          }
+          if (i !== first) {
+            const ws = /^\s*$/.test(src.slice(first, i));
+            E('decl', i, 'Dòng <?xml ...?> không nằm ở đầu file', 'Dòng này phải là dòng đầu tiên, không có gì đứng trước nó.', ws ? { label: 'Xóa phần trống phía trước', ops: [{ s: first, e: i, r: '' }] } : null);
+          }
+        }
+        i = end + 2; continue;
+      }
+      if (c1 === 33) { /* <!DOCTYPE hoặc <! khác */
+        if (!/^<!DOCTYPE\s/i.test(src.slice(i, i + 10))) E('comment', i, 'Chữ <! ở đây không bắt đầu một ghi chú hợp lệ', 'Ghi chú phải bắt đầu bằng <!-- và kết thúc bằng -->');
+        let j = i + 2, depth = 0, ok = false;
+        for (; j < L; j++) { const ch = src[j]; if (ch === '[') depth++; else if (ch === ']') depth--; else if (ch === '>' && depth <= 0) { ok = true; break; } }
+        if (!ok) { E('decl', i, 'Dòng <! không có dấu >', 'Thêm > ở cuối.'); fatal = true; break; }
+        i = j + 1; continue;
+      }
+      if (c1 === 47) { /* thẻ đóng */
+        const re = new RegExp('</([^\\s>/<]+)\\s*>', 'y'); re.lastIndex = i;
+        const m = re.exec(src);
+        if (!m) {
+          const gt = src.indexOf('>', i), seg = src.slice(i, gt < 0 ? Math.min(L, i + 20) : gt + 1);
+          E('close', i, 'Thẻ đóng viết chưa đúng: ' + seg.replace(/\s+/g, ' ').slice(0, 30), 'Thẻ đóng có dạng </tên>.');
+          if (gt < 0) { fatal = true; break; }
+          i = gt + 1; continue;
+        }
+        const name = m[1], end = i + m[0].length;
+        if (!st.length) {
+          E('stray', i, 'Thẻ đóng </' + name + '> thừa, không có thẻ mở', 'Xóa thẻ đóng này.', { label: 'Xóa thẻ đóng thừa', ops: [{ s: i, e: end, r: '' }] });
+          i = end; continue;
+        }
+        const top = nodes[st[st.length - 1]];
+        if (top.n === name) { closeNode(top, i, end); st.pop(); }
+        else {
+          let k = st.length - 1; while (k >= 0 && nodes[st[k]].n !== name) k--;
+          if (k >= 0) {
+            for (let q = st.length - 1; q > k; q--) {
+              const nd = nodes[st[q]];
+              E('unclosed', nd.ts, 'Thẻ <' + nd.n + '> (dòng ' + lnTxt(nd.ts) + ') chưa được đóng', 'Thêm </' + nd.n + '> trước thẻ đóng </' + name + '> ở dòng ' + lnTxt(i) + '.', { label: 'Thêm </' + nd.n + '>', ops: [{ s: i, e: i, r: '</' + nd.n + '>', key: 'cl' + nd.id }] });
+              closeNode(nd, i, i);
+            }
+            closeNode(nodes[st[k]], i, end); st.length = k;
+          } else {
+            const nameAt = i + 2;
+            E('mismatch', i, 'Thẻ đóng </' + name + '> không khớp với thẻ đang mở <' + top.n + '> (dòng ' + lnTxt(top.ts) + ')', 'Có thể bạn gõ nhầm tên. Tên ở thẻ mở và thẻ đóng phải giống hệt nhau, kể cả chữ hoa chữ thường.', { label: 'Đổi thành </' + top.n + '>', ops: [{ s: nameAt, e: nameAt + name.length, r: top.n }] });
+            closeNode(top, i, end); st.pop();
+          }
+        }
+        i = end; continue;
+      }
+      /* thẻ mở */
+      RNAME.lastIndex = i + 1;
+      const nm = RNAME.exec(src);
+      if (!nm) {
+        E('lt', i, 'Dấu < đứng riêng trong nội dung', 'Trong XML, dấu < chỉ dùng để mở thẻ. Nếu muốn viết dấu nhỏ hơn, hãy viết &lt;', { label: 'Đổi < thành &lt;', ops: [{ s: i, e: i + 1, r: '&lt;', key: 'lt' + i }] });
+        i += 1; continue;
+      }
+      const name = nm[0]; let j = RNAME.lastIndex; const attrs = [], names = new Set(); let sc = false, hadWs = true, closed = false;
+      for (let guard = 0; guard < 4000; guard++) {
+        hadWs = false;
+        while (j < L && isWs(src.charCodeAt(j))) { j++; hadWs = true; }
+        if (j >= L) { E('tagend', i, 'Thẻ <' + name + '> không có dấu >', 'Thêm > để kết thúc thẻ.'); fatal = true; break; }
+        const ch = src[j];
+        if (ch === '>') { j++; closed = true; break; }
+        if (ch === '/' && src[j + 1] === '>') { sc = true; j += 2; closed = true; break; }
+        if (ch === '<') { E('tagend', i, 'Thẻ <' + name + '> thiếu dấu >', 'Thêm > ngay trước dấu < tiếp theo.', { label: 'Thêm dấu >', ops: [{ s: j, e: j, r: '>' }] }); closed = true; break; }
+        RANAME.lastIndex = j;
+        const am = RANAME.exec(src);
+        if (!am) {
+          E('attr', j, 'Ký tự lạ trong thẻ <' + name + '>: ' + ch, 'Thẻ chỉ chứa tên thuộc tính và giá trị dạng ten="gia tri".');
+          const gt = src.indexOf('>', j); if (gt < 0) { fatal = true; break; } j = gt; continue;
+        }
+        const an = am[0]; const aStart = j; j = RANAME.lastIndex;
+        if (!VNAME.test(an)) E('attrname', aStart, 'Tên thuộc tính "' + an + '" trong thẻ <' + name + '> có ký tự không hợp lệ', 'Tên chỉ gồm chữ, số, gạch dưới (_), gạch ngang (-) và dấu chấm, không bắt đầu bằng số.');
+        if (!hadWs && attrs.length) E('attrspace', aStart, 'Thiếu khoảng trắng trước thuộc tính "' + an + '" trong thẻ <' + name + '>', 'Các thuộc tính phải cách nhau bằng khoảng trắng.', { label: 'Thêm khoảng trắng', ops: [{ s: aStart, e: aStart, r: ' ' }] });
+        if (names.has(an)) E('dupattr', aStart, 'Thuộc tính "' + an + '" bị viết hai lần trong thẻ <' + name + '>', 'Xóa một trong hai.');
+        names.add(an);
+        let k2 = j; while (k2 < L && isWs(src.charCodeAt(k2))) k2++;
+        if (src[k2] !== '=') {
+          E('attrnov', aStart, 'Thuộc tính "' + an + '" không có giá trị', 'Viết dạng ' + an + '="giá trị".', { label: 'Thêm ="" sau ' + an, ops: [{ s: j, e: j, r: '=""' }] });
+          attrs.push({ n: an, raw: '', v: '', s: -1, e: -1, q: '"' }); continue;
+        }
+        k2++; while (k2 < L && isWs(src.charCodeAt(k2))) k2++;
+        const q = src[k2];
+        if (q === '"' || q === "'") {
+          const end = src.indexOf(q, k2 + 1);
+          if (end < 0) { E('quote', k2, 'Thiếu dấu nháy đóng ' + q + ' cho thuộc tính "' + an + '"', 'Thêm dấu nháy ' + q + ' ở cuối giá trị.'); fatal = true; break; }
+          const raw = src.slice(k2 + 1, end);
+          if (raw.indexOf('<') >= 0) E('ltattr', k2 + 1 + raw.indexOf('<'), 'Dấu < nằm trong giá trị thuộc tính "' + an + '"', 'Viết &lt; thay cho dấu <.', { label: 'Đổi < thành &lt;', ops: [{ s: k2 + 1 + raw.indexOf('<'), e: k2 + 2 + raw.indexOf('<'), r: '&lt;', key: 'lta' + k2 }] });
+          { const re = /&/g; let m; while ((m = re.exec(raw))) { ENT.lastIndex = m.index; if (!ENT.test(raw)) E('amp', k2 + 1 + m.index, 'Dấu & chưa đúng trong giá trị "' + an + '"', 'Viết &amp; thay cho dấu &.', { label: 'Đổi & thành &amp;', ops: [{ s: k2 + 1 + m.index, e: k2 + 2 + m.index, r: '&amp;', key: 'amp' + (k2 + 1 + m.index) }] }); } }
+          attrs.push({ n: an, raw, v: dec(raw), s: k2 + 1, e: end, q });
+          j = end + 1; continue;
+        }
+        /* không có dấu nháy */
+        let e2 = k2; while (e2 < L && !isWs(src.charCodeAt(e2)) && src[e2] !== '>' && src[e2] !== '<') e2++;
+        let sc2 = false; if (src[e2 - 1] === '/' && src[e2] === '>') { e2--; sc2 = true; }
+        if (e2 === k2) { E('attrnov', aStart, 'Thuộc tính "' + an + '" không có giá trị sau dấu =', 'Viết dạng ' + an + '="giá trị".'); attrs.push({ n: an, raw: '', v: '', s: -1, e: -1, q: '"' }); j = k2; continue; }
+        const raw = src.slice(k2, e2);
+        E('unq', k2, 'Giá trị thuộc tính "' + an + '" chưa có dấu nháy: ' + raw.slice(0, 24), 'Giá trị phải nằm trong dấu nháy: ' + an + '="' + raw.slice(0, 16) + '".', { label: 'Thêm dấu nháy quanh ' + raw.slice(0, 16), ops: [{ s: k2, e: k2, r: '"', key: 'q1_' + k2 }, { s: e2, e: e2, r: '"', key: 'q2_' + k2 }] });
+        attrs.push({ n: an, raw, v: dec(raw), s: k2, e: e2, q: '' });
+        j = e2; if (sc2) { sc = true; j += 2; closed = true; break; } continue;
+      }
+      if (fatal) break;
+      if (!closed) { E('tagend', i, 'Thẻ <' + name + '> quá dài hoặc không kết thúc', 'Kiểm tra lại thẻ này.'); fatal = true; break; }
+      openNode(name, i, j, attrs, sc);
+      i = j;
+    }
+    if (!fatal) {
+      for (let q = st.length - 1; q >= 0; q--) {
+        const nd = nodes[st[q]];
+        const tail = st.slice().reverse().map(id => '</' + nodes[id].n + '>').join('\n');
+        E('unclosed', nd.ts, 'Thẻ <' + nd.n + '> (dòng ' + lnTxt(nd.ts) + ') chưa được đóng', 'Cuối file hết mà thẻ này vẫn chưa đóng.', { label: 'Thêm thẻ đóng ở cuối file', ops: [{ s: L, e: L, r: (src.endsWith('\n') ? '' : '\n') + tail + '\n', key: 'eof-close' }] });
+        nd.es = nd.ee = nd.ce = L;
+      }
+      if (!nodes.length) E('noroot', 0, /\S/.test(src) ? 'Không thấy thẻ XML nào trong file' : 'File trống', 'Một file XML cần ít nhất một thẻ, ví dụ <ten>giá trị</ten>.');
+    }
+    return { src, nodes, errs, bom, ln, fatal, root: nodes.length ? 0 : -1, bad: errs.filter(e => e.lvl === 'err').length };
+  }
+
+  /* dịch vị trí sau khi một đoạn [s,e) bị thay bằng chữ dài rlen */
+  function shift(P, s, e, r) {
+    const d = r.length - (e - s);
+    P.src = P.src.slice(0, s) + r + P.src.slice(e);
+    if (!d) return;
+    const f = x => x >= e ? x + d : x;
+    for (const n of P.nodes) {
+      n.ts = f(n.ts); n.te = f(n.te); n.cs = f(n.cs); n.ce = f(n.ce); n.es = f(n.es); n.ee = f(n.ee);
+      for (const a of n.a) if (a.s >= 0) { a.s = f(a.s); a.e = f(a.e); }
+    }
+    if (P.rows) for (const r of P.rows) { r.ns = f(r.ns); r.ne = f(r.ne); r.ls = f(r.ls); r.le = f(r.le); for (const t of r.toks) { t.s = f(t.s); t.e = f(t.e); } }
+  }
+
+  /* file kiểu "tên  giá trị  # ghi chú" (ví dụ visualsettings.dat) */
+  function parseDat(src) {
+    src = String(src); const rows = [], ln = lineIndex(src); let pos = 0, id = 0;
+    while (pos <= src.length) {
+      let le = src.indexOf('\n', pos); if (le < 0) le = src.length;
+      let end = le; while (end > pos && src[end - 1] === '\r') end--;
+      const line = src.slice(pos, end), t = /^(\s*)([^\s#][^\s]*)(.*)$/.exec(line);
+      if (t && !/^\s*(#|\/\/|;)/.test(line)) {
+        const ns = pos + t[1].length, ne = ns + t[2].length; let rest = t[3], base = ne, cm = rest.search(/\s#|\s\/\/|\s;/);
+        let ci = cm; if (/^\s*[=:]\s*/.test(rest)) { const m = /^\s*[=:]\s*/.exec(rest); base += m[0].length; rest = rest.slice(m[0].length); ci = rest.search(/\s#|\s\/\/|\s;/); }
+        const body = ci >= 0 ? rest.slice(0, ci) : rest, toks = []; const re = /\S+/g; let m;
+        while ((m = re.exec(body))) toks.push({ s: base + m.index, e: base + m.index + m[0].length, v: m[0] });
+        if (toks.length) rows.push({ id: id++, n: t[2], ns, ne, ls: pos, le: end, toks, cm: ci >= 0 ? base + ci : -1 });
+      }
+      if (le >= src.length) break; pos = le + 1;
+    }
+    return { src, rows, nodes: [], errs: [], bom: false, ln, fatal: false, root: -1, bad: 0, kind: 'dat' };
+  }
+
+  G.XmlLite = { parse, parseDat, dec, encText, encAttr, applyOps, shift, lineIndex };
+})(window);
+
+;(window.__mods=window.__mods||{}).xmlparse=1;
+</script><script>window.__curMod='xml';
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const hx = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const te = new TextEncoder(), tdU = new TextDecoder('utf-8'), tdL = new TextDecoder('latin1');
+  const kbs = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : n >= 1024 ? Math.round(n / 1024) + ' KB' : n + ' B';
+  const wait = () => new Promise(r => setTimeout(r, 0));
+  const base = p => String(p).replace(/\\/g, '/').split('/').pop();
+  const fname = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'mod';
+  const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 64) || 'mod';
+  async function saveFile(nm, bytes, el) {
+    const ext = nm.slice(nm.lastIndexOf('.')), plain = /^\.txt$/i.test(ext);
+    const strips = /webkit/.test(String(saveOut));   /* bản IPA bỏ một đuôi .txt cuối tên; bản web giữ nguyên */
+    try {
+      const r = await saveOut(plain && !strips ? nm : nm + '.txt', new Blob([bytes]));
+      el.textContent = r == 'ok' ? (plain ? 'Đã lưu ' + nm + '.' : 'Đã lưu. Vào Tệp, đổi tên file và xóa đuôi .txt cuối cùng để còn ' + ext + '.') : r == 'ipa' ? 'Chọn Lưu vào Tệp trong bảng vừa hiện.' : r == 'dl' ? 'Đã tạo ' + nm : r;
+    } catch (x) { el.textContent = typeof x == 'string' ? x : 'Không lưu được file.'; }
+  }
+  /* =====================================================  SỬA XML DỄ HIỂU  ===================================================== */
+  const XL = window.XmlLite;
+  if (!XL) throw new Error('xmlparse missing');
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const btn = (c, x, fn, aria) => { const b = el('button', c, x); b.type = 'button'; if (fn) b.onclick = fn; if (aria) b.setAttribute('aria-label', aria); return b; };
+  const nz = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  const DK_TXT = "light_dir_col|Màu nắng (ánh sáng chính)|Màu ánh sáng chiếu xuống cảnh từ mặt trời hoặc mặt trăng.\nlight_dir_mult|Độ mạnh của nắng|Cao hơn thì cảnh sáng và bóng gắt hơn, thấp hơn thì dịu hơn.\nlight_directional_amb_col|Màu ánh sáng nền từ trời|Màu ánh sáng tỏa đều khắp cảnh.\nlight_directional_amb_intensity|Độ sáng ánh sáng nền|Tăng để vùng bóng râm bớt tối.\nlight_natural_amb_up_col|Màu ánh sáng môi trường (từ trên)|Màu ánh sáng chiếu xuống từ bầu trời.\nlight_natural_amb_up_intensity|Độ sáng môi trường (từ trên)|Tăng để mọi thứ sáng hơn, ít tương phản.\nlight_natural_amb_down_col|Màu ánh sáng môi trường (từ dưới)|Màu ánh sáng phản xạ từ mặt đất.\nlight_natural_amb_down_intensity|Độ sáng môi trường (từ dưới)|Tăng để phần dưới vật thể sáng hơn.\nlight_ray_mult|Độ mạnh tia nắng|Tia sáng xuyên qua mây và cây. Giảm để bớt chói.\nlight_ray_col|Màu tia nắng|\nsky_zenith_col|Màu đỉnh trời|Màu phần trời ngay trên đầu.\nsky_zenith_col_inten|Độ sáng đỉnh trời|\nsky_zenith_transition_col|Màu giữa trời|Màu chuyển từ đỉnh trời xuống chân trời.\nsky_azimuth_east_col|Màu chân trời phía đông|\nsky_azimuth_west_col|Màu chân trời phía tây|Phía mặt trời lặn nên thường là màu hoàng hôn.\nsky_azimuth_transition_col|Màu chân trời chuyển tiếp|\nsky_hdr|Độ sáng tổng của bầu trời|Tăng thì trời sáng chói hơn.\nsky_sun_col|Màu mặt trời|\nsky_sun_disc_col|Màu đĩa mặt trời|\nsky_sun_disc_size|Kích thước mặt trời|\nsky_sun_miescatter|Quầng sáng quanh mặt trời|Giảm để bớt chói khi nhìn về phía mặt trời.\nsky_sun_miephase|Hình dạng quầng sáng|\nsky_sun_mie_intensity_mult|Độ mạnh quầng sáng|\nsky_sun_influence_radius|Bán kính ảnh hưởng của quầng|\nsky_sun_scatter_inten|Tán xạ ánh sáng mặt trời|Giảm để trời bớt trắng xóa quanh mặt trời.\nsky_moon_col|Màu mặt trăng|\nsky_moon_disc_size|Kích thước mặt trăng|\nsky_stars_iten|Độ sáng của sao|Tăng để đêm có nhiều sao rõ hơn.\nsky_cloud_overall_strength|Độ đậm của mây|Cao thì mây đậm và rõ hơn, thấp thì mây mờ.\nsky_cloud_density_mult|Độ dày của mây|Cao thì mây dày, phủ nhiều hơn.\nsky_cloud_mid_col|Màu thân mây|\nsky_cloud_base_col|Màu đáy mây|\nsky_cloud_shadow_col|Màu phần tối của mây|\nsky_cloud_edge_strength|Độ nét viền mây|\nsky_small_cloud_density_mult|Mây nhỏ (đốm mây)|Giảm để bớt những đốm mây nhỏ lấm tấm.\nsky_small_cloud_col|Màu mây nhỏ|\ncloud_shadow_density|Độ đậm bóng mây trên mặt đất|\ncloud_shadow_opacity|Độ rõ bóng mây trên mặt đất|\ndir_shadow_distance_multiplier|Khoảng cách thấy bóng đổ|Tăng để bóng xuất hiện xa hơn (có thể nặng máy).\ndir_shadow_softness|Độ mềm của bóng|\nfog_density|Độ dày sương|Cao thì sương dày, cảnh ở xa bị mờ.\nfog_start|Sương bắt đầu từ khoảng cách|\nfog_col|Màu sương|\nfog_near_col|Màu sương ở gần|\nfog_haze_col|Màu sương mờ ở xa|\nfog_haze_density|Độ dày sương mờ ở xa|Giảm để cảnh ở xa rõ hơn.\nfog_falloff|Sương loãng dần theo độ cao|\nfog_base_height|Độ cao nền của sương|\nfogray_intensity|Độ mạnh tia sáng trong sương|\nfogray_density|Độ dày tia sáng trong sương|\npostfx_exposure|Phơi sáng|Cao thì cả khung hình sáng hơn.\npostfx_intensity_bloom|Độ lóa sáng (bloom)|Giảm để bớt quầng sáng quanh đèn và nắng.\npostfx_bright_pass_thresh|Ngưỡng bắt đầu lóa|Thấp thì lóa xuất hiện nhiều hơn.\npostfx_desaturation|Giảm màu|Cao thì màu nhạt dần về đen trắng.\npostfx_vignetting_intensity|Viền tối ở góc màn hình|\npostfx_vignetting_radius|Kích thước vùng viền tối|\npostfx_correct_col|Lọc màu vùng sáng|\npostfx_shift_col|Lọc màu vùng tối|\npostfx_noise|Hạt nhiễu (grain)|\nnatural_ambient_multiplier|Độ sáng môi trường (nhân)|\nartificial_int_ambient_multiplier|Độ sáng đèn trong nhà (nhân)|\nwater_reflection|Phản chiếu trên mặt nước|\nwater_foam_intensity_mult|Độ mạnh bọt nước|\nwind_speed_mult|Tốc độ gió|\nlod_mult|Độ chi tiết của vật ở xa|Cao thì vật xa rõ hơn nhưng nặng máy.\nshadow_distance_mult|Khoảng cách của bóng|\nsprite_brightness|Độ sáng đèn và hào quang|\nLensflare_visibility|Độ hiện của lóa ống kính|\nssao_inten|Độ đậm bóng ở góc khuất|\nfar_clip|Tầm nhìn xa tối đa|\npuddles.scale|Kích thước vũng nước|\npuddles.range|Tầm hiện vũng nước|\npuddles.depth|Độ sâu vũng nước|\npuddles.strength|Độ đậm vũng nước|Cao thì mặt đường ướt và bóng hơn.\npuddles.animspeed|Tốc độ chuyển động mặt nước|\npuddles.ripples.dropfactor|Mật độ gợn nước khi mưa|Cao thì nhiều giọt mưa tạo gợn hơn.\npuddles.ripples.ripplestrength|Độ rõ của gợn nước|\npuddles.ripples.speed|Tốc độ lan của gợn|\npuddles.ripples.minsize|Kích thước gợn nhỏ nhất|\npuddles.ripples.maxsize|Kích thước gợn lớn nhất|\npuddles.ripples.windstrength|Gió tác động lên gợn nước|\nrain.NumberParticles|Số hạt mưa|Cao thì mưa dày hơn, nặng máy hơn.\nTonemapping.bright.filmic.exposure|Phơi sáng (cảnh sáng)|\nTonemapping.dark.filmic.exposure|Phơi sáng (cảnh tối)|";
+  const EXTRA = `HBAORelativeStrength|Độ đậm bóng ở góc khuất (HBAO)|Cao thì các góc khuất tối hơn.
+CPRelativeStrength|Độ đậm bóng nơi vật chạm nhau|
+HBAORadius0|Bán kính bóng góc khuất (gần)|
+HBAORadius1|Bán kính bóng góc khuất (xa)|
+HBAOBlendDistance|Khoảng cách pha trộn bóng|
+CPRadius|Bán kính bóng nơi vật chạm nhau|
+MaxPixels|Số điểm ảnh tối đa|
+CutoffPixels|Số điểm ảnh tối thiểu|
+FoliageStrength|Độ đậm bóng trên cây cỏ|
+HBAOFalloffExponent|Độ tắt dần của bóng|
+CPStrengthClose|Độ đậm bóng ở gần|
+CPBlendDistanceMin|Khoảng cách pha trộn nhỏ nhất|
+CPBlendDistanceMax|Khoảng cách pha trộn lớn nhất|
+WaterColor|Màu nước|Dạng AARRGGBB: màu kèm độ trong.
+RippleScale|Cỡ gợn sóng|
+OceanFoamScale|Cỡ bọt biển|
+SpecularFalloff|Độ tắt dần của ánh phản chiếu|
+FogPierceIntensity|Độ xuyên sương|
+RefractionBlend|Độ khúc xạ|
+RefractionExponent|Mức khúc xạ (mũ)|
+WaterCycleDepth|Độ sâu đổi màu nước theo giờ|
+WaterCycleFade|Độ mờ dần của màu theo giờ|
+WaterLightningDepth|Độ sâu sét chiếu xuống nước|
+WaterLightningFade|Độ mờ dần của sét dưới nước|
+DeepWaterModDepth|Độ sâu bắt đầu nước sâu|
+DeepWaterModFade|Độ mờ dần của nước sâu|
+GodRaysLerpStart|Tia sáng dưới nước (bắt đầu)|
+GodRaysLerpEnd|Tia sáng dưới nước (kết thúc)|
+DisturbFoamScale|Cỡ bọt khi nước bị khuấy|
+FogMin|Giới hạn sương nhỏ nhất|
+FogMax|Giới hạn sương lớn nhất|
+lightningOccurranceChance|Tần suất sét đánh|Thay đổi mức hay có sét.
+lightningShakeIntensity|Độ rung màn hình khi sét|
+BurstIntensityMin|Độ sáng chớp nhỏ nhất|
+BurstIntensityMax|Độ sáng chớp lớn nhất|
+BurstDurationMin|Thời gian chớp ngắn nhất (giây)|
+BurstDurationMax|Thời gian chớp dài nhất (giây)|
+BurstSeqCount|Số lần chớp liên tiếp|
+sun_roll|Góc nghiêng đường đi mặt trời|
+sun_yaw|Hướng đường đi mặt trời|
+moon_roll|Góc nghiêng đường đi mặt trăng|
+moon_wobble_freq|Tần số lắc của mặt trăng|
+moon_wobble_amp|Biên độ lắc của mặt trăng|
+moon_wobble_offset|Độ lệch lắc của mặt trăng|
+hour|Giờ|
+duration|Thời lượng|
+uw_tc_mod|Bộ lọc màu dưới nước|
+windInfluence|Mức gió ảnh hưởng|
+gravity|Trọng lực của hạt|
+fDistFromLight|Khoảng cách tới nguồn sáng|
+fSize|Kích thước|
+fIntensityScale|Độ mạnh|
+fIntensityFade|Độ mờ dần|
+fScrollSpeed|Tốc độ trôi|
+color|Màu|
+fMass|Khối lượng xe (kg)|Xe nặng thì khó tăng tốc và khó lật.
+fInitialDragCoeff|Lực cản gió|Cao thì xe chậm lại nhanh khi thả ga.
+fPercentSubmerged|Phần thân xe chìm trong nước|
+fDriveBiasFront|Phân bổ dẫn động trước/sau|0 là dẫn động cầu sau, 1 là cầu trước.
+nInitialDriveGears|Số cấp số|
+fInitialDriveForce|Lực kéo (tăng tốc)|Cao thì xe tăng tốc mạnh hơn.
+fDriveInertia|Quán tính động cơ|
+fClutchChangeRateScaleUpShift|Tốc độ ly hợp khi lên số|
+fClutchChangeRateScaleDownShift|Tốc độ ly hợp khi xuống số|
+fInitialDriveMaxFlatVel|Tốc độ tối đa lý thuyết|
+fBrakeForce|Lực phanh|
+fBrakeBiasFront|Phân bổ phanh trước/sau|
+fHandBrakeForce|Lực phanh tay|
+fSteeringLock|Góc đánh lái tối đa (độ)|
+fTractionCurveMax|Độ bám đường tối đa|
+fTractionCurveMin|Độ bám đường tối thiểu|
+fTractionCurveLateral|Độ bám khi trượt ngang|
+fTractionSpringDeltaMax|Độ trượt tối đa trước khi mất bám|
+fLowSpeedTractionLossMult|Mất bám khi chạy chậm|
+fCamberStiffnesss|Độ cứng góc nghiêng bánh|
+fTractionBiasFront|Phân bổ độ bám trước/sau|
+fTractionLossMult|Hệ số mất bám|
+fSuspensionForce|Độ cứng giảm xóc|
+fSuspensionCompDamp|Giảm chấn khi nén|
+fSuspensionReboundDamp|Giảm chấn khi bật lại|
+fSuspensionUpperLimit|Hành trình giảm xóc (lên)|
+fSuspensionLowerLimit|Hành trình giảm xóc (xuống)|
+fSuspensionRaise|Độ nâng gầm xe|
+fSuspensionBiasFront|Phân bổ giảm xóc trước/sau|
+fAntiRollBarForce|Lực thanh chống lật|
+fAntiRollBarBiasFront|Phân bổ thanh chống lật|
+fRollCentreHeightFront|Độ cao tâm lật (trước)|
+fRollCentreHeightRear|Độ cao tâm lật (sau)|
+fCollisionDamageMult|Hư hại khi va chạm (nhân)|
+fWeaponDamageMult|Hư hại do đạn (nhân)|
+fDeformationDamageMult|Mức móp méo (nhân)|
+fEngineDamageMult|Hư hại động cơ (nhân)|
+fPetrolTankVolume|Dung tích bình xăng|
+fOilVolume|Lượng dầu|
+nMonetaryValue|Giá xe|
+vecCentreOfMassOffset|Vị trí trọng tâm|
+vecInertiaMultiplier|Hệ số quán tính|
+handlingName|Tên bộ thông số lái|
+modelName|Tên model|
+gameName|Tên hiển thị trong game|
+vehicleMakeName|Hãng xe|
+dirtLevelMin|Mức bụi bẩn nhỏ nhất|
+dirtLevelMax|Mức bụi bẩn lớn nhất|
+defaultBodyHealth|Độ bền thân xe|
+steerWheelMult|Tỉ lệ vô lăng|
+HDTextureDist|Khoảng cách dùng texture chi tiết|`;
+  const GL = 'col=màu;color=màu;colour=màu;mult=hệ số nhân;multiplier=hệ số nhân;intensity=độ mạnh;inten=độ mạnh;strength=độ mạnh;scale=tỉ lệ;size=kích thước;speed=tốc độ;density=độ dày;distance=khoảng cách;dist=khoảng cách;radius=bán kính;height=độ cao;width=chiều rộng;length=chiều dài;offset=độ lệch;min=nhỏ nhất;max=lớn nhất;start=bắt đầu;end=kết thúc;fog=sương mù;sky=bầu trời;cloud=mây;clouds=mây;sun=mặt trời;moon=mặt trăng;star=sao;stars=sao;light=ánh sáng;lights=đèn;shadow=bóng đổ;shadows=bóng đổ;water=nước;rain=mưa;wind=gió;wet=ướt;reflection=phản chiếu;bloom=lóa sáng;exposure=phơi sáng;ambient=ánh sáng nền;amb=ánh sáng nền;dir=hướng;directional=chiếu theo hướng;blur=nhòe;noise=nhiễu;fade=mờ dần;opacity=độ đục;alpha=độ trong;time=thời gian;duration=thời lượng;hour=giờ;damage=hư hại;drive=truyền động;brake=phanh;steering=lái;suspension=giảm xóc;traction=độ bám;mass=khối lượng;force=lực;damp=giảm chấn;speed=tốc độ;rotation=xoay;rotate=xoay;position=vị trí;pos=vị trí;enable=bật;enabled=bật;disable=tắt;use=dùng;falloff=giảm dần;range=tầm;radius=bán kính;angle=góc;fov=góc nhìn;near=gần;far=xa;lod=mức chi tiết;texture=hình dán;model=mô hình;name=tên;type=loại;value=giá trị;gravity=trọng lực;life=tuổi thọ;spawn=sinh ra;emitter=nguồn phát;particle=hạt;particles=hạt;wave=sóng;ripple=gợn sóng;foam=bọt;specular=ánh bóng;diffuse=màu nền;bright=sáng;dark=tối;day=ban ngày;night=ban đêm;horizon=chân trời;zenith=đỉnh trời;east=đông;west=tây;haze=sương mờ;lens=ống kính;flare=lóa;sat=độ bão hòa;saturation=độ bão hòa;contrast=tương phản;gamma=gamma;tint=pha màu;filter=bộ lọc;glow=phát sáng;hdr=HDR;puddles=vũng nước;puddle=vũng nước;snow=tuyết;thunder=sấm;lightning=sét;overall=tổng thể;global=toàn cục;base=nền;top=trên;bottom=dưới;left=trái;right=phải;front=trước;rear=sau;back=sau;count=số lượng;num=số lượng;chance=xác suất;ratio=tỉ lệ;percent=phần trăm;threshold=ngưỡng;limit=giới hạn;mod=điều chỉnh;weight=trọng số;bias=độ lệch;curve=đường cong;strength=độ mạnh;lerp=chuyển dần;blend=pha trộn;depth=độ sâu;fall=rơi;rise=nâng;raise=nâng;lower=hạ;upper=trên';
+  const DM = new Map(), GM = new Map();
+  for (const l of (DK_TXT + '\n' + EXTRA).split('\n')) { const a = l.split('|'); if (a.length > 1 && a[0].trim()) DM.set(a[0].trim().toLowerCase(), [a[1].trim(), (a[2] || '').trim()]); }
+  for (const p of GL.split(';')) { const a = p.split('='); if (a.length === 2) GM.set(a[0], a[1]); }
+  const WN = { w_clear: 'Trời quang', w_extrasunny: 'Nắng đẹp', w_clouds: 'Ít mây', w_clearing: 'Tạnh mưa', w_smog: 'Mù khói', w_foggy: 'Sương mù', w_overcast: 'U ám', w_rain: 'Mưa', w_thunder: 'Giông sét', w_neutral: 'Trung tính', w_snow: 'Tuyết', w_snowlight: 'Tuyết nhẹ', w_blizzard: 'Bão tuyết', w_xmas: 'Giáng sinh', w_halloween: 'Halloween' };
+  const PURPOSE = { HBAO_Parameters: 'Bóng ở góc khuất (HBAO)', MainWaterTune: 'Cài đặt nước', VfxLightningSettings: 'Hiệu ứng sét', time_data: 'Thời gian, mặt trời và mặt trăng', CloudHatManager: 'Các lớp mây', CloudSettingsMap: 'Mây theo thời tiết', timecycle_keyframe_data: 'Màu và ánh sáng theo giờ cho một thời tiết', timecycle_modifier_data: 'Các bộ chỉnh màu (modifier)', CLensFlareSettings: 'Lóa ống kính', CContentsOfWeatherXmlFile: 'Thời tiết và hạt mưa tuyết', CHandlingDataMgr: 'Thông số lái xe (handling.meta)', CVehicleModelInfo__InitDataList: 'Danh sách xe (vehicles.meta)', rage__ptxgpuDropEmitterSettings: 'Nguồn phát hạt mưa', rage__ptxgpuDropRenderSettings: 'Cách vẽ hạt mưa' };
+  const FNAME = { 'visualsettings.dat': 'Cài đặt hình ảnh (mưa, vũng nước, đèn, phơi sáng...)', 'cloudkeyframes.xml': 'Mây theo thời tiết', 'clouds.xml': 'Các lớp mây', 'weather.xml': 'Thời tiết', 'watertune.xml': 'Cài đặt nước', 'hbaosettings.xml': 'Bóng ở góc khuất (HBAO)', 'time.xml': 'Thời gian trong game', 'handling.meta': 'Thông số lái xe', 'vehicles.meta': 'Danh sách xe' };
+  const HRS = [0, 5, 6, 7, 8, 9, 13, 17, 18, 19, 20, 21, 22];
+  const IDENT = /^(name|id|hash|type|content|version|xmlns.*|key|index|regions|count)$/i;
+  const NAMEKEYS = ['name', 'modelname', 'gamename', 'handlingname', 'kitname', 'id', 'hash', 'filename', 'txdname'];
+  const CH = { r: 'đỏ', g: 'lục', b: 'lam', a: 'độ đậm' };
+  const LIM = 90;   /* số dòng hiện một lần trong một nhóm */
+
+  function human(nm) {
+    let s = String(nm).replace(/^(vec|str|sz|f|n|b|v|s|i|u|m|p)(?=[A-Z0-9])/, '');
+    s = s.replace(/[_.]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/([A-Za-z])(\d)/g, '$1 $2').replace(/\s+/g, ' ').trim();
+    return s ? s[0].toUpperCase() + s.slice(1) : String(nm);
+  }
+  const lookup = nm => {
+    const k = String(nm).toLowerCase();
+    let d = DM.get(k); if (d) return { n: d[0], h: d[1], known: true };
+    const m = /^(.*)_([rgba])$/.exec(k);
+    if (m && DM.has(m[1])) { d = DM.get(m[1]); return { n: d[0] + ' (' + CH[m[2]] + ')', h: d[1], known: true }; }
+    return null;
+  };
+  function gloss(nm) {
+    const ws = String(nm).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/[_.]+/g, ' ').toLowerCase().split(/\s+/), out = [], seen = new Set();
+    for (const w of ws) { const g = GM.get(w); if (g && !seen.has(w)) { seen.add(w); out.push(w + ' = ' + g); } }
+    return out.slice(0, 4).join(' · ');
+  }
+  const lab = nm => { const k = lookup(nm); if (k) return k; return { n: human(nm), h: '', known: false, g: gloss(nm) }; };
+  const NUM = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+  const isNum = s => NUM.test(String(s).trim());
+  const decOf = s => { const m = /\.(\d+)/.exec(String(s)); return m ? Math.min(6, m[1].length) : 0; };
+  const niceUp = x => { if (!(x > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(x))), r = x / p; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10) * p; };
+  const imode = v => /^\s*-/.test(String(v)) ? 'text' : 'decimal';   /* bàn phím số của iPhone không có dấu trừ */
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const f2 = (v, d) => { const n = +v; if (!isFinite(n)) return String(v); let s = n.toFixed(d); if (/^-0(\.0*)?$/.test(s)) s = s.slice(1); return s; };
+
+  /* ---------- đọc và ghi file chữ ---------- */
+  function decodeBytes(u) {
+    if (u.length >= 2 && u[0] === 0xFF && u[1] === 0xFE) return { text: new TextDecoder('utf-16le', { ignoreBOM: true }).decode(u), enc: 'utf-16le' };
+    if (u.length >= 2 && u[0] === 0xFE && u[1] === 0xFF) return { text: new TextDecoder('utf-16be', { ignoreBOM: true }).decode(u), enc: 'utf-16be' };
+    try { return { text: new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(u), enc: 'utf-8' }; }
+    catch (e) { return { text: new TextDecoder('windows-1252').decode(u), enc: 'latin1' }; }
+  }
+  function encodeText(t, enc) {
+    if (enc === 'utf-16le' || enc === 'utf-16be') { const u = new Uint8Array(t.length * 2), dv = new DataView(u.buffer); for (let i = 0; i < t.length; i++) dv.setUint16(i * 2, t.charCodeAt(i), enc === 'utf-16le'); return u; }
+    if (enc === 'latin1') { const u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); u[i] = c < 256 ? c : 63; } return u; }
+    return te.encode(t);
+  }
+
+  /* ---------- trạng thái ---------- */
+  const XS = { has: false, src: '', orig: '', name: '', size: 0, kind: 'xml', P: null, P0: null, same: true, enc: 'utf-8', from: 'file', rpf: null, rpfName: '', rpfPath: '', list: null, rpfAll: null, rpfEd: new Map(), ops: [], redo: [], mode: 'form', q: '', chip: 'all', open: new Set(), more: new Map(), cache: null, flat: null, batch: null, warned: 0, sample: false, errOpen: false };
+  const xmD = m => { const e = $('#xmD'); if (e) e.textContent = m || ''; };
+  const xmE = m => { const e = $('#xmE'); if (e) { e.textContent = m || ''; e.hidden = !m; } };
+  const parseNow = (src, kind) => kind === 'dat' ? XL.parseDat(src) : kind === 'raw' ? { src, nodes: [], rows: [], errs: [], bad: 0, bom: false, kind: 'raw', ln: XL.parse('').ln, fatal: false, root: -1 } : Object.assign(XL.parse(src), { kind: 'xml' });
+  function sameStruct(a, b) {
+    if (!a || !b || a.kind !== b.kind) return false;
+    if (a.kind === 'dat') { if (a.rows.length !== b.rows.length) return false; for (let i = 0; i < a.rows.length; i++) if (a.rows[i].n !== b.rows[i].n || a.rows[i].toks.length !== b.rows[i].toks.length) return false; return true; }
+    if (a.nodes.length !== b.nodes.length) return false;
+    for (let i = 0; i < a.nodes.length; i++) { const x = a.nodes[i], y = b.nodes[i]; if (x.n !== y.n || x.p !== y.p || x.a.length !== y.a.length || x.k.length !== y.k.length || x.sc !== y.sc) return false; for (let j = 0; j < x.a.length; j++) if (x.a[j].n !== y.a[j].n || (x.a[j].s < 0) !== (y.a[j].s < 0)) return false; }
+    return true;
+  }
+  const ensureP0 = () => { if (!XS.P0) { XS.P0 = parseNow(XS.orig, XS.kind); XS.same = sameStruct(XS.P, XS.P0); } return XS.P0; };
+  const dirty = () => XS.src !== XS.orig;
+
+  /* sửa chữ theo đoạn [s,e): vị trí các giá trị khác được dịch theo, không cần đọc lại cả file */
+  function splice(s, e, r, key, rec) {
+    const P = XS.P, del = XS.src.slice(s, e);
+    if (del === r) return false;
+    XL.shift(P, s, e, r); XS.src = P.src; XS.cache = null; XS.flat = null;
+    if (rec !== false) {
+      const op = { s, del, ins: r, key: key || '', t: Date.now() };
+      if (XS.batch) XS.batch.push(op);
+      else {
+        const last = XS.ops[XS.ops.length - 1];
+        if (key && last && !last.b && last.key === key && last.s === s && op.t - last.t < 1400) { last.ins = r; last.t = op.t; }
+        else XS.ops.push(op);
+        XS.redo.length = 0;
+      }
+    }
+    return true;
+  }
+  function batch(fn) {
+    XS.batch = []; try { fn(); } finally { const b = XS.batch; XS.batch = null; if (b.length) { XS.ops.push({ b, t: Date.now() }); XS.redo.length = 0; } }
+  }
+  function reparse() {
+    XS.P = parseNow(XS.src, XS.kind); XS.cache = null; XS.flat = null;
+    XS.same = XS.P0 ? sameStruct(XS.P, XS.P0) : true;
+  }
+  function revert(e) {
+    if (e.b) { for (let i = e.b.length - 1; i >= 0; i--) revert(e.b[i]); return; }
+    if (e.struct) { XS.src = XS.src.slice(0, e.s) + e.del + XS.src.slice(e.s + e.ins.length); reparse(); }
+    else splice(e.s, e.s + e.ins.length, e.del, '', false);
+  }
+  function redoOp(e) {
+    if (e.b) { for (const x of e.b) redoOp(x); return; }
+    if (e.struct) { XS.src = XS.src.slice(0, e.s) + e.ins + XS.src.slice(e.s + e.del.length); reparse(); }
+    else splice(e.s, e.s + e.del.length, e.ins, '', false);
+  }
+  function undo() { const e = XS.ops.pop(); if (!e) return; revert(e); XS.redo.push(e); afterHistory(); }
+  function redo() { const e = XS.redo.pop(); if (!e) return; redoOp(e); XS.ops.push(e); afterHistory(); }
+  function rawEdit(text) {
+    const a = XS.src; if (a === text) return;
+    let p = 0; const n = Math.min(a.length, text.length); while (p < n && a.charCodeAt(p) === text.charCodeAt(p)) p++;
+    let q = 0; while (q < n - p && a.charCodeAt(a.length - 1 - q) === text.charCodeAt(text.length - 1 - q)) q++;
+    XS.ops.push({ s: p, del: a.slice(p, a.length - q), ins: text.slice(p, text.length - q), struct: true, t: Date.now() }); XS.redo.length = 0;
+    XS.src = text; reparse();
+  }
+  function resetAll() { if (!dirty()) return; XS.ops.length = 0; XS.redo.length = 0; XS.src = XS.orig; reparse(); XS.warned = 0; afterHistory(); }
+
+  /* ---------- vị trí một giá trị trong file ---------- */
+  const spanOf = (P, loc) => {
+    if (loc.t === 'attr') { const n = P.nodes && P.nodes[loc.n], a = n && n.a[loc.i]; return a && a.s >= 0 ? { s: a.s, e: a.e, q: a.q || '"', dec: true } : null; }
+    if (loc.t === 'text') { const n = P.nodes && P.nodes[loc.n]; return n ? { s: n.cs, e: n.ce, dec: true, text: true } : null; }
+    if (loc.t === 'tok') {
+      const n = P.nodes && P.nodes[loc.n]; if (!n) return null;
+      const raw = P.src.slice(n.cs, n.ce), re = /\S+/g; let m, k = 0;
+      while ((m = re.exec(raw))) { if (k++ === loc.i) return { s: n.cs + m.index, e: n.cs + m.index + m[0].length, dec: true, tok: true }; }
+      return null;
+    }
+    if (loc.t === 'dat') { const t = P.rows && P.rows[loc.r] && P.rows[loc.r].toks[loc.i]; return t ? { s: t.s, e: t.e, dec: false, tok: true } : null; }
+    return null;
+  };
+  const readIn = (P, loc) => { const sp = P && spanOf(P, loc); if (!sp) return null; const raw = P.src.slice(sp.s, sp.e); const v = sp.dec ? XL.dec(raw) : raw; return sp.text ? v.trim() : v; };
+  const readLoc = loc => readIn(XS.P, loc);
+  const fillBack = (inp, loc) => { const v = readLoc(loc); if (v != null) inp.value = v; inp.classList.remove('bad'); };
+  const origLoc = loc => { if (!XS.same) return null; ensureP0(); if (!XS.same) return null; return readIn(XS.P0, loc); };
+  function writeLoc(loc, val, key) {
+    const sp = spanOf(XS.P, loc); if (!sp) return false;
+    let enc;
+    if (loc.t === 'attr') enc = XL.encAttr(val, sp.q);
+    else if (loc.t === 'text') { const raw = XS.src.slice(sp.s, sp.e), lead = /^\s*/.exec(raw)[0], trail = raw.trim() ? /\s*$/.exec(raw)[0] : ''; enc = lead + XL.encText(String(val).trim()) + trail; }
+    else if (loc.t === 'tok') enc = XL.encText(val).replace(/\s+/g, '');
+    else enc = String(val).replace(/\s+/g, '');
+    return splice(sp.s, sp.e, enc, key || (loc.t + loc.n + ':' + (loc.i == null ? '' : loc.i) + (loc.r == null ? '' : ':' + loc.r)));
+  }
+
+  /* ---------- phân loại giá trị ---------- */
+  const HEX = /^(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|0x[0-9a-fA-F]{8}|0x[0-9a-fA-F]{6})$/;
+  function classify(v, name) {
+    const s = String(v).trim();
+    if (/^(true|false)$/i.test(s)) return 'bool';
+    if (isNum(s)) return 'num';
+    if (HEX.test(s) && (s[0] === '#' || /col|colou?r|tint|rgb/i.test(name || ''))) return 'hex';
+    const t = s.split(/\s+/); if (t.length >= 2 && t.every(isNum)) return 'list';
+    return 'txt';
+  }
+  const hexParts = s => {
+    const x = /^(#|0x)([0-9a-fA-F]+)$/i.exec(s), h = x[2]; let a = null, rgb;
+    if (h.length === 8) { a = parseInt(h.slice(0, 2), 16); rgb = h.slice(2); if (x[1] === '#') { /* #RRGGBBAA */ rgb = h.slice(0, 6); a = parseInt(h.slice(6), 16); } } else rgb = h;
+    return { pre: x[1], rgb: '#' + rgb.toLowerCase(), a, upper: /[A-F]/.test(h) || !/[a-f]/.test(h), hash: x[1] === '#', len: h.length };
+  };
+  const hexMake = (orig, rgb, a) => {
+    const p = hexParts(orig), body = rgb.replace('#', ''), up = x => p.upper ? x.toUpperCase() : x.toLowerCase(), ah = a == null ? '' : ('0' + clamp(Math.round(a), 0, 255).toString(16)).slice(-2);
+    if (p.len === 6) return p.pre + up(body);
+    return p.hash ? '#' + up(body + ah) : p.pre + up(ah + body);
+  };
+
+  /* ---------- dựng danh sách mục từ cây XML ---------- */
+  const N = i => XS.P.nodes[i];
+  const isLeaf = n => !n.k.length;
+  const textOf = n => XL.dec(XS.src.slice(n.cs, n.ce)).trim();
+  const idAttrs = n => n.a.filter(a => IDENT.test(a.n));
+  const valAttrs = n => n.a.map((a, i) => ({ a, i })).filter(x => !IDENT.test(x.a.n) && x.a.s >= 0);
+  function nameHint(n) {
+    const a = n.a.find(x => /^name$/i.test(x.n)); if (a && a.v) return a.v;
+    for (const id of n.k) { const k = N(id); if (isLeaf(k) && NAMEKEYS.includes(k.n.toLowerCase())) { const v = k.a.find(x => x.n === 'value'); const t = v ? v.v : textOf(k); if (t) return t; } }
+    return '';
+  }
+  function groupTitle(n) {
+    const sib = n.p >= 0 ? N(n.p).k.filter(i => N(i).n === n.n) : [n.id], idx = sib.indexOf(n.id) + 1, hint = nameHint(n);
+    if (n.n === 'Item' || n.n === 'item') return 'Mục ' + idx + (hint ? ' · ' + hint : '');
+    const L = lab(n.n); const hl = String(hint).toLowerCase(), wn = WN['w_' + hl] || WN[hl];
+    if (n.n === 'cycle' && wn) return 'Thời tiết: ' + wn;
+    if (n.n === 'region') return 'Vùng: ' + ({ GLOBAL: 'toàn bản đồ', URBAN: 'trong thành phố' }[hint] || hint || '');
+    return L.n + (hint ? ' · ' + hint : '');
+  }
+  function colorAttrNames(n) { const s = new Set(n.a.map(a => a.n.toLowerCase())); return s.has('r') && s.has('g') && s.has('b') ? ['r', 'g', 'b', 'a'].filter(x => s.has(x)) : null; }
+  function colorKids(n) {
+    if (!n.k.length || n.k.length > 4) return null; const m = {};
+    for (const id of n.k) { const k = N(id), nm = k.n.toLowerCase(); if (!isLeaf(k) || !/^(r|g|b|a)$/.test(nm)) return null; const va = k.a.find(x => x.n === 'value'); const t = va ? va.v : textOf(k); if (!isNum(t)) return null; m[nm] = va ? { t: 'attr', n: id, i: k.a.indexOf(va) } : { t: 'text', n: id }; }
+    return m.r && m.g && m.b ? m : null;
+  }
+  const mkField = (o) => Object.assign({ hint: '', tech: '' }, o);
+  function valueField(n, loc, v, nameForLabel, label) {
+    const nm = nameForLabel || n.n, L = lab(nm), kind = classify(v, nm);
+    return mkField({ key: n.id + ':' + (loc.t === 'attr' ? 'a' + loc.i : 't'), nid: n.id, kind: kind === 'hex' ? 'col' : kind, hex: kind === 'hex', label: label || L.n, tech: nm, hint: L.h, gl: L.known ? '' : L.g, locs: [loc], known: L.known });
+  }
+  function leafEntries(n) {
+    const out = [], L = lab(n.n);
+    const va = valAttrs(n);
+    if (n.a.length || n.sc) {
+      if (va.length === 1 && va[0].a.n === 'value') { out.push(valueField(n, { t: 'attr', n: n.id, i: va[0].i }, va[0].a.v)); return out; }
+      const cn = colorAttrNames(n);
+      if (cn && va.length >= 3 && va.every(x => isNum(x.a.v))) {
+        const locs = {}; for (const x of va) { const nm = x.a.n.toLowerCase(); if (/^[rgba]$/.test(nm)) locs[nm] = { t: 'attr', n: n.id, i: x.i }; }
+        out.push(mkField({ key: n.id + ':rgb', nid: n.id, kind: 'rgb', label: L.n, tech: n.n, hint: L.h, gl: L.known ? '' : L.g, ch: locs, known: L.known })); return out;
+      }
+      if (va.length >= 2 && va.length <= 4 && va.every(x => isNum(x.a.v) && /^[xyzw]$/i.test(x.a.n))) {
+        out.push(mkField({ key: n.id + ':vec', nid: n.id, kind: 'vec', label: L.n, tech: n.n, hint: L.h, gl: L.known ? '' : L.g, locs: va.map(x => ({ t: 'attr', n: n.id, i: x.i })), names: va.map(x => x.a.n), known: L.known })); return out;
+      }
+      if (va.length) { out.push({ t: 'g', nid: n.id, syn: true }); return out; }
+      if (idAttrs(n).length) out.push(mkField({ key: n.id + ':id', nid: n.id, kind: 'lock', label: L.n, tech: n.n, hint: '', note: idAttrs(n).map(a => a.n + ' = ' + a.v).join(' · ') }));
+      return out;
+    }
+    const t = textOf(n);
+    if (n.cm) { out.push(mkField({ key: n.id + ':cm', nid: n.id, kind: 'lock', label: L.n, tech: n.n, note: 'Có ghi chú hoặc khối đặc biệt bên trong. Sửa ở mục Xem chữ.' })); return out; }
+    if (!t) return out;
+    const f = valueField(n, { t: 'text', n: n.id }, t);
+    if (f.kind === 'list') {
+      const toks = t.split(/\s+/); f.locs = toks.map((_, i) => ({ t: 'tok', n: n.id, i }));
+      const hr = N(n.p) && /^region$|^cycle$/.test(N(n.p).n) && toks.length === 13;
+      f.slots = hr ? HRS.map(h => h + 'h') : toks.map((_, i) => String(i + 1));
+    }
+    out.push(f); return out;
+  }
+  function entriesOf(id) {
+    XS.cache = XS.cache || new Map(); if (XS.cache.has(id)) return XS.cache.get(id);
+    const n = N(id), out = []; const P = XS.P;
+    /* các thuộc tính của chính thẻ này (khi nó chứa thẻ con) */
+    for (const x of valAttrs(n)) out.push(attrField(n, x));
+    /* màu gồm các thẻ _r _g _b anh em */
+    const tracks = new Map(), used = new Set();
+    for (const kid of n.k) {
+      const k = N(kid); if (!isLeaf(k) || k.a.length || k.cm) continue;
+      const m = /^(.*)_([rgba])$/i.exec(k.n); if (!m) continue;
+      const t = textOf(k); if (!t || !t.split(/\s+/).every(isNum)) continue;
+      const base = m[1], ch = m[2].toLowerCase(), rec = tracks.get(base) || {}; rec[ch] = kid; tracks.set(base, rec);
+    }
+    for (const [base, rec] of [...tracks]) { const ok = rec.r != null && rec.g != null && rec.b != null && [rec.g, rec.b].every(i => textOf(N(i)).split(/\s+/).length === textOf(N(rec.r)).split(/\s+/).length && (rec.a == null || textOf(N(rec.a)).split(/\s+/).length === textOf(N(rec.r)).split(/\s+/).length)); if (!ok) tracks.delete(base); }
+    for (const kid of n.k) {
+      if (used.has(kid)) continue; const k = N(kid);
+      const m = /^(.*)_([rgba])$/i.exec(k.n); const tr = m && tracks.get(m[1]);
+      if (tr && [tr.r, tr.g, tr.b, tr.a].includes(kid)) {
+        const base = m[1], L = lab(base), nn = textOf(N(tr.r)).split(/\s+/).length, ch = {};
+        for (const c of ['r', 'g', 'b', 'a']) if (tr[c] != null) { ch[c] = Array.from({ length: nn }, (_, i) => ({ t: 'tok', n: tr[c], i })); used.add(tr[c]); }
+        const hr = n.n === 'region' && nn === 13;
+        out.push(mkField({ key: 'trk' + kid, nid: kid, kind: 'track', label: L.n, tech: base + '_r/g/b', hint: L.h, gl: L.known ? '' : L.g, ch, n: nn, slots: hr ? HRS.map(h => h + 'h') : Array.from({ length: nn }, (_, i) => String(i + 1)), known: L.known }));
+        continue;
+      }
+      if (!isLeaf(k)) {
+        const ck = colorKids(k);
+        if (ck) { const L = lab(k.n); out.push(mkField({ key: k.id + ':rgbk', nid: k.id, kind: 'rgb', label: L.n, tech: k.n, hint: L.h, gl: L.known ? '' : L.g, ch: ck, known: L.known })); continue; }
+        out.push({ t: 'g', nid: kid }); continue;
+      }
+      for (const e of leafEntries(k)) out.push(e);
+    }
+    XS.cache.set(id, out); return out;
+    void P;
+  }
+  function attrField(n, x) {
+    const L = lab(x.a.n), kind = classify(x.a.v, x.a.n), f = valueField(n, { t: 'attr', n: n.id, i: x.i }, x.a.v, x.a.n);
+    f.tech = n.n + ' · ' + x.a.n; f.label = L.n; f.key = n.id + ':a' + x.i; return f;
+    void kind;
+  }
+  /* trình bày thẻ có nhiều thuộc tính như một nhóm */
+  function synEntries(n) { return valAttrs(n).map(x => attrField(n, x)); }
+  function datEntries(gid) {
+    const rows = XS.P.rows; const out = [];
+    if (gid === 'root') {
+      const g = new Map();
+      for (const r of rows) { const p = r.n.split('.')[0]; if (!g.has(p)) g.set(p, []); g.get(p).push(r.id); }
+      for (const [p, ids] of g) out.push({ t: 'g', gid: 'd:' + p, title: p, count: ids.length, ids });
+      return out;
+    }
+    return null;
+  }
+  function datField(r) {
+    const L = lab(r.n), v = r.toks.map(t => t.v).join(' '), kind = r.toks.length > 1 ? (r.toks.every(t => isNum(t.v)) ? 'list' : 'txt') : classify(r.toks[0].v, r.n);
+    const f = mkField({ key: 'd' + r.id, nid: r.id, kind: kind === 'hex' ? 'col' : kind, label: L.n, tech: r.n, hint: L.h, gl: L.known ? '' : L.g, known: L.known, locs: r.toks.map((_, i) => ({ t: 'dat', r: r.id, i })) });
+    if (f.kind === 'list') f.slots = r.toks.map((_, i) => String(i + 1));
+    if (f.kind === 'txt') f.locs = [f.locs[0]], f.kind = r.toks.length > 1 ? 'txt' : f.kind;
+    void v; return f;
+  }
+  const leafCount = (() => { let key = null, arr = null; return id => { if (key !== XS.P) { key = XS.P; arr = new Array(XS.P.nodes.length).fill(0); for (let i = XS.P.nodes.length - 1; i >= 0; i--) { const n = XS.P.nodes[i]; if (!n.k.length) arr[i] += n.a.length || n.tx ? 1 : 0; if (n.p >= 0) arr[n.p] += arr[i]; } } return arr[id]; }; })();
+
+  /* ---------- thu thập mọi mục để tìm kiếm ---------- */
+  function flatAll() {
+    if (XS.flat) return XS.flat; const out = [];
+    if (XS.P.kind === 'dat') { for (const r of XS.P.rows) out.push({ F: datField(r), path: [r.n.split('.')[0]] }); }
+    else if (XS.P.kind === 'xml' && XS.P.nodes.length) {
+      const walk = (id, path) => {
+        for (const e of (N(id).k.length ? entriesOf(id) : [])) {
+          if (e.t === 'g') { const gn = N(e.nid), p = path.concat(groupTitle(gn)); if (e.syn) for (const f of synEntries(gn)) out.push({ F: f, path: p }); else walk(e.nid, p); }
+          else out.push({ F: e, path });
+        }
+        if (!N(id).k.length) for (const e of leafEntries(N(id))) if (e.t !== 'g') out.push({ F: e, path });
+      };
+      walk(0, [PURPOSE[N(0).n] || human(N(0).n)]);
+    }
+    for (const x of out) { const F = x.F; x.hay = nz([F.label, F.tech, F.hint, x.path.join(' '), F.locs && F.locs[0] ? readLoc(F.locs[0]) : ''].join(' ')); }
+    XS.flat = out; return out;
+  }
+
+  /* ---------- hiển thị ---------- */
+  const fieldVals = F => F.locs ? F.locs.map(readLoc) : [];
+  const origVals = F => { if (!F.locs) return null; const a = F.locs.map(origLoc); return a.some(x => x == null) ? null : a; };
+  function isChanged(F) {
+    if (F.kind === 'track' || F.kind === 'rgb') { for (const c in F.ch) { const L = Array.isArray(F.ch[c]) ? F.ch[c] : [F.ch[c]]; for (const loc of L) { const o = origLoc(loc); if (o != null && o !== readLoc(loc)) return true; } } return false; }
+    const o = origVals(F); if (!o) return false; const c = fieldVals(F); return o.some((x, i) => x !== c[i]);
+  }
+  const shorten = (s, n) => { s = String(s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+  let cntT = 0;
+  function touch() { clearTimeout(cntT); cntT = setTimeout(updHead, 200); }
+  function markRow(row, F) {
+    const ch = isChanged(F); row.classList.toggle('chg', ch);
+    const o = row.querySelector('.xmo'); if (o) o.hidden = !ch;
+    touch();
+  }
+  function commitVal(row, F, loc, str, key) { writeLoc(loc, str, key); markRow(row, F); updUndo(); }
+
+  /* một ô số: nhập, bấm +/-, kéo thanh trượt */
+  function numControl(row, F, loc) {
+    const wrap = el('div', 'xmn'), ref = origLoc(loc) != null ? origLoc(loc) : readLoc(loc);
+    const dec = decOf(ref), isInt = !/[.eE]/.test(ref), v0 = +ref;
+    let [lo, hi] = (!isInt && v0 >= 0 && v0 <= 1) ? [0, 1] : v0 >= 0 ? [0, niceUp(v0 === 0 ? (isInt ? 10 : 1) : Math.max(v0 * 3, v0 + 1))] : [-niceUp(Math.max(-v0 * 3, 1)), niceUp(Math.max(-v0 * 3, 1))];
+    const inp = el('input', 'xmi'); inp.type = 'text'; inp.inputMode = (lo < 0 || v0 < 0) ? 'text' : 'decimal'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('aria-label', F.label); inp.value = readLoc(loc);
+    const rng = el('input', 'xmrg'); rng.type = 'range'; rng.setAttribute('aria-label', F.label + ' (thanh trượt)');
+    const base = isInt ? 1 : Math.pow(10, -dec);
+    const setRange = () => { rng.min = lo; rng.max = hi; const nst = Math.pow(10, Math.floor(Math.log10((hi - lo) / 200))); rng.step = isInt ? Math.max(1, Math.round(nst)) : Math.max(base, nst); const v = +readLoc(loc); rng.value = isFinite(v) ? v : lo; };
+    const ensure = v => { if (v > hi) { hi = niceUp(v * 1.5); setRange(); } if (v < lo) { lo = -niceUp(Math.abs(v) * 1.5); setRange(); } };
+    const stepBy = dir => { const v = +readLoc(loc), a = Math.abs(v); const st = isInt ? Math.max(1, Math.round(a * 0.05)) : Math.max(base, niceUp(a || 0.1) / 10 * 0.5); const nv = v + dir * st; ensure(nv); const s = f2(nv, isInt ? 0 : Math.max(dec, 2)); inp.value = s; rng.value = s; commitVal(row, F, loc, s, 'n' + F.key); };
+    inp.oninput = () => { const s = inp.value.trim().replace(',', '.'); const ok = isNum(s); inp.classList.toggle('bad', !ok && s !== ''); if (!ok) return; ensure(+s); rng.value = s; commitVal(row, F, loc, s, 'n' + F.key); };
+    inp.onblur = () => fillBack(inp, loc);
+    rng.oninput = () => { const s = f2(+rng.value, isInt ? 0 : dec); inp.value = s; inp.classList.remove('bad'); commitVal(row, F, loc, s, 'n' + F.key); };
+    wrap.append(btn('xms', '−', () => stepBy(-1), 'Giảm'), inp, btn('xms', '+', () => stepBy(1), 'Tăng'));
+    setRange(); row._sync = () => { inp.value = readLoc(loc); setRange(); };
+    return [wrap, rng];
+  }
+  function boolControl(row, F, loc) {
+    const lb = el('label', 'xmsw'), cb = el('input'); cb.type = 'checkbox'; cb.checked = /^true$/i.test(readLoc(loc)); cb.setAttribute('aria-label', F.label);
+    const sp = el('span', 'xmswt', cb.checked ? 'Bật' : 'Tắt');
+    cb.onchange = () => { const cur = readLoc(loc), up = /^[A-Z]/.test(cur) ? (c => c[0].toUpperCase() + c.slice(1)) : (c => c); const s = up(cb.checked ? 'true' : 'false'); sp.textContent = cb.checked ? 'Bật' : 'Tắt'; commitVal(row, F, loc, s, 'b' + F.key); };
+    lb.append(cb, el('i', 'xmswk'), sp); row._sync = () => { cb.checked = /^true$/i.test(readLoc(loc)); sp.textContent = cb.checked ? 'Bật' : 'Tắt'; };
+    return [lb];
+  }
+  function hexControl(row, F, loc) {
+    const wrap = el('div', 'xmc1'), col = el('input', 'xmcol'); col.type = 'color'; col.setAttribute('aria-label', F.label + ' (chọn màu)');
+    const out = el('code', 'xmhx'); let al = null;
+    const sync = () => { const s = readLoc(loc); try { const p = hexParts(s); col.value = p.rgb; out.textContent = s; if (al) al.value = p.a == null ? 255 : p.a; } catch (e) { out.textContent = s; } };
+    const hp = (() => { try { return hexParts(readLoc(loc)); } catch (e) { return null; } })();
+    col.oninput = () => { const cur = readLoc(loc), p = hexParts(cur); const s = hexMake(cur, col.value, al ? +al.value : p.a); commitVal(row, F, loc, s, 'h' + F.key); out.textContent = s; };
+    wrap.append(col, out);
+    if (hp && hp.a != null) {
+      al = el('input', 'xmrg'); al.type = 'range'; al.min = 0; al.max = 255; al.step = 1; al.setAttribute('aria-label', F.label + ' (độ trong)');
+      al.oninput = () => { const cur = readLoc(loc), s = hexMake(cur, col.value, +al.value); commitVal(row, F, loc, s, 'h' + F.key); out.textContent = s; };
+      const w2 = el('div', 'xmal'); w2.append(el('small', '', 'Độ đậm của màu'), al); row._sync = sync; sync(); return [wrap, w2];
+    }
+    row._sync = sync; sync(); return [wrap];
+  }
+  function vecControl(row, F) {
+    const wrap = el('div', 'xmv'); const ins = [];
+    F.locs.forEach((loc, i) => {
+      const b = el('label', 'xmvi'); b.append(el('small', '', F.names[i])); const inp = el('input', 'xmi'); inp.type = 'text'; inp.autocomplete = 'off'; inp.value = readLoc(loc); inp.inputMode = imode(inp.value); inp.setAttribute('aria-label', F.label + ' ' + F.names[i]);
+      inp.oninput = () => { const s = inp.value.trim().replace(',', '.'); const ok = isNum(s); inp.classList.toggle('bad', !ok && s !== ''); if (ok) commitVal(row, F, loc, s, 'v' + F.key + i); };
+      inp.onblur = () => fillBack(inp, loc); b.append(inp); wrap.append(b); ins.push(inp);
+    });
+    row._sync = () => F.locs.forEach((l, i) => { ins[i].value = readLoc(l); }); return [wrap];
+  }
+  function multControl(row, F, locsAll, label) {
+    const box = el('div', 'xmmu'), val = el('output', '', '100%'), rg = el('input', 'xmrg'); rg.type = 'range'; rg.min = 50; rg.max = 150; rg.step = 1; rg.value = 100; rg.setAttribute('aria-label', label || 'Nhân tất cả');
+    const go = btn('chip xmgo', 'Áp dụng', null); go.disabled = true;
+    rg.oninput = () => { val.textContent = rg.value + '%'; go.disabled = +rg.value === 100; };
+    go.onclick = () => {
+      const k = +rg.value / 100; let n = 0;
+      batch(() => { for (const loc of locsAll) { const s = readLoc(loc); if (!isNum(s)) continue; const d = Math.max(decOf(s), 2); if (writeLoc(loc, f2(+s * k, /[.eE]/.test(s) ? d : 0), 'm')) n++; } });
+      rg.value = 100; val.textContent = '100%'; go.disabled = true; rowSync(row); markRow(row, F); updUndo();
+      const m = row.querySelector('.xmm'); if (m) m.textContent = 'Đã nhân ' + n + ' giá trị với ' + k.toFixed(2).replace('.', ',') + '.';
+    };
+    const t = el('small', '', label || 'Nhân tất cả các số'); box.append(t, rg, val, go); return box;
+  }
+  function listControl(row, F) {
+    const wrap = el('div', 'xmlw'), strip = el('div', 'xmstrip'); const ins = [];
+    F.locs.forEach((loc, i) => {
+      const c = el('label', 'xmli'); c.append(el('small', '', F.slots && F.slots[i] ? F.slots[i] : String(i + 1)));
+      const inp = el('input', 'xmi'); inp.type = 'text'; inp.autocomplete = 'off'; inp.value = readLoc(loc); inp.inputMode = imode(inp.value); inp.setAttribute('aria-label', F.label + ' ' + (i + 1));
+      inp.oninput = () => { const s = inp.value.trim().replace(',', '.'); const ok = isNum(s); inp.classList.toggle('bad', !ok && s !== ''); if (ok) commitVal(row, F, loc, s, 'l' + F.key + i); };
+      inp.onblur = () => fillBack(inp, loc); c.append(inp); strip.append(c); ins.push(inp);
+    });
+    wrap.append(strip, multControl(row, F, F.locs));
+    row._sync = () => F.locs.forEach((l, i) => { ins[i].value = readLoc(l); }); return [wrap];
+  }
+  const to255 = v => Math.round(clamp(+v, 0, 1) * 255);
+  const hex2 = n => ('0' + n.toString(16)).slice(-2);
+  function rgbControl(row, F) {
+    /* màu gồm 3 hoặc 4 giá trị r g b (a): thang 0..1 hoặc 0..255 */
+    const L = {}; for (const c in F.ch) L[c] = F.ch[c];
+    const vals = () => ['r', 'g', 'b'].map(c => +readLoc(L[c])), scale = () => Math.max(...vals()) > 1.0001 ? 255 : 1;
+    const wrap = el('div', 'xmc1'), col = el('input', 'xmcol'); col.type = 'color'; col.setAttribute('aria-label', F.label + ' (chọn màu)'); const out = el('code', 'xmhx');
+    const sync = () => { const sc = scale(), v = vals().map(x => sc === 1 ? to255(x) : clamp(Math.round(x), 0, 255)); col.value = '#' + v.map(hex2).join(''); out.textContent = vals().map(x => String(+x.toFixed(4))).join(' · '); };
+    col.oninput = () => {
+      const sc = scale(), hexv = col.value.slice(1), nb = [0, 1, 2].map(i => parseInt(hexv.slice(i * 2, i * 2 + 2), 16)), cur = vals();
+      batch(() => { ['r', 'g', 'b'].forEach((c, i) => { const was = sc === 1 ? to255(cur[i]) : clamp(Math.round(cur[i]), 0, 255); if (nb[i] !== was) { const s = readLoc(L[c]), d = Math.max(decOf(s), sc === 1 ? 3 : 0); writeLoc(L[c], f2(sc === 1 ? nb[i] / 255 : nb[i], d), 'c' + F.key + c); } }); });
+      markRow(row, F); updUndo(); out.textContent = vals().map(x => String(+x.toFixed(4))).join(' · ');
+    };
+    wrap.append(col, out); row._sync = sync; sync(); return [wrap];
+  }
+  function trackControl(row, F) {
+    const wrap = el('div', 'xmtr'), strip = el('div', 'xmstrip'), n = F.n, chips = [];
+    const rowVals = i => ['r', 'g', 'b'].map(c => +readLoc(F.ch[c][i]));
+    const sc = () => { let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, ...rowVals(i)); return m > 1.0001 ? 255 : 1; };
+    const syncChip = i => { const s = sc(), v = rowVals(i).map(x => s === 1 ? to255(x) : clamp(Math.round(x), 0, 255)); chips[i].value = '#' + v.map(hex2).join(''); };
+    for (let i = 0; i < n; i++) {
+      const c = el('label', 'xmli'); c.append(el('small', '', F.slots[i])); const inp = el('input', 'xmcol xmchip'); inp.type = 'color'; inp.setAttribute('aria-label', F.label + ' lúc ' + F.slots[i]); chips.push(inp); syncChip(i);
+      inp.oninput = () => {
+        const s = sc(), hexv = inp.value.slice(1), nb = [0, 1, 2].map(k => parseInt(hexv.slice(k * 2, k * 2 + 2), 16)), cur = rowVals(i);
+        batch(() => { ['r', 'g', 'b'].forEach((ch, k) => { const was = s === 1 ? to255(cur[k]) : clamp(Math.round(cur[k]), 0, 255); if (nb[k] !== was) { const t = readLoc(F.ch[ch][i]), d = Math.max(decOf(t), s === 1 ? 3 : 0); writeLoc(F.ch[ch][i], f2(s === 1 ? nb[k] / 255 : nb[k], d), 't' + F.key + i + ch); } }); });
+        markRow(row, F); updUndo();
+      };
+      c.append(inp); strip.append(c);
+    }
+    const all = []; for (const c of ['r', 'g', 'b']) all.push(...F.ch[c]);
+    wrap.append(strip, multControl(row, F, all, 'Nhân độ sáng cả hàng màu'));
+    row._sync = () => { for (let i = 0; i < n; i++) syncChip(i); }; return [wrap];
+  }
+  function txtControl(row, F, loc) {
+    const v = readLoc(loc), long = v.length > 70 || /\n/.test(v), inp = long ? el('textarea', 'xmta') : el('input', 'xmi xmtx'); if (!long) inp.type = 'text'; else inp.rows = 3;
+    inp.value = v; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('aria-label', F.label); inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off');
+    inp.oninput = () => commitVal(row, F, loc, inp.value, 'x' + F.key); inp.onblur = () => fillBack(inp, loc);
+    row._sync = () => { inp.value = readLoc(loc); }; return [inp];
+  }
+  const KIND_TAG = { num: 'Số', bool: 'Bật/tắt', col: 'Màu', rgb: 'Màu', track: 'Màu theo giờ', list: 'Dãy số', vec: 'Vị trí/kích thước', txt: 'Chữ', lock: 'Chỉ xem' };
+  function rowSync(row) { if (row._sync) row._sync(); }
+  function mkRow(F, path) {
+    const row = el('div', 'xmr k-' + F.kind); row.dataset.k = F.key;
+    const hd = el('div', 'xmrh'); const t = el('div', 'xmrt'); t.append(el('b', 'xmlb', F.label), el('small', 'xmt', F.tech)); hd.append(t, el('span', 'xmk', KIND_TAG[F.kind] || ''));
+    row.append(hd);
+    if (path && path.length) row.append(el('p', 'xmp', path.slice(-3).join(' › ')));
+    if (F.hint) row.append(el('p', 'xmh', F.hint)); else if (F.gl) row.append(el('p', 'xmh xmg', 'Nghĩa các từ: ' + F.gl));
+    const body = el('div', 'xmb'); let ctl = [];
+    try {
+      if (F.kind === 'num') ctl = numControl(row, F, F.locs[0]);
+      else if (F.kind === 'bool') ctl = boolControl(row, F, F.locs[0]);
+      else if (F.kind === 'col') ctl = hexControl(row, F, F.locs[0]);
+      else if (F.kind === 'vec') ctl = vecControl(row, F);
+      else if (F.kind === 'list') ctl = listControl(row, F);
+      else if (F.kind === 'rgb') ctl = rgbControl(row, F);
+      else if (F.kind === 'track') ctl = trackControl(row, F);
+      else if (F.kind === 'txt') ctl = txtControl(row, F, F.locs[0]);
+      else if (F.kind === 'lock') { body.append(el('p', 'xmlk', F.note || '')); }
+    } catch (e) { body.append(el('p', 'xmlk', 'Mục này không hiện được dạng dễ sửa. Dùng Xem chữ để sửa.')); }
+    ctl.forEach(c => body.append(c)); row.append(body);
+    if (F.kind !== 'lock') {
+      const o = el('div', 'xmo'); o.hidden = true; const ov = origVals(F);
+      o.append(el('small', '', 'Đã sửa. Gốc: ' + (ov ? shorten(ov.join(' '), 40) : '')), btn('chip xmu', 'Khôi phục mục này', () => {
+        batch(() => { const locs = F.locs || [...Object.values(F.ch).flat()]; for (const loc of locs) { const o2 = origLoc(loc); if (o2 != null) writeLoc(loc, o2, 'u'); } });
+        rowSync(row); markRow(row, F); updUndo();
+      }));
+      o.append(el('small', 'xmm', ''));
+      row.append(o); row.classList.toggle('chg', isChanged(F)); o.hidden = !row.classList.contains('chg');
+    }
+    return row;
+  }
+
+  /* ---------- cây nhóm ---------- */
+  function renderGroup(id, box, path) {
+    const ents = XS.P.kind === 'dat' ? null : entriesOf(id);
+    const lim = XS.more.get('g' + id) || LIM; box.textContent = '';
+    let shown = 0;
+    for (const e of ents) {
+      if (shown >= lim) break; shown++;
+      if (e.t === 'g') box.append(mkGroup(e, path)); else box.append(mkRow(e));
+    }
+    if (ents.length > lim) { const m = btn('chip xmmore', 'Hiện thêm ' + Math.min(LIM, ents.length - lim) + ' mục (còn ' + (ents.length - lim) + ')', () => { XS.more.set('g' + id, lim + LIM); renderGroup(id, box, path); }); box.append(m); }
+    if (!ents.length) box.append(el('p', 'xmempty', 'Nhóm này không có mục nào sửa được.'));
+  }
+  function mkGroup(e, path) {
+    const n = N(e.nid), d = el('details', 'xmg'), title = groupTitle(n), sm = el('summary'); const lc = leafCount(e.nid);
+    sm.append(el('b', '', title), el('small', '', lc + ' mục')); d.append(sm);
+    const key = 'o' + e.nid, body = el('div', 'xmgb'); d.append(body);
+    const fill = () => { if (body._f) return; body._f = 1; if (e.syn) { body.textContent = ''; for (const f of synEntries(n)) body.append(mkRow(f)); const ia = idAttrs(n); if (ia.length) body.append(el('p', 'xmid', 'Định danh: ' + ia.map(a => a.n + ' = ' + a.v).join(' · '))); } else renderGroup(e.nid, body, path.concat(title)); };
+    if (XS.open.has(key)) { d.open = true; fill(); }
+    d.addEventListener('toggle', () => { if (d.open) { XS.open.add(key); fill(); } else XS.open.delete(key); });
+    return d;
+  }
+  function datGroup(g) {
+    const d = el('details', 'xmg'), sm = el('summary'); sm.append(el('b', '', g.title), el('small', '', g.count + ' mục')); d.append(sm);
+    const key = 'o' + g.gid, body = el('div', 'xmgb'); d.append(body);
+    const fill = () => { if (body._f) return; body._f = 1; const lim = XS.more.get(key) || LIM; const draw = () => { body.textContent = ''; for (const id of g.ids.slice(0, XS.more.get(key) || LIM)) body.append(mkRow(datField(XS.P.rows[id]))); if (g.ids.length > (XS.more.get(key) || LIM)) body.append(btn('chip xmmore', 'Hiện thêm', () => { XS.more.set(key, (XS.more.get(key) || LIM) + LIM); draw(); })); }; draw(); void lim; };
+    if (XS.open.has(key)) { d.open = true; fill(); }
+    d.addEventListener('toggle', () => { if (d.open) { XS.open.add(key); fill(); } else XS.open.delete(key); });
+    return d;
+  }
+  const chipOk = (F, chip) => chip === 'all' || (chip === 'num' && /^(num|list|vec)$/.test(F.kind)) || (chip === 'col' && /^(col|rgb|track)$/.test(F.kind)) || (chip === 'bool' && F.kind === 'bool') || (chip === 'txt' && F.kind === 'txt') || (chip === 'chg' && isChanged(F));
+  function renderForm() {
+    const box = $('#xmTree'); if (!box) return; box.textContent = '';
+    if (XS.P.kind === 'raw') { box.append(el('p', 'xmempty', 'Loại file này chưa có dạng dễ sửa. Dùng mục Xem chữ để sửa trực tiếp.')); return; }
+    if (XS.P.kind === 'xml' && !XS.P.nodes.length) { box.append(el('p', 'xmempty', 'Chưa đọc được thẻ XML nào. Xem phần lỗi ở trên hoặc dùng mục Xem chữ.')); return; }
+    const q = nz(XS.q).split(/\s+/).filter(Boolean), flt = XS.chip !== 'all';
+    if (q.length || flt) {
+      const res = flatAll().filter(x => chipOk(x.F, XS.chip) && q.every(t => x.hay.includes(t)));
+      const lim = XS.more.get('flat') || LIM;
+      box.append(el('p', 'xmcnt', res.length ? res.length + ' mục khớp' : 'Không có mục nào khớp.'));
+      for (const x of res.slice(0, lim)) box.append(mkRow(x.F, x.path));
+      if (res.length > lim) box.append(btn('chip xmmore', 'Hiện thêm (còn ' + (res.length - lim) + ')', () => { XS.more.set('flat', lim + LIM); renderForm(); }));
+      return;
+    }
+    if (XS.P.kind === 'dat') { for (const g of datEntries('root')) box.append(datGroup(g)); return; }
+    const root = N(0), pur = PURPOSE[root.n];
+    if (pur) box.append(el('p', 'xmpur', 'Loại file: ' + pur));
+    renderGroup(0, box, []);
+  }
+
+  /* ---------- lỗi XML ---------- */
+  function errHtml() {
+    const P = XS.P, box = el('div', 'xmerr'); const errs = P.errs || [];
+    if (!errs.length) return null;
+    const bad = errs.filter(e => e.lvl === 'err'), warn = errs.filter(e => e.lvl !== 'err');
+    const head = el('div', 'xmeh'); head.append(el('b', '', bad.length ? 'Có ' + bad.length + ' lỗi XML cần sửa' : 'Có ' + warn.length + ' lưu ý nhỏ'), el('small', '', bad.length ? 'Game có thể không nạp file này nếu còn lỗi.' : 'Không ảnh hưởng, game thường vẫn đọc được.'));
+    box.append(head);
+    const fixable = bad.filter(e => e.fix);
+    if (fixable.length) box.append(btn('pri xmfixall', 'Tự sửa ' + fixable.length + ' lỗi sửa được', () => fixAll()));
+    const lim = XS.errOpen ? 40 : 6;
+    for (const e of errs.slice(0, lim)) {
+      const c = el('div', 'xme ' + (e.lvl === 'err' ? 'e' : 'w')); c.append(el('b', '', 'Dòng ' + e.line + ', cột ' + e.col), el('p', '', e.msg));
+      if (e.tip) c.append(el('p', 'xmtip', e.tip));
+      const r = el('div', 'row'); r.append(btn('chip', 'Đi tới dòng ' + e.line, () => gotoLine(e.line, e.pos)));
+      if (e.fix) r.append(btn('chip xmfix', e.fix.label, () => applyFix(e)));
+      c.append(r); box.append(c);
+    }
+    if (errs.length > lim) box.append(btn('chip', 'Xem thêm ' + (errs.length - lim) + ' mục', () => { XS.errOpen = true; renderAll(); }));
+    return box;
+  }
+  function applyFix(e) {
+    const ops = e.fix.ops; const out = XL.applyOps(XS.src, ops); if (out === XS.src) return;
+    rawEdit(out); afterStruct();
+  }
+  function fixAll() {
+    let t = XS.src, n = 0;
+    for (let pass = 0; pass < 5; pass++) {
+      const P = XL.parse(t), ops = []; for (const e of P.errs) if (e.lvl === 'err' && e.fix) ops.push(...e.fix.ops);
+      if (!ops.length) break; const u = XL.applyOps(t, ops); if (u === t) break; t = u; n++;
+    }
+    if (t !== XS.src) { rawEdit(t); afterStruct(); }
+  }
+  function gotoLine(line, pos) {
+    XS.mode = 'text'; renderAll();
+    const ta = $('#xmRaw'); if (!ta) return;
+    let p = pos; if (p == null) { let ln = 1, i = 0; while (ln < line && (i = XS.src.indexOf('\n', i) + 1) > 0) ln++; p = i; }
+    ta.focus({ preventScroll: true }); ta.setSelectionRange(p, Math.min(XS.src.length, XS.src.indexOf('\n', p) < 0 ? XS.src.length : XS.src.indexOf('\n', p)));
+    const lh = parseFloat(getComputedStyle(ta).lineHeight) || 18; ta.scrollTop = Math.max(0, (line - 4) * lh);
+    ta.scrollIntoView({ block: 'center' });
+  }
+
+  /* ---------- các thay đổi ---------- */
+  function changeList() {
+    ensureP0(); const out = [], P = XS.P, Q = XS.P0;
+    if (!XS.same) return null;
+    if (P.kind === 'dat') {
+      for (let i = 0; i < P.rows.length; i++) { const a = P.rows[i], b = Q.rows[i]; const va = a.toks.map(t => t.v).join(' '), vb = b.toks.map(t => t.v).join(' '); if (va !== vb) out.push({ label: lab(a.n).n, tech: a.n, before: vb, after: va, revert: () => { for (let k = a.toks.length - 1; k >= 0; k--) writeLoc({ t: 'dat', r: i, i: k }, Q.rows[i].toks[k].v, 'u'); } }); }
+      return out;
+    }
+    for (let i = 0; i < P.nodes.length; i++) {
+      const a = P.nodes[i], b = Q.nodes[i];
+      for (let j = 0; j < a.a.length; j++) { if (a.a[j].s < 0) continue; const ra = P.src.slice(a.a[j].s, a.a[j].e), rb = Q.src.slice(b.a[j].s, b.a[j].e); if (ra !== rb) out.push({ label: lab(IDENT.test(a.a[j].n) || a.a[j].n === 'value' ? a.n : a.a[j].n).n, tech: a.n + ' · ' + a.a[j].n, before: XL.dec(rb), after: XL.dec(ra), revert: () => writeLoc({ t: 'attr', n: i, i: j }, XL.dec(rb), 'u') }); }
+      if (!a.k.length && !a.sc) { const ra = P.src.slice(a.cs, a.ce), rb = Q.src.slice(b.cs, b.ce); if (ra !== rb) out.push({ label: lab(a.n).n, tech: a.n, before: XL.dec(rb).trim(), after: XL.dec(ra).trim(), revert: () => writeLoc({ t: 'text', n: i }, XL.dec(rb), 'u') }); }
+    }
+    return out;
+  }
+  function lineDiff() {
+    const A = XS.orig.split('\n'), B = XS.src.split('\n'); let p = 0; while (p < A.length && p < B.length && A[p] === B[p]) p++;
+    let q = 0; while (q < A.length - p && q < B.length - p && A[A.length - 1 - q] === B[B.length - 1 - q]) q++;
+    return { from: p + 1, del: A.slice(p, A.length - q), add: B.slice(p, B.length - q) };
+  }
+  function changesView() {
+    const box = el('div', 'xmchg'); const L = changeList();
+    if (!dirty()) { box.append(el('p', 'xmempty', 'Chưa có thay đổi nào. Khi bạn sửa, từng thay đổi hiện ở đây để kiểm tra lại.')); return box; }
+    if (L) {
+      box.append(el('p', 'xmcnt', L.length + ' mục đã đổi'));
+      for (const c of L.slice(0, 200)) {
+        const r = el('div', 'xmcr'); const t = el('div', 'xmrt'); t.append(el('b', 'xmlb', c.label), el('small', 'xmt', c.tech)); r.append(t);
+        const d = el('p', 'xmdf'); d.append(el('s', '', shorten(c.before, 60) || '(trống)'), document.createTextNode(' → '), el('b', '', shorten(c.after, 60) || '(trống)')); r.append(d);
+        r.append(btn('chip', 'Khôi phục mục này', () => { c.revert(); updUndo(); updHead(); if (XS.mode === 'changes') renderBody(); }));
+        box.append(r);
+      }
+      if (L.length > 200) box.append(el('p', 'xmempty', 'Chỉ hiện 200 thay đổi đầu tiên.'));
+      return box;
+    }
+    const d = lineDiff();
+    box.append(el('p', 'xmcnt', 'Cấu trúc file đã đổi (thêm hoặc bớt dòng). Đây là phần khác nhau, bắt đầu từ dòng ' + d.from + ':'));
+    const pre = el('pre', 'xmdiff');
+    pre.textContent = d.del.slice(0, 40).map(x => '− ' + shorten(x, 120)).join('\n') + (d.del.length > 40 ? '\n− … (' + (d.del.length - 40) + ' dòng nữa)' : '') + (d.del.length && d.add.length ? '\n' : '') + d.add.slice(0, 40).map(x => '+ ' + shorten(x, 120)).join('\n') + (d.add.length > 40 ? '\n+ … (' + (d.add.length - 40) + ' dòng nữa)' : '');
+    box.append(pre); return box;
+  }
+
+  /* ---------- xem chữ ---------- */
+  const RAWMAX = 3000000;
+  function textView() {
+    const box = el('div', 'xmtv');
+    if (XS.src.length > RAWMAX) { box.append(el('p', 'xmempty', 'File lớn hơn ' + kbs(RAWMAX) + ' nên không hiện được dạng chữ. Hãy dùng mục Dễ sửa.')); return box; }
+    if (XS.src.length > 1200000) box.append(el('p', 'xmwarn', 'File khá lớn, ô chữ có thể chạy chậm trên máy.'));
+    const tools = el('div', 'xmtools');
+    const gl = el('input', 'xmi'); gl.type = 'text'; gl.inputMode = 'numeric'; gl.placeholder = 'Số dòng'; gl.id = 'xmGo'; gl.setAttribute('aria-label', 'Đi tới dòng số');
+    const gb = btn('chip', 'Đi tới dòng', () => { const n = parseInt(gl.value, 10); if (n > 0) gotoLine(n); });
+    tools.append(gl, gb); box.append(tools);
+    const ta = el('textarea', 'xmraw'); ta.id = 'xmRaw'; ta.value = XS.src; ta.spellcheck = false; ta.setAttribute('autocapitalize', 'off'); ta.setAttribute('autocorrect', 'off'); ta.wrap = 'off'; ta.setAttribute('aria-label', 'Nội dung file XML');
+    let tm = 0; ta.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { if (ta.value !== XS.src) { rawEdit(ta.value); afterStruct(true); } }, 450); };
+    box.append(ta);
+    const fr = el('div', 'xmfr'); const f1 = el('input', 'xmi'); f1.type = 'text'; f1.placeholder = 'Tìm chữ'; f1.id = 'xmFind'; f1.setAttribute('aria-label', 'Chữ cần tìm'); const f2i = el('input', 'xmi'); f2i.type = 'text'; f2i.placeholder = 'Thay bằng'; f2i.id = 'xmRepl'; f2i.setAttribute('aria-label', 'Thay bằng');
+    const fm = el('p', 'xmcnt', ''); fm.id = 'xmFm'; fm.setAttribute('role', 'status');
+    let at = 0;
+    const next = () => { const k = f1.value; if (!k) return; let i = ta.value.indexOf(k, at); if (i < 0) { i = ta.value.indexOf(k, 0); } if (i < 0) { fm.textContent = 'Không thấy "' + shorten(k, 20) + '".'; return; } ta.focus({ preventScroll: true }); ta.setSelectionRange(i, i + k.length); at = i + k.length; const line = ta.value.slice(0, i).split('\n').length; const lh = parseFloat(getComputedStyle(ta).lineHeight) || 18; ta.scrollTop = Math.max(0, (line - 4) * lh); fm.textContent = 'Dòng ' + line; };
+    const all = () => { const k = f1.value; if (!k) return; const t = ta.value, n = t.split(k).length - 1; if (!n) { fm.textContent = 'Không thấy "' + shorten(k, 20) + '".'; return; } const out = t.split(k).join(f2i.value); ta.value = out; rawEdit(out); afterStruct(true); fm.textContent = 'Đã thay ' + n + ' chỗ.'; };
+    fr.append(f1, f2i); const fb = el('div', 'row'); fb.append(btn('chip', 'Tìm tiếp', next), btn('chip', 'Thay tất cả', all)); box.append(fr, fb, fm);
+    return box;
+  }
+
+  /* ---------- khung chính ---------- */
+  function updUndo() { const u = $('#xmUndo'), r = $('#xmRedo'); if (u) u.disabled = !XS.ops.length; if (r) r.disabled = !XS.redo.length; touch(); }
+  function nCount() {
+    if (!dirty()) return 0; const L = XS.same ? changeList() : null; return L ? L.length : -1;
+  }
+  function updHead() {
+    const n = nCount(), b = $('#xmChg'); if (b) b.textContent = 'Thay đổi' + (n > 0 ? ' (' + n + ')' : n < 0 ? ' (có)' : '');
+    const st = $('#xmSt'); if (st) { const bad = XS.P.bad; st.className = 'xmst ' + (bad ? 'bad' : 'ok'); st.textContent = XS.P.kind === 'raw' ? 'File chữ' : bad ? bad + ' lỗi XML' : 'XML hợp lệ'; if (XS.P.kind === 'dat') st.textContent = 'File thông số'; }
+    const sv = $('#xmSaveI'); if (sv) sv.textContent = dirty() ? (n > 0 ? 'Có ' + n + ' thay đổi chưa lưu.' : 'Có thay đổi chưa lưu.') : 'Chưa sửa gì. Vẫn có thể lưu bản sao.';
+    try { window.__abUpd && window.__abUpd(); } catch (e) { }
+  }
+  function afterHistory() { if (XS.mode === 'text') { const ta = $('#xmRaw'); if (ta) ta.value = XS.src; } renderAll(); }
+  function afterStruct(keepRaw) { if (keepRaw) { updUndo(); updHead(); const e = $('#xmErr'); if (e) { e.textContent = ''; const x = errHtml(); if (x) e.append(x); } return; } renderAll(); }
+  const MODES = [['form', 'Dễ sửa'], ['text', 'Xem chữ'], ['changes', 'Thay đổi']];
+  function renderAll() { const y = window.scrollY; renderAll0(); if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y); }
+  function toTop() { const v = $('#xmV'); if (v && v.scrollIntoView) { try { v.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { } } }
+  function renderAll0() {
+    const box = $('#xmV'); if (!box) return; box.textContent = '';
+    if (!XS.has) { return; }
+    if (XS.list) { renderPicker(box); return; }
+    const P = XS.P;
+    const head = el('div', 'xmhead'); const ti = el('div', 'xmti');
+    const fnl = base(XS.name).toLowerCase(), wnf = WN[fnl.replace(/\.xml$/, '')];
+    const purpose = FNAME[fnl] || (P.kind === 'xml' && P.nodes.length && PURPOSE[N(0).n] ? PURPOSE[N(0).n] + (wnf ? ': ' + wnf : '') : '') || '';
+    ti.append(el('b', '', XS.name), el('small', '', kbs(XS.size) + (XS.from === 'rpf' ? ' · trong ' + XS.rpfName : '') + (purpose ? ' · ' + purpose : '') + (P.kind === 'xml' && P.nodes.length ? ' · ' + P.nodes.length + ' thẻ' : P.kind === 'dat' ? ' · ' + P.rows.length + ' dòng thông số' : '')));
+    const st = el('span', 'xmst'); st.id = 'xmSt'; head.append(ti, st); box.append(head);
+    if (XS.from === 'rpf' && XS.rpfAll && XS.rpfAll.length > 1) { const sw = el('div', 'row'); sw.append(btn('chip', 'Đổi sang file khác trong .rpf', backToList)); box.append(sw); }
+    if (XS.enc !== 'utf-8') box.append(el('p', 'xmwarn', XS.enc === 'latin1' ? 'File không phải UTF-8 nên mình đọc theo bảng mã Windows. Chữ có dấu tiếng Việt có thể hiện sai; khi lưu, ký tự lạ có thể thành "?".' : 'File dùng mã ' + XS.enc.toUpperCase() + ', sẽ được lưu lại đúng mã này.'));
+    const ed = el('div'); ed.id = 'xmErr'; const eh = errHtml(); if (eh) ed.append(eh); box.append(ed);
+    const bar = el('div', 'xmbar'); const u = btn('chip', 'Hoàn tác', undo, 'Hoàn tác'); u.id = 'xmUndo'; const r = btn('chip', 'Làm lại', redo, 'Làm lại'); r.id = 'xmRedo';
+    const rs = btn('chip', 'Khôi phục file gốc', () => { if (!dirty()) return; if (XS.warned === 'reset') { XS.warned = 0; resetAll(); } else { XS.warned = 'reset'; rs.textContent = 'Bấm lần nữa để bỏ hết chỉnh sửa'; setTimeout(() => { if (XS.warned === 'reset') { XS.warned = 0; rs.textContent = 'Khôi phục file gốc'; } }, 4000); } });
+    bar.append(u, r, rs); box.append(bar);
+    const seg = el('div', 'xmseg'); seg.setAttribute('role', 'tablist');
+    for (const [k, t] of MODES) { const b = btn('', t, () => { if (XS.mode === k) return; XS.mode = k; renderAll(); }); if (k === 'changes') b.id = 'xmChg'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(XS.mode === k)); if (XS.mode === k) b.classList.add('on'); seg.append(b); }
+    box.append(seg);
+    const body = el('div', 'xmbody'); body.id = 'xmBody'; box.append(body);
+    box.append(saveCard());
+    renderBody(); updUndo(); updHead();
+  }
+  function renderBody() {
+    const body = $('#xmBody'); if (!body) return; body.textContent = '';
+    if (XS.mode === 'form') {
+      const sr = el('div', 'xmsrch'); const q = el('input', 'xmi xmq'); q.type = 'search'; q.id = 'xmQ'; q.placeholder = 'Tìm: mây, màu, sương, speed…'; q.value = XS.q; q.setAttribute('aria-label', 'Tìm trong file'); q.autocomplete = 'off'; q.setAttribute('autocapitalize', 'off'); q.setAttribute('autocorrect', 'off'); q.spellcheck = false;
+      let tm = 0; q.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { XS.q = q.value; XS.more.delete('flat'); renderForm(); }, 220); };
+      sr.append(q); body.append(sr);
+      const ch = el('div', 'xmchips'); ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Lọc theo loại');
+      for (const [k, t] of [['all', 'Tất cả'], ['num', 'Số'], ['col', 'Màu'], ['bool', 'Bật tắt'], ['txt', 'Chữ'], ['chg', 'Đã sửa']]) { const b = btn('chip' + (XS.chip === k ? ' on' : ''), t, () => { XS.chip = k; XS.more.delete('flat'); ch.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); b.setAttribute('aria-pressed', 'true'); renderForm(); }); b.setAttribute('aria-pressed', String(XS.chip === k)); ch.append(b); }
+      body.append(ch);
+      const tr = el('div'); tr.id = 'xmTree'; body.append(tr); renderForm();
+    } else if (XS.mode === 'text') body.append(textView());
+    else body.append(changesView());
+  }
+  function saveCard() {
+    const c = el('section', 'xmsave'); c.id = 'xmSave';
+    c.append(el('h3', '', 'Lưu file đã sửa'), Object.assign(el('p', 'm', ''), { id: 'xmSaveI' }));
+    const row = el('div', 'xmsv');
+    if (XS.from === 'rpf') row.append(btn('pri', 'Lưu vào file .rpf mới', () => saveRpf()));
+    row.append(btn(XS.from === 'rpf' ? 'chip' : 'pri', 'Lưu file ' + (/\.[a-z0-9]+$/i.test(XS.name) ? '' : '.xml') + base(XS.name), () => saveText()), btn('chip', 'Sao chép nội dung', () => copyText()));
+    c.append(row, Object.assign(el('p', 'm', ''), { id: 'xmMsg', role: 'status' }));
+    c.append(el('p', 'xmnote', 'App luôn lưu thành file mới, file gốc của bạn không bị đổi. Nhớ giữ lại bản gốc để dự phòng.'));
+    return c;
+  }
+  const msg = t => { const m = $('#xmMsg'); if (m) m.textContent = t || ''; return m; };
+  function gate(then) {
+    if (XS.P.bad && XS.warned !== 'save') { XS.warned = 'save'; const m = msg('Còn ' + XS.P.bad + ' lỗi XML. Game có thể không nạp file này. Sửa lỗi rồi lưu, hoặc bấm Lưu lần nữa để lưu luôn.'); setTimeout(() => { if (XS.warned === 'save') XS.warned = 0; }, 12000); void m; return; }
+    XS.warned = 0; then();
+  }
+  const outName = () => { const b = base(XS.name); return /\.[A-Za-z0-9]+$/.test(b) ? b : b + '.xml'; };
+  function saveText() { gate(async () => { try { await saveFile(outName(), encodeText(XS.src, XS.enc), msg('Đang lưu…')); } catch (e) { msg('Không lưu được file.'); } }); }
+  function stash() {
+    if (XS.from !== 'rpf' || !XS.rpf || !XS.rpfPath) return;
+    if (dirty()) XS.rpfEd.set(XS.rpfPath, { text: XS.src, enc: XS.enc }); else XS.rpfEd.delete(XS.rpfPath);
+  }
+  async function writeRpf(m) {
+    if (typeof rpfWrite !== 'function' || typeof rpfRead !== 'function') throw 'Công cụ ghi file .rpf chưa chạy được. Hãy đóng hẳn app rồi mở lại.';
+    stash(); const r = XS.rpf, n = XS.rpfEd.size;
+    if (!n) throw 'Bạn chưa sửa file nào trong .rpf này.';
+    const files = r.files.map(e => { const x = XS.rpfEd.get(e.p); return x ? Object.assign({}, e, { ed: 1, data: encodeText(x.text, x.enc) }) : e; });
+    const out = rpfWrite(files, r.dirs, r.enc || 0), chk = rpfRead(out);
+    for (const [p, x] of XS.rpfEd) { const e = chk.files.find(f => f.p === p); if (!e || decodeBytes(e.data).text !== x.text) throw 'File .rpf mới đọc lại không khớp ở ' + p + ', nên mình không lưu để tránh làm hỏng.'; }
+    await saveFile(fname(XS.rpfName.replace(/\.rpf$/i, '')) + '_da_sua.rpf', out, m);
+    m.textContent += ' Đã ghi ' + n + ' file đã sửa vào .rpf. Chép file này vào thư mục mods.';
+  }
+  function saveRpf() {
+    gate(async () => {
+      const m = msg('Đang tạo file .rpf…');
+      try { await writeRpf(m); } catch (x) { msg(typeof x === 'string' ? x : 'Không tạo được file .rpf: ' + String((x && x.message) || x).slice(0, 100)); }
+    });
+  }
+  async function copyText() {
+    try { await navigator.clipboard.writeText(XS.src); msg('Đã sao chép nội dung.'); }
+    catch (e) { const t = el('textarea'); t.value = XS.src; t.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (z) { } t.remove(); msg(ok ? 'Đã sao chép nội dung.' : 'Không sao chép được. Mở mục Xem chữ rồi chọn hết để sao chép.'); }
+  }
+
+  /* ---------- mở file ---------- */
+  const TEXTISH = /\.(xml|meta|dat|txt|ini|cfg|json|ymt|ytyp|cfg|lua|csv|log|oiv_xml)$/i;
+  const MAXTXT = 12 << 20;
+  function kindOf(name, text) {
+    const t = text.replace(/^\uFEFF/, '').trimStart();
+    if (t[0] === '<') return 'xml';
+    if (/\.(xml|meta)$/i.test(name)) return 'xml';
+    const lines = t.split(/\r?\n/).filter(l => l.trim() && !/^\s*(#|\/\/|;)/.test(l)).slice(0, 40);
+    if (lines.length >= 3 && lines.filter(l => /^\s*[A-Za-z_][\w.\-]*\s*[=\s]\s*\S/.test(l)).length >= lines.length * 0.7 && /\.(dat|ini|cfg|txt)$/i.test(name)) return 'dat';
+    return 'raw';
+  }
+  function openText(name, text, enc, extra, srcText) {
+    const kind = kindOf(name, text);
+    if (srcText != null && srcText === text) srcText = null;
+    Object.assign(XS, { has: true, src: srcText != null ? srcText : text, orig: text, name, size: (extra && extra.size) || encodeText(text, enc).length, kind, enc, P0: null, same: true, ops: [], redo: [], mode: kind === 'raw' ? 'text' : 'form', q: '', chip: 'all', open: new Set(), more: new Map(), cache: null, flat: null, batch: null, warned: 0, errOpen: false, list: null, sample: false }, extra || {});
+    XS.P = parseNow(XS.src, kind); if (XS.src !== XS.orig) { XS.same = true; ensureP0(); }
+    if (XS.P.kind === 'xml' && XS.P.nodes.length && XS.P.nodes[0].k.length) { const r = XS.P.nodes[0].k.slice(0, 1); if (r.length && XS.P.nodes[0].k.length <= 6) XS.open.add('o' + r[0]); }
+    renderAll(); xmD((extra && extra.sample ? 'Đã mở ví dụ.' : 'Đã mở ' + name + '.')); xmE(''); toTop();
+    try { window.__abUpd && window.__abUpd(); } catch (e) { }
+  }
+  async function loadFile(f) {
+    xmE(''); xmD('');
+    if (!f) return;
+    try {
+      if (/\.rpf$/i.test(f.name)) return await loadRpf(f);
+      if (/\.(oiv|zip|rar|7z|dll|asi|exe|png|jpe?g|dds|ytd|ydr|yft|ydd|ymap|mp3|wav|awc)$/i.test(f.name)) throw 'File này không phải file chữ. Tab này mở file .xml, .meta, .dat, .txt hoặc một file .rpf (rồi chọn file XML bên trong).';
+      if (f.size > MAXTXT) throw 'File quá lớn (' + kbs(f.size) + '). Tab này mở file chữ tới ' + kbs(MAXTXT) + '.';
+      xmD('Đang đọc…'); await wait();
+      const u = new Uint8Array(await f.arrayBuffer());
+      if (u.slice(0, 4096).some((b, i, a) => b === 0 && !(u[0] === 0xFF || u[0] === 0xFE) && a.length)) throw 'File này có vẻ không phải file chữ (có dữ liệu nhị phân).';
+      const d = decodeBytes(u); openText(f.name, d.text, d.enc, { size: f.size, from: 'file', rpf: null, rpfName: '', rpfPath: '' });
+    } catch (x) { xmD(''); xmE(typeof x === 'string' ? x : 'Không mở được file: ' + String((x && x.message) || x).slice(0, 120)); }
+  }
+  async function loadRpf(f) {
+    if (typeof rpfRead !== 'function') throw 'Công cụ đọc file .rpf chưa chạy được nên chưa mở được file này. Hãy đóng hẳn app rồi mở lại.';
+    if (f.size > 200 << 20) throw 'File .rpf quá lớn (' + kbs(f.size) + ') để mở ở đây.';
+    xmD('Đang đọc file .rpf…'); await wait();
+    const r = rpfRead(await f.arrayBuffer());
+    const list = r.files.filter(e => e.data && (e.txt || TEXTISH.test(e.p))).map(e => ({ p: e.p, n: e.data.length })).sort((a, b) => (/\.(xml|meta)$/i.test(b.p) ? 1 : 0) - (/\.(xml|meta)$/i.test(a.p) ? 1 : 0) || a.p.localeCompare(b.p));
+    if (!list.length) throw 'Trong file .rpf này không có file chữ nào (XML, meta, dat...). Có thể toàn là texture và model.';
+    XS.rpf = r; XS.rpfName = f.name; XS.from = 'rpf'; XS.has = true; XS.rpfAll = list; XS.rpfEd = new Map(); XS.rpfPath = ''; XS.name = ''; XS.list = { all: list, q: '' };
+    xmD('Có ' + list.length + ' file chữ trong ' + f.name + '. Chọn một file để sửa.'); renderAll(); toTop();
+    if (list.length === 1) openFromRpf(list[0].p);
+  }
+  function openFromRpf(p) {
+    const e = XS.rpf.files.find(x => x.p === p); if (!e) return;
+    const d = decodeBytes(e.data), st = XS.rpfEd.get(p), nm = base(p), all = XS.rpfAll, ed = XS.rpfEd;
+    openText(nm, d.text, d.enc, { size: e.data.length, from: 'rpf', rpf: XS.rpf, rpfName: XS.rpfName, rpfPath: p, rpfAll: all, rpfEd: ed }, st ? st.text : null);
+    xmD('Đã mở ' + p + '.');
+  }
+  function backToList() { stash(); XS.list = { all: XS.rpfAll, q: '' }; renderAll(); xmD('Chọn một file khác trong ' + XS.rpfName + '.'); }
+  function renderPicker(box) {
+    const L = XS.list, c = el('div', 'xmpick'); c.append(el('b', '', 'File chữ trong ' + XS.rpfName), el('small', '', 'Chọn file muốn sửa. File .xml và .meta nằm trên cùng.'));
+    const q = el('input', 'xmi xmq'); q.type = 'search'; q.placeholder = 'Tìm tên file'; q.value = L.q; q.setAttribute('aria-label', 'Tìm tên file'); q.autocomplete = 'off'; q.spellcheck = false;
+    const ul = el('div', 'xmfl'); const draw = () => { ul.textContent = ''; const k = nz(q.value); const res = L.all.filter(x => !k || nz(x.p).includes(k)); for (const x of res.slice(0, 120)) { const b = btn('xmfi', '', () => openFromRpf(x.p)); const t = el('span', 'xmfn'); t.append(el('b', '', base(x.p)), el('small', '', x.p.slice(0, x.p.length - base(x.p).length) || '/')); const ed = XS.rpfEd.has(x.p); if (ed) b.classList.add('chg'); b.append(t, el('span', 'xmfs', ed ? 'Đã sửa' : kbs(x.n))); ul.append(b); } if (res.length > 120) ul.append(el('p', 'xmempty', 'Còn ' + (res.length - 120) + ' file nữa. Gõ tên để lọc.')); if (!res.length) ul.append(el('p', 'xmempty', 'Không có file nào khớp.')); };
+    q.oninput = () => { L.q = q.value; draw(); }; draw(); c.append(q, ul); box.append(c);
+    if (XS.rpfEd.size) { const sv = el('section', 'xmsave'); sv.append(el('h3', '', 'Lưu file .rpf'), el('p', 'm', 'Đã sửa ' + XS.rpfEd.size + ' file. File .rpf gốc của bạn không bị đổi.')); const mm = el('p', 'm', ''); mm.id = 'xmMsg'; mm.setAttribute('role', 'status'); const row = el('div', 'xmsv'); row.append(btn('pri', 'Lưu vào file .rpf mới', async () => { mm.textContent = 'Đang tạo file .rpf…'; try { await writeRpf(mm); } catch (x) { mm.textContent = typeof x === 'string' ? x : 'Không tạo được file .rpf: ' + String((x && x.message) || x).slice(0, 100); } })); sv.append(row, mm); box.append(sv); }
+  }
+  const SAMPLE = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Ví dụ để làm quen: cài đặt nước và sương -->\n<MainWaterTune>\n  <WaterColor value="0x1A00191C" />\n  <RippleScale value="0.080000" />\n  <OceanFoamScale value="0.050000" />\n  <FogPierceIntensity value="1.100000" />\n  <EnableRipples value="true" />\n  <FogMin x="-4000.000000" y="-4000.000000" />\n  <SkyColor r="0.2" g="0.5" b="0.9" />\n  <WaterName>Biển ví dụ</WaterName>\n  <Weights>\n    <Item>\n      <name>nhẹ</name>\n      <fMass value="1200.0" />\n    </Item>\n    <Item>\n      <name>nặng</name>\n      <fMass value="2400.0" />\n    </Item>\n  </Weights>\n</MainWaterTune>\n';
+  function loadSample() { openText('vi_du.xml', SAMPLE, 'utf-8', { size: SAMPLE.length, from: 'file', sample: true, rpf: null, rpfName: '', rpfPath: '' }); }
+  function loadPaste() {
+    const t = ($('#xmPT') || {}).value || ''; if (!t.trim()) { xmE('Hãy dán nội dung XML vào ô trước.'); return; }
+    openText('noi_dung_da_dan.xml', t, 'utf-8', { from: 'file', rpf: null, rpfName: '', rpfPath: '' });
+  }
+
+  /* ---------- gắn sự kiện ---------- */
+  { const f = $('#xmF'); if (f) f.addEventListener('change', () => { const x = f.files && f.files[0]; if (x) loadFile(x); }); }
+  { const f = $('#xmF'); if (f) f.addEventListener('click', () => { f.value = ''; }); }
+  { const b = $('#xmSample'); if (b) b.onclick = loadSample; }
+  { const b = $('#xmPGo'); if (b) b.onclick = loadPaste; }
+  window.__xmHas = () => XS.has && !XS.list;
+  window.__xmSave = () => { const e = $('#xmSave'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  window.__xmMeta = () => ({ name: XS.name, dirty: dirty(), bad: XS.P ? XS.P.bad : 0 });
+  window.__xmSrc = () => XS.src;
+
+  window.__tools2 = Object.assign(window.__tools2 || {}, { xmlOpen: loadFile, xmlSample: loadSample });
+})();
+;(window.__mods=window.__mods||{}).xml=1;
 </script><script>window.__curMod='nav';
 
 /* ===== v2: pages, recents, settings, section nav, export sheet ===== */
@@ -5542,7 +6842,8 @@ root.LogFix = { analyze, rank, scan, FAM, famsOf, bisInit, bisAnswer, bisBack, b
     o: ['Gói OIV', 'Nhập và xuất file .oiv', 'oiv'],
     s: ['Script', 'Sửa chữ trong .dll và .ini', 'script'],
     l: ['Đọc lỗi', 'Đọc file .log, tìm chỗ sập', 'log'],
-    x: ['Từ PC', 'Chuyển mod PC cho iPhone', 'pc']
+    x: ['Từ PC', 'Chuyển mod PC cho iPhone', 'pc'],
+    y: ['Sửa XML', 'Đọc và sửa file XML dễ hiểu', 'xml']
   };
   let cur = 'h';
   function abUpd() {
@@ -5558,13 +6859,14 @@ root.LogFix = { analyze, rank, scan, FAM, famsOf, bisInit, bisAnswer, bisBack, b
     const a = $('#abAct'); a.textContent = '';
     const mk = (n, label, fn) => { const b = el('button', 'ab-a'); b.type = 'button'; b.setAttribute('aria-label', label); b.append(ic(n)); b.onclick = fn; a.append(b) };
     if (k === 'h') mk('gear', 'Cài đặt', () => window.tabTo('g'));
+    if (k === 'y' && window.__xmMeta && window.__xmHas && window.__xmHas()) mk('save', 'Đi tới phần lưu file', () => window.__xmSave && window.__xmSave());
     if (k === 'e' && document.body.classList.contains('loaded')) {
       if (!so) mk('search', 'Tìm và đổi hàng loạt', () => goSec('eS3'));
       if (!so || document.body.dataset.solo !== 'export') mk('save', 'Xuất file', () => openSheet());
     }
   }
   window.__abUpd = abUpd;
-  const NEED = { e: 'editor', m: 'mix', c: 'check', o: 'oiv', s: 'oiv', l: 'log', x: 'pc' }, VID = { e: 'vE', m: 'vM', c: 'vC', o: 'vO', s: 'vS', l: 'vL', x: 'vX' }, VNM = { e: 'Chỉnh sửa', m: 'Trộn mod', c: 'Kiểm tra', o: 'OIV', s: 'Script', l: 'Đọc lỗi', x: 'Từ PC' };
+  const NEED = { e: 'editor', m: 'mix', c: 'check', o: 'oiv', s: 'oiv', l: 'log', x: 'pc', y: 'xml' }, VID = { e: 'vE', m: 'vM', c: 'vC', o: 'vO', s: 'vS', l: 'vL', x: 'vX', y: 'vY' }, VNM = { e: 'Chỉnh sửa', m: 'Trộn mod', c: 'Kiểm tra', o: 'OIV', s: 'Script', l: 'Đọc lỗi', x: 'Từ PC', y: 'Sửa XML' };
   function health(k) {
     const n = NEED[k]; if (!n || (window.__mods || {})[n]) return;
     const v = document.getElementById(VID[k]); if (!v || v.querySelector('.modfail')) return;
@@ -5636,7 +6938,8 @@ root.LogFix = { analyze, rank, scan, FAM, famsOf, bisInit, bisAnswer, bisBack, b
     oiv: () => { window.tabTo('o'); if (window.ovShow) window.ovShow() },
     script: () => window.tabTo('s'),
     log: () => window.tabTo('l'),
-    pc: () => window.tabTo('x')
+    pc: () => window.tabTo('x'),
+    xml: () => window.tabTo('y')
   };
   $$('.tl6').forEach(b => b.onclick = () => (GO[b.dataset.go] || GO.open)());
   { const c = $('#hCta'); if (c) c.onclick = e => { e.stopPropagation(); open() } }
@@ -5649,6 +6952,7 @@ root.LogFix = { analyze, rank, scan, FAM, famsOf, bisInit, bisAnswer, bisBack, b
   $('#tK').onclick = () => window.tabTo(window.__lastTool || 'm');
   $('#tL').onclick = () => window.tabTo('l');
   $('#tX').onclick = () => window.tabTo('x');
+  $('#tY').onclick = () => window.tabTo('y');
   $$('.esg button').forEach(b => b.onclick = () => goSec(b.dataset.to));
   $('#xbGo').onclick = openSheet;
   $('#xsh').onclick = e => { if (e.target === $('#xsh')) closeSheet() };
@@ -5666,7 +6970,7 @@ root.LogFix = { analyze, rank, scan, FAM, famsOf, bisInit, bisAnswer, bisBack, b
   try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (S.theme === 'auto') applyTheme() }) } catch (e) { }
   applyTheme();
   renderRec();
-  const H = { h: 'h', e: 'e', p: 'p', g: 'g', k: 'm', m: 'm', c: 'c', o: 'o', s: 's', l: 'l', x: 'x' };
+  const H = { h: 'h', e: 'e', p: 'p', g: 'g', k: 'm', m: 'm', c: 'c', o: 'o', s: 's', l: 'l', x: 'x', y: 'y' };
   window.tabTo(H[(location.hash || '').slice(1)] || 'h');
 })();
 
